@@ -1,12 +1,12 @@
-
 -- Purpose:
--- Verify access to the public Google Analytics sample dataset.
+-- Verify access to one daily table in the public
+-- Google Analytics sample dataset.
 --
--- Expected behavior:
--- Return a session count from one date-suffixed table.
+-- Expected output:
+-- One row containing the number of session records in the table.
 --
--- Before running:
--- Review the estimated bytes processed in the BigQuery console.
+-- Verified:
+-- 2026-10-29 using BigQuery Sandbox.
 
 SELECT
   COUNT(*) AS session_count
