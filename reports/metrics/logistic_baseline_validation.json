@@ -1,0 +1,100 @@
+{
+  "accuracy_at_0_5": 0.9980400951675182,
+  "actual_iterations": 9,
+  "average_precision": 0.04789449045368939,
+  "brier_score": 0.0019129159840877872,
+  "by_cutoff": [
+    {
+      "average_precision": 0.08062858481168407,
+      "cutoff_date": "2017-05-15",
+      "log_loss": 0.010062554828911323,
+      "positive_rate": 0.001941859570868261,
+      "positives": 101,
+      "roc_auc": 0.9503706934812839,
+      "rows": 52012
+    },
+    {
+      "average_precision": 0.04313322614226661,
+      "cutoff_date": "2017-05-22",
+      "log_loss": 0.01014995673177523,
+      "positive_rate": 0.0018562964074101853,
+      "positives": 99,
+      "roc_auc": 0.9381205210484042,
+      "rows": 53332
+    },
+    {
+      "average_precision": 0.03232148690858024,
+      "cutoff_date": "2017-05-29",
+      "log_loss": 0.010236367874327223,
+      "positive_rate": 0.0018384533270074724,
+      "positives": 93,
+      "roc_auc": 0.9391794753195855,
+      "rows": 50586
+    },
+    {
+      "average_precision": 0.04896370439620698,
+      "cutoff_date": "2017-06-05",
+      "log_loss": 0.011875072271431681,
+      "positive_rate": 0.002236590622585499,
+      "positives": 110,
+      "roc_auc": 0.9356017688294751,
+      "rows": 49182
+    }
+  ],
+  "coefficient_count": 514,
+  "comparison_to_dummy": {
+    "average_precision_absolute_change": 0.0459297102360522,
+    "average_precision_ratio": 24.376512967585953,
+    "brier_score_absolute_change": -4.810938740068549e-05,
+    "log_loss_absolute_change": -0.0036756279833956365,
+    "roc_auc_absolute_change": 0.4409228814267816
+  },
+  "confusion_matrix_at_0_5": {
+    "false_negative": 401,
+    "false_positive": 1,
+    "true_negative": 204708,
+    "true_positive": 2
+  },
+  "contract_version": "modeling_v1",
+  "converged": true,
+  "created_at_utc": "2026-10-30T15:58:54.937523+00:00",
+  "evaluation_split": "validation",
+  "fit_seconds": 37.486623500008136,
+  "fit_split": "train",
+  "intercept": -9.462187334618521,
+  "log_loss": 0.010562755001777769,
+  "model_parameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "fit_intercept": true,
+    "l1_ratio": 0.0,
+    "max_iter": 100,
+    "solver": "newton-cholesky",
+    "tol": 0.0001
+  },
+  "nonzero_coefficient_count": 513,
+  "predicted_positive_rate_at_0_5": 1.4626155466281837e-05,
+  "raw_feature_count": 25,
+  "roc_auc": 0.9409228814267816,
+  "run_type": "logistic_regression_baseline",
+  "score_quantiles": {
+    "0.0": 3.7292659303958653e-07,
+    "0.5": 0.00022261074688270904,
+    "0.9": 0.004956783272071448,
+    "0.99": 0.025527833847591174,
+    "0.999": 0.07883626528390898,
+    "1.0": 0.6775309846219342
+  },
+  "sklearn_version": "1.9.1",
+  "source_table": "ml-project-513100.purchase_propensity.modeling_dataset_v1",
+  "test_accessed": false,
+  "train_positive_rate": 0.001639949254059946,
+  "train_positives": 3635,
+  "train_rows": 2216532,
+  "transformed_feature_count": 514,
+  "unique_score_count": 133855,
+  "validation_positive_rate": 0.001964780217637193,
+  "validation_positives": 403,
+  "validation_predict_seconds": 0.4920257078483701,
+  "validation_rows": 205112
+}
