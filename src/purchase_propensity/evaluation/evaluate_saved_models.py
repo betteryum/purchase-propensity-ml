@@ -32,6 +32,17 @@ DEFAULT_SUMMARY = ROOT / "reports" / "metrics" / "model_scorecard.csv"
 DEFAULT_WEEKLY = ROOT / "reports" / "metrics" / "model_weekly_topk.csv"
 
 
+def portable_model_path(path: Path) -> str:
+    """Return a shareable model path without exposing a local home directory."""
+
+    resolved = path.resolve()
+    repository_root = ROOT.resolve()
+    try:
+        return resolved.relative_to(repository_root).as_posix()
+    except ValueError:
+        return path.name
+
+
 def positive_class_scores(model: Any, X: pd.DataFrame) -> np.ndarray:
     classifier = (
         model.named_steps["classifier"] if hasattr(model, "named_steps") else model
@@ -119,7 +130,7 @@ def main() -> None:
             else positive_class_scores(model, inputs.X)
         )
         result = {
-            "model_path": str(path),
+            "model_path": portable_model_path(path),
             "scoring_seconds": float(time.perf_counter() - started),
             "probability": evaluate_probability_scores(
                 inputs.metadata, inputs.y, scores

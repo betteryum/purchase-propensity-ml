@@ -4,6 +4,10 @@ import numpy as np
 import pandas as pd
 
 from purchase_propensity.evaluation.classification import evaluate_probability_scores
+from purchase_propensity.evaluation.evaluate_saved_models import (
+    ROOT,
+    portable_model_path,
+)
 from purchase_propensity.evaluation.ranking import evaluate_ranking_scores
 
 
@@ -15,6 +19,20 @@ def make_metadata(rows: int = 100) -> pd.DataFrame:
             "data_split": ["validation"] * rows,
         }
     )
+
+
+def test_model_path_inside_repository_is_portable() -> None:
+    model_path = ROOT / "artifacts" / "models" / "example.joblib"
+    assert portable_model_path(model_path) == (
+        "artifacts/models/example.joblib"
+    )
+
+
+def test_model_path_outside_repository_does_not_expose_parent_path(
+    tmp_path,
+) -> None:
+    external_model = tmp_path / "external.joblib"
+    assert portable_model_path(external_model) == "external.joblib"
 
 
 def test_probability_metrics_for_perfect_scores() -> None:

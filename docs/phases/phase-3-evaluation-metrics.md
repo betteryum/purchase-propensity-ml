@@ -72,6 +72,10 @@ validation once, and calls only `predict_proba`:
 
 No model is fitted and test remains locked.
 
+Model artifact locations are stored as repository-relative paths. Absolute
+home-directory paths such as `/Users/<name>/...` are never written to
+shareable scorecards.
+
 ## Acceptance criteria
 
 - [ ] Probability metrics live in one shared module.
@@ -87,6 +91,7 @@ No model is fitted and test remains locked.
 - [ ] Existing pooled metrics reproduce prior values within tolerance.
 - [ ] Test is not loaded or scored.
 - [ ] JSON and two CSV scorecards are generated.
+- [ ] Generated scorecards do not contain local absolute paths.
 
 ## References
 
