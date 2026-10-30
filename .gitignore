@@ -31,5 +31,9 @@ mlruns/
 # macOS
 .DS_Store*.joblib
 
+
+.DS_Store
+*.egg-info/
 /.mlflow/
 /mlruns/
+/sql/debug 检查日志.sql

@@ -72,6 +72,11 @@ with unchanged predictions therefore does not create duplicate baseline runs.
 The raw file SHA-256 is also recorded for exact artifact auditing. `--force` is
 reserved for an explicitly desired duplicate run.
 
+When a run is deliberately replaced, the earlier matching run is retained for
+audit history but tagged `record_status=superseded` and
+`selection_eligible=false`. Exactly one run per baseline is tagged
+`record_status=current` and may participate in model comparisons.
+
 ## Test lock
 
 Registration fails unless:
@@ -115,6 +120,10 @@ Validate the registry:
 ```bash
 python -m purchase_propensity.tracking.validate_registry
 ```
+
+The final validator requires `git.dirty=false`. During diagnosis only, the
+structure of an intentionally dirty development run can be inspected with
+`--allow-dirty`; such a run does not satisfy the final acceptance criteria.
 
 Start the UI from the repository root:
 

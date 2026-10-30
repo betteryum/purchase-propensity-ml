@@ -119,18 +119,27 @@ def main() -> None:
     registry: list[dict[str, str]] = []
     for model_name, result in payload["models"].items():
         key = registration_key(model_name, scorecard_fingerprint)
-        existing = client.search_runs(
+        matching_runs = client.search_runs(
             experiment_ids=[experiment_id],
             filter_string=f"tags.registration_key = '{key}'",
-            max_results=1,
+            order_by=["attributes.start_time DESC"],
+            max_results=100,
         )
-        if existing and not args.force:
-            run_id = existing[0].info.run_id
+        current_runs = [
+            run
+            for run in matching_runs
+            if run.data.tags.get("record_status") == "current"
+        ]
+        if current_runs and not args.force:
+            run_id = current_runs[0].info.run_id
             print(f"Keeping existing run for {model_name}: {run_id}")
             registry.append(
                 {"model": model_name, "run_id": run_id, "status": "existing"}
             )
             continue
+        for prior_run in matching_runs:
+            client.set_tag(prior_run.info.run_id, "record_status", "superseded")
+            client.set_tag(prior_run.info.run_id, "selection_eligible", "false")
 
         model_path = MODEL_PATHS[model_name]
         if not model_path.exists():
@@ -150,6 +159,8 @@ def main() -> None:
             "registration_key": key,
             "scorecard_fingerprint": scorecard_fingerprint,
             "raw_scorecard_sha256": raw_scorecard_hash,
+            "record_status": "current",
+            "selection_eligible": "true",
             **git_tags,
         }
         parameters = {
