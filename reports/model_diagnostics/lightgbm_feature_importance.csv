@@ -1,0 +1,515 @@
+feature,gain,gain_fraction,split_count
+numeric__time_on_site_seconds_30d,605389609.0684743,0.43627766505616183,371
+numeric__days_since_last_session,287541743.3963084,0.2072186878267518,330
+categorical__last_traffic_medium_organic,80557231.13685608,0.0580540534183531,16
+categorical__last_operating_system_Macintosh,75245807.75576305,0.054226344194216305,79
+numeric__hits_30d,62335481.645977974,0.044922439987869815,190
+categorical__last_operating_system_Windows,53861211.99617195,0.03881540656593426,36
+categorical__last_channel_grouping_Direct,45634351.43589687,0.03288666999329601,45
+categorical__last_traffic_source_(direct),38040139.78090954,0.027413855661582862,30
+numeric__pageviews_30d,31768556.0416646,0.022894201097025422,164
+numeric__max_pageviews_in_session_30d,22564109.595615864,0.016260961372617757,120
+numeric__pageviews_7d,13841776.88777113,0.009975159815044154,149
+categorical__last_channel_grouping_Organic Search,12993544.532731056,0.009363876063657343,33
+numeric__avg_pageviews_per_session_30d,12370147.43205452,0.00891462119140337,207
+categorical__last_country_Ukraine,7728804.11785984,0.005569809200069952,60
+numeric__active_days_30d,6382017.330608368,0.004599239196771294,55
+categorical__last_country_New Zealand,4959642.305138588,0.0035741960747048152,38
+numeric__mobile_sessions_30d,3793817.155816555,0.0027340371648209845,56
+categorical__last_country_Pakistan,3569577.702987671,0.002572437653649673,31
+numeric__sessions_30d,2568804.2865452766,0.0018512242683595048,85
+categorical__last_channel_grouping_Referral,2336816.91321373,0.0016840411716503713,25
+categorical__last_country_Colombia,1964276.3554039001,0.0014155675766871498,20
+categorical__last_channel_grouping_Social,1310052.5046329498,0.0009440972214598973,33
+categorical__last_country_Peru,1255370.265777588,0.0009046901369468854,3
+numeric__sessions_7d,1177751.5985603333,0.0008487537773016954,30
+categorical__last_traffic_source_youtube.com,1013550.0972156525,0.0007304209771804584,10
+categorical__last_country_United Arab Emirates,1003992.4560689926,0.0007235332055695027,13
+categorical__last_country_Canada,951662.4391231537,0.0006858212639314397,31
+numeric__bounced_sessions_30d,877285.3415851593,0.000632220960983623,44
+categorical__last_operating_system_Android,685667.3309135437,0.0004941302884212806,9
+categorical__last_country_Romania,521519.50790023804,0.0003758361719125894,3
+categorical__last_channel_grouping_Affiliates,361480.5774230957,0.00026050315353771383,7
+categorical__last_operating_system_iOS,340293.6134109497,0.00024523464041759107,13
+categorical__last_country_Tunisia,329751.454914093,0.00023763737045331526,10
+categorical__last_country_Indonesia,260821.6553955078,0.00018796269560544178,3
+numeric__prior_revenue_30d,198392.2386007309,0.00014297256068728108,118
+categorical__last_country_India,181706.41800689697,0.00013094782365979027,5
+categorical__last_country_Mexico,169921.65340423584,0.00012245506212726787,4
+categorical__last_country_Poland,150580.57340240479,0.00010851679642784971,3
+categorical__last_traffic_source_google,139109.0470905304,0.00010024977195467478,16
+categorical__last_country_Turkey,135732.703125,9.781658935681911e-05,3
+categorical__last_country_United States,131818.82946681976,9.499603275106053e-05,68
+categorical__last_country_Brazil,124867.66521835327,8.998663440276509e-05,6
+categorical__last_country_Philippines,116668.9024515152,8.407814667406188e-05,28
+categorical__last_traffic_medium_referral,94905.2889881134,6.839406765657114e-05,23
+categorical__last_country_Vietnam,90690.0009765625,6.535629498312136e-05,3
+categorical__last_operating_system_Linux,89390.50989484787,6.4419808914647e-05,24
+categorical__last_traffic_source_analytics.google.com,77134.59853696823,5.5587512637579184e-05,10
+categorical__last_country_Thailand,75002.8994140625,5.405129083592882e-05,3
+categorical__last_country_South Korea,62725.58014297485,4.52035668173732e-05,33
+numeric__mobile_session_rate_30d,44743.408203125,3.224460639083445e-05,2
+categorical__last_channel_grouping_Paid Search,35124.05875682831,2.5312364322380106e-05,25
+categorical__last_device_category_desktop,27732.400390625,1.998552123721035e-05,1
+categorical__last_operating_system_Chrome OS,20365.239999771118,1.467633276540685e-05,26
+numeric__bounce_rate_30d,19639.75736141205,1.4153509336063387e-05,34
+numeric__prior_purchase_sessions_30d,19589.488357543945,1.4117282675903129e-05,40
+categorical__last_operating_system_(not set),19390.238220214844,1.3973691865334346e-05,2
+categorical__last_country_Saudi Arabia,14443.5,1.0408795197087598e-05,1
+categorical__last_traffic_source_baidu,6994.43017578125,5.0405781991924695e-06,1
+categorical__last_country_Singapore,5606.302772521973,4.040215832176798e-06,5
+categorical__last_traffic_source_google.com,4856.333053588867,3.499745640852532e-06,2
+categorical__last_country_Taiwan,4780.329727172852,3.4449733862769995e-06,8
+numeric__prior_transactions_30d,3369.1346864700317,2.4279871875148335e-06,19
+categorical__last_traffic_source_siliconvalley.about.com,3008.580078125,2.168151339165779e-06,1
+categorical__last_traffic_source_reddit.com,2776.8598670959473,2.001160774577741e-06,3
+categorical__last_device_category_tablet,2410.9660034179688,1.7374771597409515e-06,3
+categorical__last_country_Japan,2216.599599838257,1.5974058412893508e-06,5
+categorical__last_device_category_mobile,1371.2067832946777,9.881684204085974e-07,4
+categorical__last_traffic_source_qiita.com,1163.8584289550781,8.38741581015511e-07,2
+categorical__last_country_United Kingdom,1115.6000061035156,8.039638581646532e-07,5
+categorical__last_traffic_source_l.facebook.com,964.6270141601562,6.951642629536598e-07,1
+categorical__last_country_Hong Kong,927.546817779541,6.684421962805118e-07,5
+categorical__last_country_Kuwait,763.4072151184082,5.501540038180847e-07,8
+categorical__last_traffic_source_googleads.g.doubleclick.net,700.0841979980469,5.045198904475365e-07,2
+categorical__last_country_Austria,584.968017578125,4.2156072224994227e-07,1
+categorical__last_channel_grouping_Display,556.9549026489258,4.0137290239114684e-07,7
+categorical__last_country_Argentina,506.6060028076172,3.65088664716978e-07,3
+numeric__distinct_countries_30d,383.98229598999023,2.767191524400096e-07,3
+categorical__last_country_France,321.06939125061035,2.3138058902490337e-07,5
+categorical__last_country_China,274.48690032958984,1.9781063660567708e-07,2
+categorical__last_traffic_source_groups.google.com,264.4832696914673,1.9060145998369983e-07,14
+categorical__last_country_Kenya,240.58059406280518,1.7337585294377453e-07,4
+categorical__last_country_Israel,239.00679969787598,1.7224168856347347e-07,4
+categorical__last_traffic_source_mail.google.com,236.5240993499756,1.7045251561667848e-07,7
+categorical__last_traffic_source_m.facebook.com,215.9669952392578,1.5563791482506503e-07,1
+categorical__last_country_Hungary,194.43699645996094,1.4012219163558554e-07,1
+categorical__last_country_Ireland,141.1306972503662,1.0170668630880574e-07,4
+categorical__last_country_Puerto Rico,109.22549819946289,7.871401260484435e-08,3
+categorical__last_traffic_source_facebook.com,107.13110160827637,7.720467309716692e-08,5
+categorical__last_traffic_source_connect.googleforwork.com,105.56400108337402,7.607533267296524e-08,2
+categorical__last_country_Norway,93.68609619140625,6.751544903042863e-08,1
+categorical__last_traffic_source_Partners,92.93061017990112,6.697100348966487e-08,10
+categorical__last_country_Kazakhstan,71.33554792404175,5.140839191424363e-08,3
+categorical__last_country_Guatemala,65.24949645996094,4.7022442300330643e-08,1
+categorical__last_country_Nicaragua,56.24409866333008,4.0532648183015964e-08,1
+categorical__last_traffic_source_t.co,53.86399841308594,3.8817414614052196e-08,2
+categorical__last_country_Switzerland,47.8650016784668,3.4494201514827776e-08,1
+categorical__last_traffic_source_yahoo,42.31292915344238,3.049306703687187e-08,4
+categorical__last_traffic_source_seroundtable.com,34.34389877319336,2.4750137335111136e-08,1
+categorical__last_traffic_source_sites.google.com,32.180599212646484,2.3191142487900832e-08,1
+categorical__last_traffic_source_quora.com,30.169699668884277,2.1741975629941353e-08,2
+categorical__last_traffic_medium_cpc,29.948399543762207,2.1582494362971058e-08,2
+categorical__last_traffic_source_(not set),22.035200119018555,1.5879799575290225e-08,1
+categorical__last_country_Serbia,21.243799209594727,1.530947174720275e-08,1
+categorical__last_traffic_source_l.messenger.com,18.662200927734375,1.3449027409124192e-08,1
+categorical__last_traffic_source_mg.mail.yahoo.com,13.111300468444824,9.448737587393696e-09,1
+numeric__distinct_device_categories_30d,0.0,0.0,0
+categorical__last_operating_system_BlackBerry,0.0,0.0,0
+categorical__last_operating_system_Firefox OS,0.0,0.0,0
+categorical__last_operating_system_FreeBSD,0.0,0.0,0
+categorical__last_operating_system_NTT DoCoMo,0.0,0.0,0
+categorical__last_operating_system_Nintendo 3DS,0.0,0.0,0
+categorical__last_operating_system_Nintendo Wii,0.0,0.0,0
+categorical__last_operating_system_Nintendo WiiU,0.0,0.0,0
+categorical__last_operating_system_Nokia,0.0,0.0,0
+categorical__last_operating_system_OpenBSD,0.0,0.0,0
+categorical__last_operating_system_Samsung,0.0,0.0,0
+categorical__last_operating_system_SunOS,0.0,0.0,0
+categorical__last_operating_system_Windows Phone,0.0,0.0,0
+categorical__last_operating_system_Xbox,0.0,0.0,0
+categorical__last_country_(not set),0.0,0.0,0
+categorical__last_country_Afghanistan,0.0,0.0,0
+categorical__last_country_Albania,0.0,0.0,0
+categorical__last_country_Algeria,0.0,0.0,0
+categorical__last_country_American Samoa,0.0,0.0,0
+categorical__last_country_Andorra,0.0,0.0,0
+categorical__last_country_Angola,0.0,0.0,0
+categorical__last_country_Anguilla,0.0,0.0,0
+categorical__last_country_Antigua & Barbuda,0.0,0.0,0
+categorical__last_country_Armenia,0.0,0.0,0
+categorical__last_country_Aruba,0.0,0.0,0
+categorical__last_country_Australia,0.0,0.0,0
+categorical__last_country_Azerbaijan,0.0,0.0,0
+categorical__last_country_Bahamas,0.0,0.0,0
+categorical__last_country_Bahrain,0.0,0.0,0
+categorical__last_country_Bangladesh,0.0,0.0,0
+categorical__last_country_Barbados,0.0,0.0,0
+categorical__last_country_Belarus,0.0,0.0,0
+categorical__last_country_Belgium,0.0,0.0,0
+categorical__last_country_Belize,0.0,0.0,0
+categorical__last_country_Benin,0.0,0.0,0
+categorical__last_country_Bermuda,0.0,0.0,0
+categorical__last_country_Bhutan,0.0,0.0,0
+categorical__last_country_Bolivia,0.0,0.0,0
+categorical__last_country_Bosnia & Herzegovina,0.0,0.0,0
+categorical__last_country_Botswana,0.0,0.0,0
+categorical__last_country_British Virgin Islands,0.0,0.0,0
+categorical__last_country_Brunei,0.0,0.0,0
+categorical__last_country_Bulgaria,0.0,0.0,0
+categorical__last_country_Burkina Faso,0.0,0.0,0
+categorical__last_country_Burundi,0.0,0.0,0
+categorical__last_country_Cambodia,0.0,0.0,0
+categorical__last_country_Cameroon,0.0,0.0,0
+categorical__last_country_Cape Verde,0.0,0.0,0
+categorical__last_country_Caribbean Netherlands,0.0,0.0,0
+categorical__last_country_Cayman Islands,0.0,0.0,0
+categorical__last_country_Central African Republic,0.0,0.0,0
+categorical__last_country_Chad,0.0,0.0,0
+categorical__last_country_Chile,0.0,0.0,0
+categorical__last_country_Comoros,0.0,0.0,0
+categorical__last_country_Congo - Brazzaville,0.0,0.0,0
+categorical__last_country_Congo - Kinshasa,0.0,0.0,0
+categorical__last_country_Cook Islands,0.0,0.0,0
+categorical__last_country_Costa Rica,0.0,0.0,0
+categorical__last_country_Croatia,0.0,0.0,0
+categorical__last_country_Curaçao,0.0,0.0,0
+categorical__last_country_Cyprus,0.0,0.0,0
+categorical__last_country_Czechia,0.0,0.0,0
+categorical__last_country_Côte d’Ivoire,0.0,0.0,0
+categorical__last_country_Denmark,0.0,0.0,0
+categorical__last_country_Djibouti,0.0,0.0,0
+categorical__last_country_Dominica,0.0,0.0,0
+categorical__last_country_Dominican Republic,0.0,0.0,0
+categorical__last_country_Ecuador,0.0,0.0,0
+categorical__last_country_Egypt,0.0,0.0,0
+categorical__last_country_El Salvador,0.0,0.0,0
+categorical__last_country_Equatorial Guinea,0.0,0.0,0
+categorical__last_country_Estonia,0.0,0.0,0
+categorical__last_country_Ethiopia,0.0,0.0,0
+categorical__last_country_Faroe Islands,0.0,0.0,0
+categorical__last_country_Fiji,0.0,0.0,0
+categorical__last_country_Finland,0.0,0.0,0
+categorical__last_country_French Guiana,0.0,0.0,0
+categorical__last_country_French Polynesia,0.0,0.0,0
+categorical__last_country_Gabon,0.0,0.0,0
+categorical__last_country_Gambia,0.0,0.0,0
+categorical__last_country_Georgia,0.0,0.0,0
+categorical__last_country_Germany,0.0,0.0,0
+categorical__last_country_Ghana,0.0,0.0,0
+categorical__last_country_Gibraltar,0.0,0.0,0
+categorical__last_country_Greece,0.0,0.0,0
+categorical__last_country_Greenland,0.0,0.0,0
+categorical__last_country_Grenada,0.0,0.0,0
+categorical__last_country_Guadeloupe,0.0,0.0,0
+categorical__last_country_Guam,0.0,0.0,0
+categorical__last_country_Guernsey,0.0,0.0,0
+categorical__last_country_Guinea,0.0,0.0,0
+categorical__last_country_Guinea-Bissau,0.0,0.0,0
+categorical__last_country_Guyana,0.0,0.0,0
+categorical__last_country_Haiti,0.0,0.0,0
+categorical__last_country_Honduras,0.0,0.0,0
+categorical__last_country_Iceland,0.0,0.0,0
+categorical__last_country_Iran,0.0,0.0,0
+categorical__last_country_Iraq,0.0,0.0,0
+categorical__last_country_Isle of Man,0.0,0.0,0
+categorical__last_country_Italy,0.0,0.0,0
+categorical__last_country_Jamaica,0.0,0.0,0
+categorical__last_country_Jersey,0.0,0.0,0
+categorical__last_country_Jordan,0.0,0.0,0
+categorical__last_country_Kosovo,0.0,0.0,0
+categorical__last_country_Kyrgyzstan,0.0,0.0,0
+categorical__last_country_Laos,0.0,0.0,0
+categorical__last_country_Latvia,0.0,0.0,0
+categorical__last_country_Lebanon,0.0,0.0,0
+categorical__last_country_Lesotho,0.0,0.0,0
+categorical__last_country_Liberia,0.0,0.0,0
+categorical__last_country_Libya,0.0,0.0,0
+categorical__last_country_Liechtenstein,0.0,0.0,0
+categorical__last_country_Lithuania,0.0,0.0,0
+categorical__last_country_Luxembourg,0.0,0.0,0
+categorical__last_country_Macau,0.0,0.0,0
+categorical__last_country_Macedonia (FYROM),0.0,0.0,0
+categorical__last_country_Madagascar,0.0,0.0,0
+categorical__last_country_Malawi,0.0,0.0,0
+categorical__last_country_Malaysia,0.0,0.0,0
+categorical__last_country_Maldives,0.0,0.0,0
+categorical__last_country_Mali,0.0,0.0,0
+categorical__last_country_Malta,0.0,0.0,0
+categorical__last_country_Marshall Islands,0.0,0.0,0
+categorical__last_country_Martinique,0.0,0.0,0
+categorical__last_country_Mauritania,0.0,0.0,0
+categorical__last_country_Mauritius,0.0,0.0,0
+categorical__last_country_Mayotte,0.0,0.0,0
+categorical__last_country_Moldova,0.0,0.0,0
+categorical__last_country_Monaco,0.0,0.0,0
+categorical__last_country_Mongolia,0.0,0.0,0
+categorical__last_country_Montenegro,0.0,0.0,0
+categorical__last_country_Morocco,0.0,0.0,0
+categorical__last_country_Mozambique,0.0,0.0,0
+categorical__last_country_Myanmar (Burma),0.0,0.0,0
+categorical__last_country_Namibia,0.0,0.0,0
+categorical__last_country_Nepal,0.0,0.0,0
+categorical__last_country_Netherlands,0.0,0.0,0
+categorical__last_country_New Caledonia,0.0,0.0,0
+categorical__last_country_Niger,0.0,0.0,0
+categorical__last_country_Nigeria,0.0,0.0,0
+categorical__last_country_Norfolk Island,0.0,0.0,0
+categorical__last_country_Northern Mariana Islands,0.0,0.0,0
+categorical__last_country_Oman,0.0,0.0,0
+categorical__last_country_Palestine,0.0,0.0,0
+categorical__last_country_Panama,0.0,0.0,0
+categorical__last_country_Papua New Guinea,0.0,0.0,0
+categorical__last_country_Paraguay,0.0,0.0,0
+categorical__last_country_Portugal,0.0,0.0,0
+categorical__last_country_Qatar,0.0,0.0,0
+categorical__last_country_Russia,0.0,0.0,0
+categorical__last_country_Rwanda,0.0,0.0,0
+categorical__last_country_Réunion,0.0,0.0,0
+categorical__last_country_San Marino,0.0,0.0,0
+categorical__last_country_Senegal,0.0,0.0,0
+categorical__last_country_Seychelles,0.0,0.0,0
+categorical__last_country_Sierra Leone,0.0,0.0,0
+categorical__last_country_Sint Maarten,0.0,0.0,0
+categorical__last_country_Slovakia,0.0,0.0,0
+categorical__last_country_Slovenia,0.0,0.0,0
+categorical__last_country_Somalia,0.0,0.0,0
+categorical__last_country_South Africa,0.0,0.0,0
+categorical__last_country_Spain,0.0,0.0,0
+categorical__last_country_Sri Lanka,0.0,0.0,0
+categorical__last_country_St. Kitts & Nevis,0.0,0.0,0
+categorical__last_country_St. Lucia,0.0,0.0,0
+categorical__last_country_St. Martin,0.0,0.0,0
+categorical__last_country_St. Pierre & Miquelon,0.0,0.0,0
+categorical__last_country_St. Vincent & Grenadines,0.0,0.0,0
+categorical__last_country_Sudan,0.0,0.0,0
+categorical__last_country_Suriname,0.0,0.0,0
+categorical__last_country_Swaziland,0.0,0.0,0
+categorical__last_country_Sweden,0.0,0.0,0
+categorical__last_country_Syria,0.0,0.0,0
+categorical__last_country_São Tomé & Príncipe,0.0,0.0,0
+categorical__last_country_Tajikistan,0.0,0.0,0
+categorical__last_country_Tanzania,0.0,0.0,0
+categorical__last_country_Timor-Leste,0.0,0.0,0
+categorical__last_country_Togo,0.0,0.0,0
+categorical__last_country_Trinidad & Tobago,0.0,0.0,0
+categorical__last_country_Turkmenistan,0.0,0.0,0
+categorical__last_country_Turks & Caicos Islands,0.0,0.0,0
+categorical__last_country_U.S. Virgin Islands,0.0,0.0,0
+categorical__last_country_Uganda,0.0,0.0,0
+categorical__last_country_Uruguay,0.0,0.0,0
+categorical__last_country_Uzbekistan,0.0,0.0,0
+categorical__last_country_Vanuatu,0.0,0.0,0
+categorical__last_country_Venezuela,0.0,0.0,0
+categorical__last_country_Yemen,0.0,0.0,0
+categorical__last_country_Zambia,0.0,0.0,0
+categorical__last_country_Zimbabwe,0.0,0.0,0
+categorical__last_channel_grouping_(Other),0.0,0.0,0
+categorical__last_traffic_source_9to5google.com,0.0,0.0,0
+categorical__last_traffic_source_ad.doubleclick.net,0.0,0.0,0
+categorical__last_traffic_source_adwords.google.com,0.0,0.0,0
+categorical__last_traffic_source_amazon.com,0.0,0.0,0
+categorical__last_traffic_source_aol,0.0,0.0,0
+categorical__last_traffic_source_apis.mail.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_arstechnica.com,0.0,0.0,0
+categorical__last_traffic_source_ask,0.0,0.0,0
+categorical__last_traffic_source_au.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_aulagrado.esic.edu,0.0,0.0,0
+categorical__last_traffic_source_ausdroid.net,0.0,0.0,0
+categorical__last_traffic_source_away.vk.com,0.0,0.0,0
+categorical__last_traffic_source_baidu.com,0.0,0.0,0
+categorical__last_traffic_source_basecamp.com,0.0,0.0,0
+categorical__last_traffic_source_bing,0.0,0.0,0
+categorical__last_traffic_source_bing.com,0.0,0.0,0
+categorical__last_traffic_source_blackboard.neu.edu,0.0,0.0,0
+categorical__last_traffic_source_blackboard.towson.edu,0.0,0.0,0
+categorical__last_traffic_source_blog.golang.org,0.0,0.0,0
+categorical__last_traffic_source_blognone.com,0.0,0.0,0
+categorical__last_traffic_source_br.pinterest.com,0.0,0.0,0
+categorical__last_traffic_source_br.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_business.facebook.com,0.0,0.0,0
+categorical__last_traffic_source_businessinsider.com,0.0,0.0,0
+categorical__last_traffic_source_ca.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_calendar.google.com,0.0,0.0,0
+categorical__last_traffic_source_chatwork.com,0.0,0.0,0
+categorical__last_traffic_source_cn.bing.com,0.0,0.0,0
+categorical__last_traffic_source_col128.mail.live.com,0.0,0.0,0
+categorical__last_traffic_source_collaborate.northwestern.edu,0.0,0.0,0
+categorical__last_traffic_source_course.fso.fullsail.edu,0.0,0.0,0
+categorical__last_traffic_source_cse.google.com,0.0,0.0,0
+categorical__last_traffic_source_csfirst.withgoogle.com,0.0,0.0,0
+categorical__last_traffic_source_cv.il3.ub.edu,0.0,0.0,0
+categorical__last_traffic_source_dailydot.com,0.0,0.0,0
+categorical__last_traffic_source_datastudio.google.com,0.0,0.0,0
+categorical__last_traffic_source_de.pinterest.com,0.0,0.0,0
+categorical__last_traffic_source_dealspotr.com,0.0,0.0,0
+categorical__last_traffic_source_dena-design.qiita.com,0.0,0.0,0
+categorical__last_traffic_source_desktop.google.com.ua,0.0,0.0,0
+categorical__last_traffic_source_dfa,0.0,0.0,0
+categorical__last_traffic_source_digg.com,0.0,0.0,0
+categorical__last_traffic_source_docs.google.com,0.0,0.0,0
+categorical__last_traffic_source_drawnames.com,0.0,0.0,0
+categorical__last_traffic_source_duckduckgo.com,0.0,0.0,0
+categorical__last_traffic_source_espanol.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_evernote.com,0.0,0.0,0
+categorical__last_traffic_source_ex.fit.edu,0.0,0.0,0
+categorical__last_traffic_source_feedly.com,0.0,0.0,0
+categorical__last_traffic_source_fr.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_fr.yhs4.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_gatewaycdi.com,0.0,0.0,0
+categorical__last_traffic_source_getiriver.com,0.0,0.0,0
+categorical__last_traffic_source_getpocket.com,0.0,0.0,0
+categorical__last_traffic_source_gist.github.com,0.0,0.0,0
+categorical__last_traffic_source_github.com,0.0,0.0,0
+categorical__last_traffic_source_go.mail.ru,0.0,0.0,0
+categorical__last_traffic_source_good.barkpost.com,0.0,0.0,0
+categorical__last_traffic_source_google.at,0.0,0.0,0
+categorical__last_traffic_source_google.be,0.0,0.0,0
+categorical__last_traffic_source_google.ca,0.0,0.0,0
+categorical__last_traffic_source_google.ch,0.0,0.0,0
+categorical__last_traffic_source_google.co.id,0.0,0.0,0
+categorical__last_traffic_source_google.co.il,0.0,0.0,0
+categorical__last_traffic_source_google.co.in,0.0,0.0,0
+categorical__last_traffic_source_google.co.jp,0.0,0.0,0
+categorical__last_traffic_source_google.co.kr,0.0,0.0,0
+categorical__last_traffic_source_google.co.nz,0.0,0.0,0
+categorical__last_traffic_source_google.co.th,0.0,0.0,0
+categorical__last_traffic_source_google.co.uk,0.0,0.0,0
+categorical__last_traffic_source_google.co.za,0.0,0.0,0
+categorical__last_traffic_source_google.com.ar,0.0,0.0,0
+categorical__last_traffic_source_google.com.au,0.0,0.0,0
+categorical__last_traffic_source_google.com.br,0.0,0.0,0
+categorical__last_traffic_source_google.com.co,0.0,0.0,0
+categorical__last_traffic_source_google.com.hk,0.0,0.0,0
+categorical__last_traffic_source_google.com.mx,0.0,0.0,0
+categorical__last_traffic_source_google.com.ph,0.0,0.0,0
+categorical__last_traffic_source_google.com.pk,0.0,0.0,0
+categorical__last_traffic_source_google.com.sg,0.0,0.0,0
+categorical__last_traffic_source_google.com.tw,0.0,0.0,0
+categorical__last_traffic_source_google.com.ua,0.0,0.0,0
+categorical__last_traffic_source_google.com.vn,0.0,0.0,0
+categorical__last_traffic_source_google.cz,0.0,0.0,0
+categorical__last_traffic_source_google.de,0.0,0.0,0
+categorical__last_traffic_source_google.es,0.0,0.0,0
+categorical__last_traffic_source_google.fr,0.0,0.0,0
+categorical__last_traffic_source_google.gatewaycdi.com,0.0,0.0,0
+categorical__last_traffic_source_google.gr,0.0,0.0,0
+categorical__last_traffic_source_google.it,0.0,0.0,0
+categorical__last_traffic_source_google.nl,0.0,0.0,0
+categorical__last_traffic_source_google.no,0.0,0.0,0
+categorical__last_traffic_source_google.pl,0.0,0.0,0
+categorical__last_traffic_source_google.ro,0.0,0.0,0
+categorical__last_traffic_source_google.rs,0.0,0.0,0
+categorical__last_traffic_source_google.ru,0.0,0.0,0
+categorical__last_traffic_source_google.se,0.0,0.0,0
+categorical__last_traffic_source_google.sk,0.0,0.0,0
+categorical__last_traffic_source_gophergala.com,0.0,0.0,0
+categorical__last_traffic_source_goto.google.com,0.0,0.0,0
+categorical__last_traffic_source_h.yandex-team.ru,0.0,0.0,0
+categorical__last_traffic_source_hangouts.google.com,0.0,0.0,0
+categorical__last_traffic_source_hk.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_hosted.verticalresponse.com,0.0,0.0,0
+categorical__last_traffic_source_id.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_images.google,0.0,0.0,0
+categorical__last_traffic_source_images.google.at,0.0,0.0,0
+categorical__last_traffic_source_images.google.co.id,0.0,0.0,0
+categorical__last_traffic_source_images.google.co.in,0.0,0.0,0
+categorical__last_traffic_source_images.google.de,0.0,0.0,0
+categorical__last_traffic_source_images.google.fr,0.0,0.0,0
+categorical__last_traffic_source_images.google.ie,0.0,0.0,0
+categorical__last_traffic_source_images.google.lk,0.0,0.0,0
+categorical__last_traffic_source_images.google.lt,0.0,0.0,0
+categorical__last_traffic_source_images.google.pt,0.0,0.0,0
+categorical__last_traffic_source_in.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_inbox.google.com,0.0,0.0,0
+categorical__last_traffic_source_int.search.tb.ask.com,0.0,0.0,0
+categorical__last_traffic_source_intranet,0.0,0.0,0
+categorical__last_traffic_source_it-mg42.mail.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_it.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_ixquick.com,0.0,0.0,0
+categorical__last_traffic_source_keep.google.com,0.0,0.0,0
+categorical__last_traffic_source_kidrex.org,0.0,0.0,0
+categorical__last_traffic_source_kik.com,0.0,0.0,0
+categorical__last_traffic_source_kr.pinterest.com,0.0,0.0,0
+categorical__last_traffic_source_learn.colorado.edu,0.0,0.0,0
+categorical__last_traffic_source_learn.temple.edu,0.0,0.0,0
+categorical__last_traffic_source_linkedin.com,0.0,0.0,0
+categorical__last_traffic_source_lm.facebook.com,0.0,0.0,0
+categorical__last_traffic_source_lmgtfy.com,0.0,0.0,0
+categorical__last_traffic_source_lnkd.in,0.0,0.0,0
+categorical__last_traffic_source_localhost,0.0,0.0,0
+categorical__last_traffic_source_lunametrics.com,0.0,0.0,0
+categorical__last_traffic_source_m.baidu.com,0.0,0.0,0
+categorical__last_traffic_source_m.mg.mail.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_m.reddit.com,0.0,0.0,0
+categorical__last_traffic_source_m.sogou.com,0.0,0.0,0
+categorical__last_traffic_source_m.sp.sm.cn,0.0,0.0,0
+categorical__last_traffic_source_m.vk.com,0.0,0.0,0
+categorical__last_traffic_source_m.youtube.com,0.0,0.0,0
+categorical__last_traffic_source_m.yz.sm.cn,0.0,0.0,0
+categorical__last_traffic_source_mail.aol.com,0.0,0.0,0
+categorical__last_traffic_source_mail.verizon.com,0.0,0.0,0
+categorical__last_traffic_source_maktoob.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_marketingland.com,0.0,0.0,0
+categorical__last_traffic_source_members.s7.exacttarget.com,0.0,0.0,0
+categorical__last_traffic_source_messenger.com,0.0,0.0,0
+categorical__last_traffic_source_msn,0.0,0.0,0
+categorical__last_traffic_source_msn.com,0.0,0.0,0
+categorical__last_traffic_source_myaccount.google.com,0.0,0.0,0
+categorical__last_traffic_source_myactivity.google.com,0.0,0.0,0
+categorical__last_traffic_source_mysearch.com,0.0,0.0,0
+categorical__last_traffic_source_new.vk.com,0.0,0.0,0
+categorical__last_traffic_source_newclasses.nyu.edu,0.0,0.0,0
+categorical__last_traffic_source_nl.yhs4.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_nordic.businessinsider.com,0.0,0.0,0
+categorical__last_traffic_source_online-metrics.com,0.0,0.0,0
+categorical__last_traffic_source_optimize.google.com,0.0,0.0,0
+categorical__last_traffic_source_outlook.live.com,0.0,0.0,0
+categorical__last_traffic_source_ph.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_phandroid.com,0.0,0.0,0
+categorical__last_traffic_source_pinterest.com,0.0,0.0,0
+categorical__last_traffic_source_plus.google.com,0.0,0.0,0
+categorical__last_traffic_source_plus.url.google.com,0.0,0.0,0
+categorical__last_traffic_source_prod.facebook.com,0.0,0.0,0
+categorical__last_traffic_source_productforums.google.com,0.0,0.0,0
+categorical__last_traffic_source_ps-dm.reddit.com,0.0,0.0,0
+categorical__last_traffic_source_s0.2mdn.net,0.0,0.0,0
+categorical__last_traffic_source_s7-eu4.ixquick.com,0.0,0.0,0
+categorical__last_traffic_source_sashihara.jp,0.0,0.0,0
+categorical__last_traffic_source_se.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_se.yhs4.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_search.1and1.com,0.0,0.0,0
+categorical__last_traffic_source_search.earthlink.net,0.0,0.0,0
+categorical__last_traffic_source_search.incredibar.com,0.0,0.0,0
+categorical__last_traffic_source_search.mysearch.com,0.0,0.0,0
+categorical__last_traffic_source_search.pch.com,0.0,0.0,0
+categorical__last_traffic_source_search.snapdo.com,0.0,0.0,0
+categorical__last_traffic_source_search.tb.ask.com,0.0,0.0,0
+categorical__last_traffic_source_search.xfinity.com,0.0,0.0,0
+categorical__last_traffic_source_searchlock.com,0.0,0.0,0
+categorical__last_traffic_source_sg.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_so.com,0.0,0.0,0
+categorical__last_traffic_source_spaces.google.com,0.0,0.0,0
+categorical__last_traffic_source_squishable.com,0.0,0.0,0
+categorical__last_traffic_source_start.wow.com,0.0,0.0,0
+categorical__last_traffic_source_startpage.com,0.0,0.0,0
+categorical__last_traffic_source_suche.t-online.de,0.0,0.0,0
+categorical__last_traffic_source_support.google.com,0.0,0.0,0
+categorical__last_traffic_source_takeout.google.com,0.0,0.0,0
+categorical__last_traffic_source_trainup.withgoogle.com,0.0,0.0,0
+categorical__last_traffic_source_tumblr.com,0.0,0.0,0
+categorical__last_traffic_source_tw.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_tweetdeck.twitter.com,0.0,0.0,0
+categorical__last_traffic_source_twitter.com,0.0,0.0,0
+categorical__last_traffic_source_uk.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_us-mg5.mail.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_us.reddit.com,0.0,0.0,0
+categorical__last_traffic_source_us.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_us.wow.com,0.0,0.0,0
+categorical__last_traffic_source_us.yhs4.search.yahoo.com,0.0,0.0,0
+categorical__last_traffic_source_uweoconnect.extn.washington.edu,0.0,0.0,0
+categorical__last_traffic_source_vk.com,0.0,0.0,0
+categorical__last_traffic_source_voice.google.com,0.0,0.0,0
+categorical__last_traffic_source_wanelo.com,0.0,0.0,0
+categorical__last_traffic_source_wap.sogou.com,0.0,0.0,0
+categorical__last_traffic_source_web.facebook.com,0.0,0.0,0
+categorical__last_traffic_source_web.mail.comcast.net,0.0,0.0,0
+categorical__last_traffic_source_web.skype.com,0.0,0.0,0
+categorical__last_traffic_source_web.telegram.org,0.0,0.0,0
+categorical__last_traffic_source_web.whatsapp.com,0.0,0.0,0
+categorical__last_traffic_source_wheretoget.it,0.0,0.0,0
+categorical__last_traffic_source_yandex,0.0,0.0,0
+categorical__last_traffic_medium_(none),0.0,0.0,0
+categorical__last_traffic_medium_(not set),0.0,0.0,0
+categorical__last_traffic_medium_affiliate,0.0,0.0,0
+categorical__last_traffic_medium_cpm,0.0,0.0,0

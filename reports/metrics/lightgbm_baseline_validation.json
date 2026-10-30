@@ -1,0 +1,113 @@
+{
+  "accuracy_at_0_5": 0.9976256874293069,
+  "average_precision": 0.03429794654579601,
+  "brier_score": 0.002299733602947743,
+  "by_cutoff": [
+    {
+      "average_precision": 0.04465928736100801,
+      "cutoff_date": "2017-05-15",
+      "log_loss": 0.016852179031043663,
+      "positive_rate": 0.001941859570868261,
+      "positives": 101,
+      "roc_auc": 0.930833828118995,
+      "rows": 52012
+    },
+    {
+      "average_precision": 0.0279902691187655,
+      "cutoff_date": "2017-05-22",
+      "log_loss": 0.019033647114787704,
+      "positive_rate": 0.0018562964074101853,
+      "positives": 99,
+      "roc_auc": 0.8981049956290879,
+      "rows": 53332
+    },
+    {
+      "average_precision": 0.03186636314170976,
+      "cutoff_date": "2017-05-29",
+      "log_loss": 0.017216679884911625,
+      "positive_rate": 0.0018384533270074724,
+      "positives": 93,
+      "roc_auc": 0.9222513330390308,
+      "rows": 50586
+    },
+    {
+      "average_precision": 0.04067100134438225,
+      "cutoff_date": "2017-06-05",
+      "log_loss": 0.02221163360405983,
+      "positive_rate": 0.002236590622585499,
+      "positives": 110,
+      "roc_auc": 0.9177026521326733,
+      "rows": 49182
+    }
+  ],
+  "comparison_to_dummy": {
+    "average_precision_absolute_change": 0.032333166328158816,
+    "average_precision_ratio": 17.456378193303504,
+    "brier_score_absolute_change": 0.0003387082314592702,
+    "log_loss_absolute_change": 0.004556000260377856,
+    "roc_auc_absolute_change": 0.4177060296461258
+  },
+  "comparison_to_logistic": {
+    "average_precision_absolute_change": -0.013596543907893381,
+    "average_precision_ratio": 0.7161146557965726,
+    "brier_score_absolute_change": 0.0003868176188599557,
+    "log_loss_absolute_change": 0.008231628243773492,
+    "roc_auc_absolute_change": -0.0232168517806558
+  },
+  "confusion_matrix_at_0_5": {
+    "false_negative": 390,
+    "false_positive": 97,
+    "true_negative": 204612,
+    "true_positive": 13
+  },
+  "contract_version": "modeling_v1",
+  "created_at_utc": "2026-10-30T16:03:50.732274+00:00",
+  "evaluation_split": "validation",
+  "fit_seconds": 25.159039875026792,
+  "fit_split": "train",
+  "fitted_tree_count": 100,
+  "lightgbm_version": "4.7.0",
+  "log_loss": 0.01879438324555126,
+  "model_parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 1.0,
+    "deterministic": true,
+    "force_col_wise": true,
+    "learning_rate": 0.1,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "n_estimators": 100,
+    "num_leaves": 31,
+    "objective": "binary",
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 1.0,
+    "subsample_freq": 0
+  },
+  "predicted_positive_rate_at_0_5": 0.0005362923670970006,
+  "raw_feature_count": 25,
+  "roc_auc": 0.9177060296461258,
+  "run_type": "lightgbm_baseline",
+  "score_quantiles": {
+    "0.0": 0.0,
+    "0.5": 2.9894544728353867e-05,
+    "0.9": 0.0036575554100081956,
+    "0.99": 0.0325776030159939,
+    "0.999": 0.1920624001536193,
+    "1.0": 1.0
+  },
+  "sklearn_version": "1.9.1",
+  "source_table": "ml-project-513100.purchase_propensity.modeling_dataset_v1",
+  "test_accessed": false,
+  "train_positive_rate": 0.001639949254059946,
+  "train_positives": 3635,
+  "train_rows": 2216532,
+  "transformed_feature_count": 514,
+  "unique_score_count": 43628,
+  "validation_positive_rate": 0.001964780217637193,
+  "validation_positives": 403,
+  "validation_predict_seconds": 0.7067807917483151,
+  "validation_rows": 205112
+}
