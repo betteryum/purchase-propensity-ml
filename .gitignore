@@ -22,7 +22,6 @@ data/processed/
 *.parquet
 
 # Models and experiment artifacts
-models/
 artifacts/
 mlruns/
 
@@ -30,4 +29,4 @@ mlruns/
 .ipynb_checkpoints/
 
 # macOS
-.DS_Store
+.DS_Store*.joblib

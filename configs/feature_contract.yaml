@@ -1,0 +1,89 @@
+version: modeling_v1
+
+source:
+  project: ml-project-513100
+  dataset: purchase_propensity
+  table: modeling_dataset_v1
+  expected_rows: 2841748
+  expected_columns: 37
+
+target: future_purchase_14d
+split_column: data_split
+
+identifier_columns:
+  - visitor_id
+  - cutoff_date
+
+numeric_features:
+  - sessions_7d
+  - sessions_30d
+  - pageviews_7d
+  - pageviews_30d
+  - hits_30d
+  - time_on_site_seconds_30d
+  - avg_pageviews_per_session_30d
+  - max_pageviews_in_session_30d
+  - bounced_sessions_30d
+  - bounce_rate_30d
+  - mobile_sessions_30d
+  - mobile_session_rate_30d
+  - prior_purchase_sessions_30d
+  - prior_transactions_30d
+  - prior_revenue_30d
+  - days_since_last_session
+  - active_days_30d
+  - distinct_countries_30d
+  - distinct_device_categories_30d
+
+categorical_features:
+  - last_operating_system
+  - last_device_category
+  - last_country
+  - last_channel_grouping
+  - last_traffic_source
+  - last_traffic_medium
+
+audit_columns:
+  - feature_window_start
+  - feature_window_end_exclusive
+  - feature_min_session_date
+  - feature_max_session_date
+  - label_window_start
+  - label_window_end_exclusive
+  - future_purchase_sessions_14d
+  - future_first_purchase_date
+
+forbidden_model_columns:
+  - visitor_id
+  - cutoff_date
+  - data_split
+  - future_purchase_14d
+  - feature_window_start
+  - feature_window_end_exclusive
+  - feature_min_session_date
+  - feature_max_session_date
+  - label_window_start
+  - label_window_end_exclusive
+  - future_purchase_sessions_14d
+  - future_first_purchase_date
+
+allowed_download_splits:
+  - train
+  - validation
+
+locked_splits:
+  - test
+  - purged
+
+expected_split_rows:
+  train: 2216532
+  validation: 205112
+  test: 259007
+  purged: 161097
+
+expected_split_positives:
+  train: 3635
+  validation: 403
+  test: 551
+  purged: 349
+
