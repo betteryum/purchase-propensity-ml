@@ -1,0 +1,26 @@
+{
+  "artifact_root": ".mlflow/artifacts",
+  "created_at_utc": "2026-10-30T16:53:38.694583+00:00",
+  "experiment": "purchase-propensity-phase3-validation",
+  "raw_scorecard_sha256": "c77508ac02fd180320662daaade4ac6c039d9a6c2c85b73e6788648ff31365a2",
+  "runs": [
+    {
+      "model": "dummy_prior",
+      "run_id": "d73eea587a9742579aea8678cfa3f021",
+      "status": "existing"
+    },
+    {
+      "model": "lightgbm_baseline",
+      "run_id": "63edfe4b280242f18a5ea685e6204644",
+      "status": "existing"
+    },
+    {
+      "model": "logistic_baseline",
+      "run_id": "44c516593d2c49d398f796a8115d5c1c",
+      "status": "existing"
+    }
+  ],
+  "scorecard_fingerprint": "a98c808744b875a72635c6ac2aad00ac178eef417b1ea08f3a73ae1c3a6a7da7",
+  "test_accessed": false,
+  "tracking_backend": ".mlflow/mlflow.db"
+}
