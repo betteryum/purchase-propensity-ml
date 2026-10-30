@@ -30,3 +30,6 @@ mlruns/
 
 # macOS
 .DS_Store*.joblib
+
+/.mlflow/
+/mlruns/
