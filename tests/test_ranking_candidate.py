@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from scipy import sparse
 
 
 pytest.importorskip("lightgbm")
@@ -132,3 +133,28 @@ def test_lambdarank_configuration_focuses_on_top_of_each_query() -> None:
     assert params["lambdarank_truncation_level"] == 110
     assert params["n_estimators"] == 123
     assert params["deterministic"] is True
+
+
+def test_ranker_accepts_one_sparse_validation_matrix() -> None:
+    spec = load_config(CONFIG)["candidates"][0]
+    ranker = ranker_from_spec(spec, n_estimators=2, n_jobs=1, verbosity=-1)
+    X = sparse.csr_matrix(
+        np.array(
+            [
+                [1.0, 0.0], [0.9, 0.1], [0.2, 0.8], [0.0, 1.0],
+                [1.0, 0.0], [0.8, 0.2], [0.1, 0.9], [0.0, 1.0],
+            ]
+        )
+    )
+    y = np.array([1, 0, 0, 0, 1, 0, 0, 0], dtype=np.int8)
+    groups = np.array([4, 4], dtype=np.int32)
+    ranker.fit(
+        X,
+        y,
+        group=groups,
+        eval_X=X,
+        eval_y=y,
+        eval_group=[groups],
+        eval_metric=make_weekly_ndcg_metric(groups),
+    )
+    assert ranker.booster_ is not None

@@ -51,6 +51,14 @@ within deterministic subsets of a week, while final ranking metrics still rank
 all visitors together within the full week. The shared model function can still
 generalize across chunks, but the approximation must remain documented.
 
+During the interface migration required by LightGBM 4.7, `eval_X` and `eval_y`
+were initially passed as Python lists. The new API expects one validation matrix
+directly, or a tuple when several validation matrices are supplied. Passing a
+list containing a scipy sparse matrix caused `Data list can only be of ndarray
+or Sequence`. The corrected implementation passes the single sparse matrix and
+label vector directly, while `eval_group` remains a list aligned to the one
+validation set. A small sparse-matrix fit test now protects this contract.
+
 References:
 
 - [LightGBM `LGBMRanker` API](https://lightgbm.readthedocs.io/en/stable/pythonapi/lightgbm.LGBMRanker.html)

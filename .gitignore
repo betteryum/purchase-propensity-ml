@@ -37,3 +37,5 @@ mlruns/
 /.mlflow/
 /mlruns/
 /sql/debug 检查日志.sql
+# Local MLflow run registries
+reports/metrics/*_registry.json
