@@ -26,7 +26,6 @@ from purchase_propensity.evaluation.ranking import (
     DEFAULT_TOP_FRACTIONS,
     evaluate_ranking_scores,
 )
-from purchase_propensity.experiments.run_catboost import sorted_inputs
 from purchase_propensity.experiments.run_regularized_lightgbm import (
     modeling_contract,
     temporal_inner_split,
@@ -56,7 +55,7 @@ def load_config(path: Path) -> dict[str, Any]:
 
 
 def group_sizes(metadata: pd.DataFrame) -> np.ndarray:
-    """Return contiguous query sizes after checking chronological grouping."""
+    """Return the original contiguous cutoff sizes."""
 
     dates = pd.to_datetime(metadata["cutoff_date"]).reset_index(drop=True)
     if not dates.is_monotonic_increasing:
@@ -66,6 +65,53 @@ def group_sizes(metadata: pd.DataFrame) -> np.ndarray:
     if int(counts.sum()) != len(metadata):
         raise ValueError("Ranking group sizes do not sum to row count.")
     return counts
+
+
+def query_ordered_inputs(inputs: ModelInputs) -> ModelInputs:
+    """Order by cutoff and a label-free stable hash before query chunking."""
+
+    metadata = inputs.metadata.reset_index(drop=True)
+    order = (
+        metadata.assign(
+            _cutoff=pd.to_datetime(metadata["cutoff_date"]),
+            _visitor_hash=pd.util.hash_pandas_object(
+                metadata["visitor_id"].astype("string"), index=False
+            ).to_numpy(dtype="uint64"),
+            _visitor=metadata["visitor_id"].astype(str),
+            _position=np.arange(len(metadata)),
+        )
+        .sort_values(
+            ["_cutoff", "_visitor_hash", "_visitor", "_position"],
+            kind="stable",
+        )["_position"]
+        .to_numpy()
+    )
+    return ModelInputs(
+        X=inputs.X.iloc[order].reset_index(drop=True),
+        y=inputs.y.iloc[order].reset_index(drop=True),
+        metadata=inputs.metadata.iloc[order].reset_index(drop=True),
+    )
+
+
+def query_group_sizes(
+    metadata: pd.DataFrame, *, max_query_rows: int
+) -> np.ndarray:
+    """Split each cutoff into deterministic contiguous queries of <= limit."""
+
+    if max_query_rows < 1:
+        raise ValueError("max_query_rows must be positive.")
+    cutoff_sizes = group_sizes(metadata)
+    query_sizes: list[int] = []
+    for cutoff_size in cutoff_sizes:
+        remaining = int(cutoff_size)
+        while remaining:
+            size = min(remaining, max_query_rows)
+            query_sizes.append(size)
+            remaining -= size
+    result = np.asarray(query_sizes, dtype="int32")
+    if int(result.sum()) != len(metadata) or int(result.max()) > max_query_rows:
+        raise ValueError("Invalid LightGBM ranking query construction.")
+    return result
 
 
 def ndcg_at_fraction(
@@ -119,6 +165,31 @@ def mean_weekly_ndcg_at_1pct(
     )
 
 
+def make_weekly_ndcg_metric(
+    weekly_cutoff_sizes: np.ndarray,
+) -> Any:
+    """Bind original weekly boundaries while LightGBM trains on query chunks."""
+
+    sizes = np.asarray(weekly_cutoff_sizes, dtype="int32")
+
+    def metric(
+        y_true: np.ndarray,
+        y_score: np.ndarray,
+        weight: np.ndarray | None,
+        group: np.ndarray,
+    ) -> tuple[str, float, bool]:
+        del weight
+        if int(np.asarray(group).sum()) != int(sizes.sum()):
+            raise ValueError("LightGBM query chunks and weekly cutoffs are misaligned.")
+        return (
+            "mean_weekly_ndcg_at_1pct",
+            ndcg_at_fraction(y_true, y_score, sizes, top_fraction=0.01),
+            True,
+        )
+
+    return metric
+
+
 def ranker_from_spec(
     spec: dict[str, Any],
     *,
@@ -163,6 +234,7 @@ def select_tree_count(
     contract: FeatureContract,
     *,
     categorical_min_frequency: int,
+    max_query_rows: int,
     stopping_rounds: int,
     min_delta: float,
     n_jobs: int,
@@ -174,8 +246,13 @@ def select_tree_count(
     stop_X = train_inputs.X.iloc[split.early_stopping_indices]
     stop_y = train_inputs.y.iloc[split.early_stopping_indices]
     stop_metadata = train_inputs.metadata.iloc[split.early_stopping_indices]
-    fit_groups = group_sizes(fit_metadata)
-    stop_groups = group_sizes(stop_metadata)
+    fit_groups = query_group_sizes(
+        fit_metadata, max_query_rows=max_query_rows
+    )
+    stop_groups = query_group_sizes(
+        stop_metadata, max_query_rows=max_query_rows
+    )
+    stop_weekly_cutoff_sizes = group_sizes(stop_metadata)
     preprocessor = build_linear_preprocessor(
         contract, categorical_min_frequency=categorical_min_frequency
     )
@@ -192,10 +269,11 @@ def select_tree_count(
         transformed_fit,
         fit_y,
         group=fit_groups,
-        eval_set=[(transformed_stop, stop_y)],
+        eval_X=[transformed_stop],
+        eval_y=[stop_y],
         eval_group=[stop_groups],
         eval_names=["inner_early_stopping"],
-        eval_metric=mean_weekly_ndcg_at_1pct,
+        eval_metric=make_weekly_ndcg_metric(stop_weekly_cutoff_sizes),
         callbacks=[
             lgb.early_stopping(
                 stopping_rounds=stopping_rounds,
@@ -221,6 +299,8 @@ def select_tree_count(
         "early_stopping_cutoffs": split.early_stopping_cutoffs,
         "fit_groups": int(len(fit_groups)),
         "early_stopping_groups": int(len(stop_groups)),
+        "max_query_rows": int(max_query_rows),
+        "early_stopping_weekly_cutoffs": int(len(stop_weekly_cutoff_sizes)),
         "fit_rows": int(len(fit_y)),
         "early_stopping_rows": int(len(stop_y)),
         "fit_positives": int(fit_y.sum()),
@@ -239,6 +319,7 @@ def fit_full_train(
     *,
     tree_count: int,
     categorical_min_frequency: int,
+    max_query_rows: int,
     n_jobs: int,
     verbosity: int,
 ) -> tuple[Pipeline, float]:
@@ -249,7 +330,9 @@ def fit_full_train(
     ranker = ranker_from_spec(
         spec, n_estimators=tree_count, n_jobs=n_jobs, verbosity=verbosity
     )
-    groups = group_sizes(train_inputs.metadata)
+    groups = query_group_sizes(
+        train_inputs.metadata, max_query_rows=max_query_rows
+    )
     started = time.perf_counter()
     ranker.fit(transformed, train_inputs.y, group=groups)
     elapsed = time.perf_counter() - started
@@ -417,6 +500,7 @@ def candidate_fingerprint(spec: dict[str, Any], config: dict[str, Any], contract
         "contract_version": contract_version,
         "representation": config["representation"],
         "business_target": config["business_target"],
+        "query_construction": config["query_construction"],
         "inner_validation": config["inner_validation"],
         "candidate": spec,
     }
@@ -455,8 +539,8 @@ def main() -> None:
     print("Loading, ordering, and grouping complete train and validation splits ...")
     train = load_local_split("train", contract, columns=contract.download_columns, manifest_path=args.manifest)
     validation = load_local_split("validation", contract, columns=contract.download_columns, manifest_path=args.manifest)
-    train_inputs = sorted_inputs(split_model_inputs(train.loc[:, list(model_contract.download_columns)], model_contract, expected_split="train"))
-    validation_inputs = sorted_inputs(split_model_inputs(validation.loc[:, list(model_contract.download_columns)], model_contract, expected_split="validation"))
+    train_inputs = query_ordered_inputs(split_model_inputs(train.loc[:, list(model_contract.download_columns)], model_contract, expected_split="train"))
+    validation_inputs = query_ordered_inputs(split_model_inputs(validation.loc[:, list(model_contract.download_columns)], model_contract, expected_split="validation"))
     del train, validation
     gc.collect()
     inner = config["inner_validation"]
@@ -483,6 +567,7 @@ def main() -> None:
         trees, stopping = select_tree_count(
             spec, train_inputs, split, model_contract,
             categorical_min_frequency=int(config["representation"]["categorical_min_frequency"]),
+            max_query_rows=int(config["query_construction"]["max_query_rows"]),
             stopping_rounds=int(inner["stopping_rounds"]),
             min_delta=float(inner["min_delta"]), n_jobs=args.n_jobs, verbosity=args.verbosity,
         )
@@ -490,6 +575,7 @@ def main() -> None:
         pipeline, fit_seconds = fit_full_train(
             spec, train_inputs, model_contract, tree_count=trees,
             categorical_min_frequency=int(config["representation"]["categorical_min_frequency"]),
+            max_query_rows=int(config["query_construction"]["max_query_rows"]),
             n_jobs=args.n_jobs, verbosity=args.verbosity,
         )
         result = evaluate_pipeline(pipeline, validation_inputs)
@@ -517,8 +603,13 @@ def main() -> None:
             "transformed_feature_count": len(pipeline.named_steps["preprocessor"].get_feature_names_out()),
             "group_column": config["business_target"]["group_column"],
             "top_fraction": config["business_target"]["top_fraction"],
-            "train_group_count": len(group_sizes(train_inputs.metadata)),
-            "validation_group_count": len(group_sizes(validation_inputs.metadata)),
+            "original_train_cutoff_count": len(group_sizes(train_inputs.metadata)),
+            "original_validation_cutoff_count": len(group_sizes(validation_inputs.metadata)),
+            "train_group_count": len(query_group_sizes(train_inputs.metadata, max_query_rows=int(config["query_construction"]["max_query_rows"]))),
+            "validation_group_count": len(query_group_sizes(validation_inputs.metadata, max_query_rows=int(config["query_construction"]["max_query_rows"]))),
+            "max_query_rows": int(config["query_construction"]["max_query_rows"]),
+            "query_strategy": config["query_construction"]["strategy"],
+            "query_uses_target": config["query_construction"]["uses_target"],
             "inner_purge_cutoffs": json.dumps(split.purge_cutoffs),
             "inner_early_stopping_cutoffs": json.dumps(split.early_stopping_cutoffs),
         }

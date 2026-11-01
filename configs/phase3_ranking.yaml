@@ -12,6 +12,14 @@ business_target:
   top_fraction: 0.01
   early_stopping_metric: mean_weekly_ndcg_at_1pct
 
+query_construction:
+  # LightGBM enforces a maximum of 10,000 rows in one ranking query. Weekly
+  # cutoffs contain roughly 45k-99k rows, so each cutoff is deterministically
+  # divided into label-free chunks for training only. Evaluation remains weekly.
+  max_query_rows: 10000
+  strategy: deterministic_visitor_hash_chunks_within_cutoff
+  uses_target: false
+
 inner_validation:
   early_stopping_cutoffs: 4
   purge_cutoffs: 1
@@ -35,7 +43,7 @@ candidates:
     subsample: 0.8
     subsample_freq: 1
     colsample_bytree: 0.8
-    lambdarank_truncation_level: 1000
+    lambdarank_truncation_level: 110
 
   - name: rank_q1_rank_xendcg
     hypothesis: XE-NDCG provides a faster alternative with similar ranking quality

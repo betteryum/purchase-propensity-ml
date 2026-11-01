@@ -14,9 +14,13 @@ from purchase_propensity.experiments.run_ranking import (
     group_sizes,
     load_config,
     mean_weekly_ndcg_at_1pct,
+    make_weekly_ndcg_metric,
     ndcg_at_fraction,
     ranker_from_spec,
+    query_group_sizes,
+    query_ordered_inputs,
 )
+from purchase_propensity.features.preprocessing import ModelInputs
 
 
 CONFIG = Path("configs/phase3_ranking.yaml")
@@ -40,6 +44,35 @@ def test_group_sizes_reject_unsorted_cutoffs() -> None:
         group_sizes(metadata)
 
 
+def test_large_cutoff_is_split_without_using_labels() -> None:
+    metadata = pd.DataFrame(
+        {
+            "cutoff_date": ["2017-01-02"] * 25001,
+            "visitor_id": [f"v-{i}" for i in range(25001)],
+        }
+    )
+    assert query_group_sizes(metadata, max_query_rows=10000).tolist() == [
+        10000, 10000, 5001
+    ]
+
+
+def test_query_order_is_deterministic_and_label_independent() -> None:
+    metadata = pd.DataFrame(
+        {
+            "visitor_id": ["c", "a", "b"],
+            "cutoff_date": ["2017-01-02"] * 3,
+            "data_split": ["train"] * 3,
+        }
+    )
+    first = query_ordered_inputs(
+        ModelInputs(pd.DataFrame({"x": [3, 1, 2]}), pd.Series([0, 1, 0]), metadata)
+    )
+    second = query_ordered_inputs(
+        ModelInputs(pd.DataFrame({"x": [3, 1, 2]}), pd.Series([1, 0, 1]), metadata)
+    )
+    assert first.metadata["visitor_id"].tolist() == second.metadata["visitor_id"].tolist()
+
+
 def test_weekly_fractional_ndcg_rewards_correct_top_order() -> None:
     labels = np.array([1, 0, 0, 0, 1, 0, 0, 0], dtype=np.int8)
     groups = np.array([4, 4], dtype=np.int32)
@@ -51,6 +84,8 @@ def test_weekly_fractional_ndcg_rewards_correct_top_order() -> None:
     assert name == "mean_weekly_ndcg_at_1pct"
     assert 0 <= value <= 1
     assert maximize is True
+    metric = make_weekly_ndcg_metric(groups)
+    assert metric(labels, perfect, None, np.array([2, 2, 2, 2]))[0] == name
 
 
 def test_ranking_margin_evaluation_does_not_claim_probability_metrics() -> None:
@@ -75,6 +110,8 @@ def test_candidate_chain_uses_business_group_and_r4_capacity_controls() -> None:
     config = load_config(CONFIG)
     assert config["business_target"]["group_column"] == "cutoff_date"
     assert config["business_target"]["top_fraction"] == 0.01
+    assert config["query_construction"]["max_query_rows"] == 10000
+    assert config["query_construction"]["uses_target"] is False
     assert [row["objective"] for row in config["candidates"]] == [
         "lambdarank", "rank_xendcg"
     ]
@@ -92,6 +129,6 @@ def test_lambdarank_configuration_focuses_on_top_of_each_query() -> None:
     params = ranker.get_params()
     assert params["objective"] == "lambdarank"
     assert params["label_gain"] == [0, 1]
-    assert params["lambdarank_truncation_level"] == 1000
+    assert params["lambdarank_truncation_level"] == 110
     assert params["n_estimators"] == 123
     assert params["deterministic"] is True
