@@ -1,0 +1,25 @@
+{
+  "contract_version": "modeling_v1",
+  "created_at_utc": "2026-11-01T19:44:19.526169+00:00",
+  "experiment": "purchase-propensity-phase3-validation",
+  "logistic_baseline_average_precision": 0.04789449045368939,
+  "logistic_baseline_expected_lift_at_1pct": 25.287389397009356,
+  "runs": [
+    {
+      "ap_change_vs_logistic_baseline": 0.0,
+      "average_precision": 0.04789449045368939,
+      "expected_lift_at_1pct": 25.287389397009356,
+      "lift_change_vs_logistic_baseline": 0.0,
+      "name": "logistic_drop_zero_variance",
+      "run_id": "48869f8ecf584ff9b5c39b434810484e",
+      "status": "created"
+    }
+  ],
+  "stages_run": [
+    "zero-variance"
+  ],
+  "test_accessed": false,
+  "zero_variance_features": [
+    "distinct_device_categories_30d"
+  ]
+}
