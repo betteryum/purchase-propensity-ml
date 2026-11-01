@@ -1,0 +1,53 @@
+version: cutoff-group-ranking-v1
+
+representation:
+  drop_features:
+    - distinct_device_categories_30d
+  categorical_min_frequency: 500
+  expected_raw_features: 24
+  expected_transformed_features: 182
+
+business_target:
+  group_column: cutoff_date
+  top_fraction: 0.01
+  early_stopping_metric: mean_weekly_ndcg_at_1pct
+
+inner_validation:
+  early_stopping_cutoffs: 4
+  purge_cutoffs: 1
+  stopping_rounds: 75
+  min_delta: 0.00001
+
+# Both candidates inherit the accepted R4 capacity controls. The experiment
+# changes the learning objective, not the feature set or tree capacity.
+candidates:
+  - name: rank_q0_lambdarank
+    hypothesis: pairwise ranking by weekly cutoff improves top-one-percent lift
+    objective: lambdarank
+    learning_rate: 0.05
+    max_estimators: 2000
+    num_leaves: 15
+    max_depth: 5
+    min_child_samples: 500
+    min_child_weight: 1.0
+    reg_alpha: 0.5
+    reg_lambda: 5.0
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    lambdarank_truncation_level: 1000
+
+  - name: rank_q1_rank_xendcg
+    hypothesis: XE-NDCG provides a faster alternative with similar ranking quality
+    objective: rank_xendcg
+    learning_rate: 0.05
+    max_estimators: 2000
+    num_leaves: 15
+    max_depth: 5
+    min_child_samples: 500
+    min_child_weight: 1.0
+    reg_alpha: 0.5
+    reg_lambda: 5.0
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
