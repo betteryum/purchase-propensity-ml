@@ -129,8 +129,10 @@ def main() -> None:
     }
     write_json(args.data_root / "input_manifest.json", manifest)
     shutil.copy2(args.config, args.data_root / "phase3_ft_transformer.yaml")
-    wheel_dir = args.data_root / "wheels"
-    wheel_dir.mkdir(exist_ok=True)
+    # Keep the wheel at the dataset root. Kaggle CLI skips subdirectories by
+    # default, so a nested wheels/ directory could silently disappear from the
+    # uploaded private Dataset.
+    wheel_dir = args.data_root
     if not args.skip_wheel_download:
         subprocess.run(
             [
@@ -145,7 +147,7 @@ def main() -> None:
             ],
             check=True,
         )
-    wheels = list(wheel_dir.glob("rtdl_revisiting_models-0.0.2-*.whl"))
+    wheels = list(args.data_root.glob("rtdl_revisiting_models-0.0.2-*.whl"))
     if len(wheels) != 1:
         raise RuntimeError("Expected exactly one pinned RTDL wheel in the data package.")
     dataset_ref = f"{args.kaggle_username}/{args.dataset_slug}"

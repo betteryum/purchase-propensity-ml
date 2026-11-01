@@ -110,7 +110,7 @@ class TabularPreprocessor:
 
 
 def install_model_package() -> str:
-    wheel = locate_one("**/wheels/rtdl_revisiting_models-0.0.2-*.whl")
+    wheel = locate_one("**/rtdl_revisiting_models-0.0.2-*.whl")
     subprocess.run(
         [sys.executable, "-m", "pip", "install", "--no-index", str(wheel)],
         check=True,

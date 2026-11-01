@@ -130,7 +130,7 @@ reports/metrics/ft_transformer_registry.json
 /kaggle/input/<dataset-slug>/validation.parquet
 /kaggle/input/<dataset-slug>/input_manifest.json
 /kaggle/input/<dataset-slug>/phase3_ft_transformer.yaml
-/kaggle/input/<dataset-slug>/wheels/rtdl_revisiting_models-0.0.2-*.whl
+/kaggle/input/<dataset-slug>/rtdl_revisiting_models-0.0.2-*.whl
 /kaggle/working/issue53_evidence/
 /kaggle/working/issue53_evidence.zip
 ```
