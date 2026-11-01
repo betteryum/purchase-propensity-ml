@@ -1,0 +1,115 @@
+version: regularized-lightgbm-v1
+
+representation:
+  drop_features:
+    - distinct_device_categories_30d
+  categorical_min_frequency: 500
+  expected_raw_features: 24
+  expected_transformed_features: 182
+
+inner_validation:
+  early_stopping_cutoffs: 4
+  purge_cutoffs: 1
+  stopping_rounds: 75
+  min_delta: 0.00001
+  metric: average_precision
+
+# The sequence is intentionally cumulative. Each row changes one major factor
+# relative to the preceding candidate. R0 is the fixed-tree representation
+# reference; R1 introduces internally selected tree count.
+candidates:
+  - name: lgbm_r0_rare_fixed_100
+    hypothesis: isolate the adopted representation from tree regularization
+    use_early_stopping: false
+    learning_rate: 0.10
+    max_estimators: 100
+    num_leaves: 31
+    max_depth: -1
+    min_child_samples: 20
+    min_child_weight: 0.001
+    reg_alpha: 0.0
+    reg_lambda: 0.0
+    subsample: 1.0
+    subsample_freq: 0
+    colsample_bytree: 1.0
+    scale_pos_weight: 1.0
+
+  - name: lgbm_r1_internal_early_stopping
+    hypothesis: choose boosting rounds without touching outer validation
+    use_early_stopping: true
+    learning_rate: 0.05
+    max_estimators: 2000
+    num_leaves: 31
+    max_depth: -1
+    min_child_samples: 20
+    min_child_weight: 0.001
+    reg_alpha: 0.0
+    reg_lambda: 0.0
+    subsample: 1.0
+    subsample_freq: 0
+    colsample_bytree: 1.0
+    scale_pos_weight: 1.0
+
+  - name: lgbm_r2_leaf_constrained
+    hypothesis: larger leaves and shallower trees reduce rare-pattern overfit
+    use_early_stopping: true
+    learning_rate: 0.05
+    max_estimators: 2000
+    num_leaves: 15
+    max_depth: 5
+    min_child_samples: 500
+    min_child_weight: 1.0
+    reg_alpha: 0.0
+    reg_lambda: 0.0
+    subsample: 1.0
+    subsample_freq: 0
+    colsample_bytree: 1.0
+    scale_pos_weight: 1.0
+
+  - name: lgbm_r3_l1_l2_regularized
+    hypothesis: L1 and L2 shrink noisy split contributions
+    use_early_stopping: true
+    learning_rate: 0.05
+    max_estimators: 2000
+    num_leaves: 15
+    max_depth: 5
+    min_child_samples: 500
+    min_child_weight: 1.0
+    reg_alpha: 0.5
+    reg_lambda: 5.0
+    subsample: 1.0
+    subsample_freq: 0
+    colsample_bytree: 1.0
+    scale_pos_weight: 1.0
+
+  - name: lgbm_r4_stochastic_regularized
+    hypothesis: row and column sampling improve temporal generalization
+    use_early_stopping: true
+    learning_rate: 0.05
+    max_estimators: 2000
+    num_leaves: 15
+    max_depth: 5
+    min_child_samples: 500
+    min_child_weight: 1.0
+    reg_alpha: 0.5
+    reg_lambda: 5.0
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    scale_pos_weight: 1.0
+
+  - name: lgbm_r5_weighted_sensitivity
+    hypothesis: moderate positive weighting may improve top-K ranking
+    use_early_stopping: true
+    learning_rate: 0.05
+    max_estimators: 2000
+    num_leaves: 15
+    max_depth: 5
+    min_child_samples: 500
+    min_child_weight: 1.0
+    reg_alpha: 0.5
+    reg_lambda: 5.0
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    scale_pos_weight: sqrt_imbalance
