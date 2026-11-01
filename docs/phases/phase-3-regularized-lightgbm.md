@@ -160,3 +160,56 @@ as the final probability model.
   <https://lightgbm.readthedocs.io/en/stable/Python-Intro.html>
 - LightGBM scikit-learn API:
   <https://lightgbm.readthedocs.io/en/stable/Python-API.html>
+
+## Observed validation results
+
+All six current MLflow runs passed the Issue #50 acceptance checks with
+`git.dirty=false` and `test_accessed=false`.
+
+| Candidate | Trees | AP | ROC AUC | Log loss | Brier | Lift@1% | Weekly minimum Lift@1% |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R0 rare fixed 100 | 100 | 0.031555 | 0.925800 | 0.028183 | 0.002681 | 24.792 | 19.349 |
+| R1 internal early stopping | 49 | 0.035492 | 0.926310 | 0.011853 | 0.001984 | 26.031 | 21.499 |
+| R2 leaf constrained | 145 | 0.055201 | 0.946177 | 0.010298 | 0.001908 | 29.006 | **25.799** |
+| R3 L1/L2 regularized | 354 | 0.059395 | 0.946506 | 0.010270 | 0.001900 | 28.138 | 20.424 |
+| R4 stochastic regularized | 168 | **0.063404** | **0.946933** | **0.010212** | **0.001895** | **29.998** | 24.724 |
+| R5 weighted sensitivity | 362 | 0.040748 | 0.932000 | 0.049211 | 0.010082 | 29.502 | 23.649 |
+
+The Logistic benchmark had AP `0.047894`, ROC AUC `0.940923`, log loss
+`0.010563`, Brier `0.001913`, expected Lift@1% `25.287`, and minimum weekly
+Lift@1% `23.649`.
+
+### Sequential interpretation
+
+R0 showed that rare-category grouping alone did not repair the default tree
+model. R1 showed that an internally selected tree count substantially repaired
+probability loss but did not make ranking competitive with Logistic.
+
+R2 was the structural turning point. Increasing minimum leaf support and
+limiting tree depth raised AP from `0.035492` to `0.055201`, raised Lift@1%
+from `26.031` to `29.006`, and produced the strongest minimum weekly Lift.
+This supports the hypothesis that the default candidate overfit narrow local
+patterns.
+
+R3 improved pooled AP and probability losses but reduced Lift@1% and reduced
+minimum weekly Lift from `25.799` to `20.424`. L1/L2 regularization was useful
+in aggregate but did not provide acceptable temporal stability by itself.
+
+R4 added row and column sampling and produced the best pooled result on every
+reported probability and ranking metric. Its minimum weekly Lift remained
+above Logistic, although it was lower than R2. R4 is therefore the leading
+validation candidate and R2 remains the stability-oriented comparator.
+
+R5 demonstrated the documented probability cost of class weighting. Although
+its Lift@1% remained high, AP fell below Logistic and log loss and Brier became
+substantially worse. Calibration cannot repair its weaker ranking, so R5 is
+not shortlisted.
+
+## Issue #50 decision
+
+- Shortlist R4 `lgbm_r4_stochastic_regularized` as the validation leader.
+- Retain R2 `lgbm_r2_leaf_constrained` as a stability comparator.
+- Reject R0, R1, R3, and R5 from the final-model shortlist.
+- Do not access test.
+- Compare the shortlisted LightGBM candidates with CatBoost, the ranking
+  candidate, and later observation-window experiments before final selection.

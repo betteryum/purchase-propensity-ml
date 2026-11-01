@@ -1,0 +1,79 @@
+{
+  "contract_version": "modeling_v1",
+  "created_at_utc": "2026-11-01T20:12:29.869470+00:00",
+  "default_lightgbm_average_precision": 0.03429794654579601,
+  "experiment": "purchase-propensity-phase3-validation",
+  "issue": 50,
+  "logistic_benchmark_average_precision": 0.04789449045368939,
+  "logistic_benchmark_expected_lift_at_1pct": 25.287389397009356,
+  "protocol_version": "regularized-lightgbm-v1",
+  "runs": [
+    {
+      "ap_change_vs_default_lightgbm": -0.002743403295319191,
+      "ap_change_vs_logistic": -0.016339947203212572,
+      "average_precision": 0.03155454325047682,
+      "expected_lift_at_1pct": 24.791558232362114,
+      "lift_1pct_change_vs_logistic": -0.4958311646472424,
+      "name": "lgbm_r0_rare_fixed_100",
+      "run_id": "88dedd2bf1c74358bc99694eda51745d",
+      "selected_tree_count": 100,
+      "status": "created"
+    },
+    {
+      "ap_change_vs_default_lightgbm": 0.0011939904138501545,
+      "ap_change_vs_logistic": -0.012402553494043227,
+      "average_precision": 0.03549193695964616,
+      "expected_lift_at_1pct": 26.03113614398022,
+      "lift_1pct_change_vs_logistic": 0.7437467469708636,
+      "name": "lgbm_r1_internal_early_stopping",
+      "run_id": "9dd5561e42e14c9aa36e4828ae7721a7",
+      "selected_tree_count": 49,
+      "status": "created"
+    },
+    {
+      "ap_change_vs_default_lightgbm": 0.020902613390403883,
+      "ap_change_vs_logistic": 0.007306069482510502,
+      "average_precision": 0.05520055993619989,
+      "expected_lift_at_1pct": 29.006123131863674,
+      "lift_1pct_change_vs_logistic": 3.718733734854318,
+      "name": "lgbm_r2_leaf_constrained",
+      "run_id": "481ada9d7f0c46a19b6fa9dba5667af8",
+      "selected_tree_count": 145,
+      "status": "created"
+    },
+    {
+      "ap_change_vs_default_lightgbm": 0.025096661610008314,
+      "ap_change_vs_logistic": 0.011500117702114933,
+      "average_precision": 0.05939460815580432,
+      "expected_lift_at_1pct": 28.138418593731,
+      "lift_1pct_change_vs_logistic": 2.851029196721644,
+      "name": "lgbm_r3_l1_l2_regularized",
+      "run_id": "31fe9a4277d34a9eada0ae0d9d4dc3b3",
+      "selected_tree_count": 354,
+      "status": "created"
+    },
+    {
+      "ap_change_vs_default_lightgbm": 0.02910609941643532,
+      "ap_change_vs_logistic": 0.015509555508541939,
+      "average_precision": 0.06340404596223133,
+      "expected_lift_at_1pct": 29.997785461158156,
+      "lift_1pct_change_vs_logistic": 4.710396064148799,
+      "name": "lgbm_r4_stochastic_regularized",
+      "run_id": "85a0150d05bf4961a892b1379bdc88b0",
+      "selected_tree_count": 168,
+      "status": "created"
+    },
+    {
+      "ap_change_vs_default_lightgbm": 0.006449580474648976,
+      "ap_change_vs_logistic": -0.007146963433244405,
+      "average_precision": 0.040747527020444985,
+      "expected_lift_at_1pct": 29.501954296510917,
+      "lift_1pct_change_vs_logistic": 4.2145648995015605,
+      "name": "lgbm_r5_weighted_sensitivity",
+      "run_id": "7fac4743372d4c0591f6f87a8245b348",
+      "selected_tree_count": 362,
+      "status": "created"
+    }
+  ],
+  "test_accessed": false
+}
