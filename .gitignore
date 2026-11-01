@@ -39,3 +39,8 @@ mlruns/
 /sql/debug 检查日志.sql
 # Local MLflow run registries
 reports/metrics/*_registry.json
+
+# Kaggle remote-compute staging and downloaded evidence
+kaggle_upload/
+kaggle_download/
+reports/metrics/ft_transformer_registry.json

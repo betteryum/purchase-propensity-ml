@@ -32,6 +32,9 @@ tree-lightgbm = [
 tree-catboost = [
   "catboost>=1.2,<2",
 ]
+kaggle-remote = [
+  "kaggle>=1.7,<3",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
