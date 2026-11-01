@@ -1,0 +1,42 @@
+version: feature-experiments-v1
+
+# This threshold is fitted on train only. 500 rows is 0.0226% of the
+# 2,216,532-row training split. It is a project hypothesis, not a Google or
+# scikit-learn default, and must be judged on the fixed validation protocol.
+rare_category_min_frequency: 500
+
+known_zero_variance_candidates:
+  - distinct_device_categories_30d
+
+feature_groups:
+  activity_engagement:
+    - sessions_7d
+    - sessions_30d
+    - pageviews_7d
+    - pageviews_30d
+    - hits_30d
+    - time_on_site_seconds_30d
+    - avg_pageviews_per_session_30d
+    - max_pageviews_in_session_30d
+    - bounced_sessions_30d
+    - bounce_rate_30d
+  recency_breadth:
+    - days_since_last_session
+    - active_days_30d
+  purchase_history:
+    - prior_purchase_sessions_30d
+    - prior_transactions_30d
+    - prior_revenue_30d
+  device_context:
+    - mobile_sessions_30d
+    - mobile_session_rate_30d
+    - distinct_device_categories_30d
+    - last_operating_system
+    - last_device_category
+  geography:
+    - distinct_countries_30d
+    - last_country
+  acquisition:
+    - last_channel_grouping
+    - last_traffic_source
+    - last_traffic_medium

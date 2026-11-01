@@ -101,7 +101,11 @@ def split_model_inputs(
     )
 
 
-def build_linear_preprocessor(contract: FeatureContract) -> ColumnTransformer:
+def build_linear_preprocessor(
+    contract: FeatureContract,
+    *,
+    categorical_min_frequency: int | float | None = None,
+) -> ColumnTransformer:
     """Build the fixed preprocessing baseline for linear estimators.
 
     Fit this object on training rows only. Use transform, never fit, on
@@ -126,7 +130,12 @@ def build_linear_preprocessor(contract: FeatureContract) -> ColumnTransformer:
             (
                 "onehot",
                 OneHotEncoder(
-                    handle_unknown="ignore",
+                    handle_unknown=(
+                        "infrequent_if_exist"
+                        if categorical_min_frequency is not None
+                        else "ignore"
+                    ),
+                    min_frequency=categorical_min_frequency,
                     sparse_output=True,
                     dtype=np.float32,
                 ),
