@@ -1,0 +1,60 @@
+version: catboost-native-categorical-v1
+
+representation:
+  drop_features:
+    - distinct_device_categories_30d
+  expected_raw_features: 24
+  expected_numeric_features: 18
+  expected_categorical_features: 6
+  numeric_missing_strategy: median_fit_on_train
+  categorical_missing_token: __MISSING__
+  native_categorical: true
+
+ordering:
+  # The same visitor can appear at several weekly cutoffs. Sorting and has_time
+  # prevent a later cutoff row from preceding an earlier cutoff row when
+  # CatBoost constructs ordered categorical statistics.
+  has_time: true
+  sort_columns:
+    - cutoff_date
+    - visitor_id
+
+inner_validation:
+  early_stopping_cutoffs: 4
+  purge_cutoffs: 1
+  stopping_rounds: 75
+  metric: PRAUC:type=Classic
+
+candidates:
+  - name: catboost_c0_native_time_baseline
+    hypothesis: native ordered categorical statistics improve on one-hot trees
+    learning_rate: 0.05
+    max_iterations: 1500
+    depth: 6
+    l2_leaf_reg: 3.0
+    random_strength: 1.0
+    bootstrap_type: Bayesian
+    bagging_temperature: 1.0
+    max_ctr_complexity: 1
+
+  - name: catboost_c1_depth_regularized
+    hypothesis: shallower trees and stronger shrinkage reduce sparse-pattern overfit
+    learning_rate: 0.05
+    max_iterations: 1500
+    depth: 5
+    l2_leaf_reg: 10.0
+    random_strength: 2.0
+    bootstrap_type: Bayesian
+    bagging_temperature: 1.0
+    max_ctr_complexity: 1
+
+  - name: catboost_c2_bernoulli_stochastic
+    hypothesis: row subsampling improves temporal generalization without class weighting
+    learning_rate: 0.05
+    max_iterations: 1500
+    depth: 5
+    l2_leaf_reg: 10.0
+    random_strength: 2.0
+    bootstrap_type: Bernoulli
+    subsample: 0.8
+    max_ctr_complexity: 1

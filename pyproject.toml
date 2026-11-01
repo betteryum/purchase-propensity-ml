@@ -29,6 +29,9 @@ dev = [
 tree-lightgbm = [
   "lightgbm>=4.5,<5",
 ]
+tree-catboost = [
+  "catboost>=1.2,<2",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
