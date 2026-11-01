@@ -1,0 +1,62 @@
+{
+  "all_train": {
+    "maximum": 89619.0,
+    "mean": 148.65071020856004,
+    "minimum": 0.0,
+    "negative_count": 0,
+    "quantiles": {
+      "0.0": 0.0,
+      "0.5": 4.0,
+      "0.9": 350.0,
+      "0.99": 2147.0,
+      "0.999": 5382.407000000123,
+      "1.0": 89619.0
+    },
+    "rows": 2216532,
+    "zero_count": 1095574,
+    "zero_rate": 0.49427393784524654
+  },
+  "feature": "time_on_site_seconds_30d",
+  "known_provenance_caveat": "session staging used IFNULL(totals.timeOnSite, 0), so aggregate zero cannot distinguish measured zero from source NULL",
+  "negative_class": {
+    "maximum": 89619.0,
+    "mean": 146.9120166912423,
+    "minimum": 0.0,
+    "negative_count": 0,
+    "quantiles": {
+      "0.0": 0.0,
+      "0.5": 4.0,
+      "0.9": 346.0,
+      "0.99": 2119.0,
+      "0.999": 5291.0,
+      "1.0": 89619.0
+    },
+    "rows": 2212897,
+    "zero_count": 1095408,
+    "zero_rate": 0.49501083873311774
+  },
+  "positive_class": {
+    "maximum": 61040.0,
+    "mean": 1207.1237964236589,
+    "minimum": 0.0,
+    "negative_count": 0,
+    "quantiles": {
+      "0.0": 0.0,
+      "0.5": 561.0,
+      "0.9": 2927.6,
+      "0.99": 9229.159999999982,
+      "0.999": 33540.066000000195,
+      "1.0": 61040.0
+    },
+    "rows": 3635,
+    "zero_count": 166,
+    "zero_rate": 0.04566712517193948
+  },
+  "source_definition": "sum of session totals.timeOnSite over 30 days",
+  "spearman_correlations": {
+    "hits_30d": 0.9388437293319262,
+    "pageviews_30d": 0.94208581059209,
+    "sessions_30d": 0.3080267191948425,
+    "time_on_site_seconds_30d": 1.0
+  }
+}
