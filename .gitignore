@@ -52,3 +52,5 @@ reports/metrics/deep_sensitivity_screening_decision.json
 # Issue 23 generated registration outputs
 reports/metrics/observation_window_registry.json
 reports/metrics/observation_window_decision.json
+reports/metrics/calibration_registry.json
+reports/metrics/calibration_decision.json
