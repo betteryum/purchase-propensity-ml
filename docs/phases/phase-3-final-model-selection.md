@@ -115,5 +115,41 @@ python -m purchase_propensity.experiments.validate_final_selection
 
 ## Results
 
-Complete only after running the validator. Do not revise the selection rule in
-response to the result.
+The final-selection runner and validator completed successfully without accessing
+test.
+
+```text
+Selected model: lgbm_r4_stochastic_regularized
+Source run: 85a0150d05bf4961a892b1379bdc88b0
+Decision run: 6975f1898cd94aeaae9b142b3defc623
+Model URI: runs:/85a0150d05bf4961a892b1379bdc88b0/model
+AP: 0.063404
+Lift@1%: 29.998
+Weekly-min Lift@1%: 24.724
+Log loss: 0.010212
+Brier: 0.001895
+Test accessed: False
+```
+
+The shortlist's best Lift@1% was 29.998, making the 98% guardrail 29.398. R2's
+Lift@1% of 29.006 did not pass that guardrail. The best weekly-min Lift was R2's
+25.799, making the 95% guardrail 24.509; R4 passed with 24.724. R4 also had the
+stronger AP, log loss, and Brier score.
+
+The context models did not reopen their completed decisions. LambdaRank's marginally
+higher AP was accompanied by materially weaker top-1% and weekly-min Lift; CatBoost
+and the three-seed FT study did not beat R4; the symmetric-window and calibration
+experiments retained the mixed-window raw-probability representation.
+
+## Frozen decision
+
+- model: `lgbm_r4_stochastic_regularized`;
+- exact source run: `85a0150d05bf4961a892b1379bdc88b0`;
+- exact model URI: `runs:/85a0150d05bf4961a892b1379bdc88b0/model`;
+- feature representation: mixed 7-day + 30-day;
+- probability representation: raw;
+- dropped feature: `distinct_device_categories_30d`;
+- categorical minimum frequency: 500;
+- target: `future_purchase_14d`;
+- scoring unit: visitor-cutoff;
+- test policy: locked until Issue #26.
