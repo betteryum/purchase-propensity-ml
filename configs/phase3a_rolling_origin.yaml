@@ -1,0 +1,121 @@
+version: phase3a-rolling-origin-v1
+issue: 56
+phase: phase-3a
+experiment_family: rolling_origin_backtest
+
+governance:
+  purpose: retrospective_robustness_audit
+  may_change_final_selection: false
+  test_accessed: false
+  record_status: current
+
+data:
+  split: train
+  train_only_manifest: data/manifests/modeling_v1_train_only.json
+  train_only_manifest_sha256: a13457c1263170c79b9273969d4ae2c2c0d7d587de0ac0b254a1bdbbd9f47878
+  feature_contract: configs/feature_contract.yaml
+  feature_contract_sha256: 38d89fb1f12e7a3cc9e178913ff870bb157707c4633ebda1ccf403ce3dcf8783
+  label_horizon_days: 14
+
+evaluation:
+  top_fraction: 0.01
+  top_k_policy: within_cutoff
+  reported_top_k_metrics: tie_aware_expected
+  difference_direction: r4_minus_logistic
+  fold_summary_statistics:
+    - mean
+    - sample_sd
+    - min
+    - max
+
+models:
+  logistic:
+    model_name: logistic_baseline
+    model_family: logistic_regression
+    approved_source_run_id: 44c516593d2c49d398f796a8115d5c1c
+    representation:
+      drop_features: []
+      categorical_min_frequency: null
+    parameters:
+      solver: newton-cholesky
+      C: 1.0
+      l1_ratio: 0.0
+      class_weight: null
+      fit_intercept: true
+      tol: 0.0001
+      max_iter: 100
+
+  r4:
+    model_name: lgbm_r4_stochastic_regularized
+    model_family: gradient_boosted_tree
+    approved_source_run_id: 85a0150d05bf4961a892b1379bdc88b0
+    source_config: configs/phase3_regularized_lightgbm.yaml
+    source_config_sha256: 9335d1ec0b23645ec1a564cc1b909a954dd3db3914950fa3d95e0fcd5a9bbe2d
+    selected_tree_count: 168
+    random_state: 42
+    representation:
+      drop_features:
+        - distinct_device_categories_30d
+      categorical_min_frequency: 500
+    parameters:
+      boosting_type: gbdt
+      objective: binary
+      metric: average_precision
+      learning_rate: 0.05
+      num_leaves: 15
+      max_depth: 5
+      min_child_samples: 500
+      min_child_weight: 1.0
+      reg_alpha: 0.5
+      reg_lambda: 5.0
+      subsample: 0.8
+      subsample_freq: 1
+      colsample_bytree: 0.8
+      scale_pos_weight: 1.0
+      deterministic: true
+      force_col_wise: true
+
+folds:
+  - fold_id: 1
+    last_training_cutoff: "2016-11-14"
+    purged_cutoffs:
+      - "2016-11-21"
+      - "2016-11-28"
+    evaluation_cutoffs:
+      - "2016-12-05"
+      - "2016-12-12"
+      - "2016-12-19"
+      - "2016-12-26"
+
+  - fold_id: 2
+    last_training_cutoff: "2017-01-09"
+    purged_cutoffs:
+      - "2017-01-16"
+      - "2017-01-23"
+    evaluation_cutoffs:
+      - "2017-01-30"
+      - "2017-02-06"
+      - "2017-02-13"
+      - "2017-02-20"
+
+  - fold_id: 3
+    last_training_cutoff: "2017-02-13"
+    purged_cutoffs:
+      - "2017-02-20"
+      - "2017-02-27"
+    evaluation_cutoffs:
+      - "2017-03-06"
+      - "2017-03-13"
+      - "2017-03-20"
+      - "2017-03-27"
+
+  - fold_id: 4
+    last_training_cutoff: "2017-03-13"
+    purged_cutoffs:
+      - "2017-03-20"
+      - "2017-03-27"
+    evaluation_cutoffs:
+      - "2017-04-03"
+      - "2017-04-10"
+      - "2017-04-17"
+      - "2017-04-24"
