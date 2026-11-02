@@ -1,0 +1,114 @@
+version: observation-window-v1
+issue: 23
+
+source:
+  project: ml-project-513100
+  dataset: purchase_propensity
+  table: observation_window_dataset_v1
+  expected_rows: 8525244
+  expected_columns: 32
+
+windows_days:
+  - 7
+  - 14
+  - 30
+
+target: future_purchase_14d
+split_column: data_split
+identifier_columns:
+  - visitor_id
+  - cutoff_date
+
+numeric_features:
+  - has_history
+  - sessions
+  - pageviews
+  - hits
+  - time_on_site_seconds
+  - avg_pageviews_per_session
+  - max_pageviews_in_session
+  - bounced_sessions
+  - bounce_rate
+  - mobile_sessions
+  - mobile_session_rate
+  - prior_purchase_sessions
+  - prior_transactions
+  - prior_revenue
+  - days_since_last_session
+  - active_days
+  - distinct_countries
+
+categorical_features:
+  - last_operating_system
+  - last_device_category
+  - last_country
+  - last_channel_grouping
+  - last_traffic_source
+  - last_traffic_medium
+
+audit_columns:
+  - feature_window_start
+  - feature_window_end_exclusive
+  - feature_min_session_date
+  - feature_max_session_date
+
+expected_split_rows_per_window:
+  train: 2216532
+  validation: 205112
+  test: 259007
+  purged: 161097
+
+expected_split_positives_per_window:
+  train: 3635
+  validation: 403
+  test: 551
+  purged: 349
+
+allowed_download_splits:
+  - train
+  - validation
+locked_splits:
+  - test
+  - purged
+
+preprocessing:
+  categorical_min_frequency: 500
+
+inner_validation:
+  early_stopping_cutoffs: 4
+  purge_cutoffs: 1
+  stopping_rounds: 75
+  min_delta: 0.00001
+  metric: average_precision
+
+# Exact R4 settings. Tree count is reselected inside train for each window using
+# the same temporal early-stopping protocol; outer validation remains untouched.
+r4_model:
+  name: lgbm_r4_window
+  use_early_stopping: true
+  learning_rate: 0.05
+  max_estimators: 2000
+  num_leaves: 15
+  max_depth: 5
+  min_child_samples: 500
+  min_child_weight: 1.0
+  reg_alpha: 0.5
+  reg_lambda: 5.0
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  scale_pos_weight: 1.0
+
+mixed_window_r4_benchmark:
+  model_name: lgbm_r4_stochastic_regularized
+  average_precision: 0.063404
+  expected_lift_at_1pct: 29.998
+  weekly_min_expected_lift_at_1pct: 24.724
+
+adoption_rule:
+  minimum_ap_improvement: 0.001
+  maximum_lift_at_1pct_drop: 0.5
+  maximum_weekly_min_lift_drop: 1.0
+  tie_tolerance_ap: 0.0005
+  test_policy: locked
+

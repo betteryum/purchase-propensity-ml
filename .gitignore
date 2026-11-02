@@ -48,3 +48,7 @@ reports/metrics/ft_transformer_registry.json
 # Issue 54 local registration outputs
 reports/metrics/deep_sensitivity_registry.json
 reports/metrics/deep_sensitivity_screening_decision.json
+
+# Issue 23 generated registration outputs
+reports/metrics/observation_window_registry.json
+reports/metrics/observation_window_decision.json
