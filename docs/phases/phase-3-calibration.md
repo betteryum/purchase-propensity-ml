@@ -194,11 +194,45 @@ Open <http://127.0.0.1:5000> and filter `tags.issue = 24`.
 - [ ] Validator prints `Issue #24 acceptance checks passed`.
 - [ ] Decision record applies all adoption gates; no manual metric cherry-picking.
 
-## 10. Results to complete after execution
+## 10. Results
 
-Record the validator table, the selected representation for R2 and R4, and a short
-interpretation. Do not edit the decision simply because a method failed to improve
-the raw model.
+All four current MLflow runs passed the Issue #24 integrity checks. Every run used
+205,112 outer-validation rows with 403 positives, referenced its current Issue #50
+source model, had a clean Git state, and kept the test split locked.
+
+| Base | Method | Log loss | Raw log loss | ECE | Raw ECE | Brier | AP | Lift@1% | Weekly-min Lift | Adopted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| R2 | sigmoid | 0.010364 | 0.010298 | 0.000462 | 0.000162 | 0.001908 | 0.055201 | 29.006 | 25.799 | No |
+| R2 | isotonic | 0.010604 | 0.010298 | 0.000494 | 0.000162 | 0.001923 | 0.046792 | 28.647 | 24.650 | No |
+| R4 | sigmoid | 0.010262 | 0.010212 | 0.000362 | 0.000124 | 0.001896 | 0.063404 | 29.998 | 24.724 | No |
+| R4 | isotonic | 0.010426 | 0.010212 | 0.000521 | 0.000124 | 0.001905 | 0.054220 | 29.868 | 24.724 | No |
+
+### Interpretation
+
+The raw models were already well calibrated on this validation period. R2 and R4
+had raw ECE values of 0.000162 and 0.000124 respectively. Every post-hoc mapping
+made both log loss and ECE worse:
+
+- R2 sigmoid increased log loss by about 0.64% and ECE by about 185%;
+- R4 sigmoid increased log loss by about 0.49% and ECE by about 192%;
+- R2 isotonic increased log loss by about 2.97% and reduced AP by about 15.23%;
+- R4 isotonic increased log loss by about 2.10% and reduced AP by about 14.48%.
+
+Sigmoid preserved AP and top-1% ranking exactly, which is consistent with a monotone
+score transformation, but it did not improve probability quality. Isotonic created
+score ties and overfit the limited positive support in the calibration tail, hurting
+both probability metrics and ranking discrimination.
+
+### Decision
+
+- retain raw `lgbm_r2_leaf_constrained` probabilities;
+- retain raw `lgbm_r4_stochastic_regularized` probabilities;
+- do not promote either sigmoid or isotonic calibration;
+- carry the uncalibrated R4 representation into final validation selection;
+- keep the test split locked.
+
+This is a successful negative experiment: the pre-registered gates prevented a
+standard post-processing technique from being adopted merely because it was run.
 
 ## References
 
