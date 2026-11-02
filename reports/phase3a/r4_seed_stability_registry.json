@@ -1,0 +1,48 @@
+{
+  "created_at_utc": "2026-11-02T22:05:19.804101+00:00",
+  "experiment": "purchase-propensity-phase3-validation",
+  "experiment_family": "r4_seed_stability",
+  "git": {
+    "git.branch": "main",
+    "git.commit": "cd8efa90209bbf37fddf33c25bb4f7cf4bf42595",
+    "git.dirty": "false"
+  },
+  "issue": 57,
+  "phase": "phase-3a",
+  "protocol_version": "phase3a-r4-seed-stability-v1",
+  "runs": [
+    {
+      "experiment_fingerprint": "eac5eac590f1088ebab1ec4fc04feaa387e48c4ed03e6ec125d49ac06722a965",
+      "run_id": "97338397d2ac40f998420860a6b26a5c",
+      "seed": 42,
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "6834bed24a71f8c3a0771c3ffe64e5d8f04a3b1b83f8df8eb8f25699c965a27c",
+      "run_id": "b4b5f3ecc6c149f091b1de4bb7deced4",
+      "seed": 628,
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "f9136ee73908e742bb5701389a4406b17c17be1f1d50dba0825982abea598b45",
+      "run_id": "a7e8032fbf924ac18bb44979b600e086",
+      "seed": 2026,
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "b210087d39df3688d05470024e7b689b6ede3f49e75bdf692db2144939b06d7e",
+      "run_id": "f55f7f78d34443f989153c1797583e90",
+      "seed": 3407,
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "11c422599cf88384c33d24f3f4983e5a9a9ad280886cd51ac822d2012a4cd344",
+      "run_id": "7d70dbde727e48ceaa550525cf233f0a",
+      "seed": 2027,
+      "status": "created"
+    }
+  ],
+  "selected_seed_remains": 42,
+  "source_run_id": "85a0150d05bf4961a892b1379bdc88b0",
+  "test_accessed": false
+}

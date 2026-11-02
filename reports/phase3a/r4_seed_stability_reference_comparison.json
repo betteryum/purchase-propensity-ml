@@ -1,0 +1,81 @@
+{
+  "absolute_tolerance": 1e-06,
+  "all_metrics_within_tolerance": true,
+  "comparisons": [
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "average_precision",
+      "new_seed_42_value": 0.06340404596223133,
+      "source_value": 0.06340404596223133,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "roc_auc",
+      "new_seed_42_value": 0.9469331803529568,
+      "source_value": 0.9469331803529568,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "log_loss",
+      "new_seed_42_value": 0.010212281227382597,
+      "source_value": 0.010212281227382597,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "brier_score",
+      "new_seed_42_value": 0.0018949836416490848,
+      "source_value": 0.0018949836416490848,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "precision_at_1pct",
+      "new_seed_42_value": 0.05893813930832927,
+      "source_value": 0.05893813930832927,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "recall_at_1pct",
+      "new_seed_42_value": 0.3002481389578164,
+      "source_value": 0.3002481389578164,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "lift_at_1pct",
+      "new_seed_42_value": 29.997785461158156,
+      "source_value": 29.997785461158156,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "weekly_min_lift_at_1pct",
+      "new_seed_42_value": 24.72434017595308,
+      "source_value": 24.72434017595308,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "weekly_max_lift_at_1pct",
+      "new_seed_42_value": 34.59493358164992,
+      "source_value": 34.59493358164992,
+      "within_tolerance": true
+    }
+  ],
+  "new_seed_42_run_id": "97338397d2ac40f998420860a6b26a5c",
+  "relative_tolerance": 0.0001,
+  "source_run_id": "85a0150d05bf4961a892b1379bdc88b0"
+}

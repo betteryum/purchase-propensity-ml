@@ -1,0 +1,10 @@
+metric,favorable_direction,logistic_reference,r4_seeds_better,total_seeds,descriptive_only
+average_precision,higher,0.04789449045368939,5,5,True
+roc_auc,higher,0.9409228814267816,5,5,True
+log_loss,lower,0.010562755001777769,5,5,True
+brier_score,lower,0.0019129159840877872,5,5,True
+precision_at_1pct,higher,0.04968339016074038,5,5,True
+recall_at_1pct,higher,0.2531017369727047,5,5,True
+lift_at_1pct,higher,25.287389397009356,5,5,True
+weekly_min_lift_at_1pct,higher,23.649368863955118,1,5,True
+weekly_max_lift_at_1pct,higher,27.23799795709908,5,5,True

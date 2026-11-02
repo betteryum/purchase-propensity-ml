@@ -270,3 +270,26 @@ The issue is ready to close only after:
   <https://proceedings.mlsys.org/paper_files/paper/2021/hash/cb8da6767461f2812ae4290eac7cbc42-Abstract.html>
 - MLflow Tracking documentation: runs, parameters, metrics, tags, and artifacts:
   <https://mlflow.org/docs/latest/ml/tracking/>
+
+## Observed Issue #57 result
+
+The frozen audit completed at protocol commit
+`cd8efa90209bbf37fddf33c25bb4f7cf4bf42595`. Five independent current
+MLflow runs were created from `git.dirty=false`, the validator passed, and
+`test_accessed=false`.
+
+Seed 42 reproduced all nine source-run validation metrics with exactly zero
+numeric difference. Across the five seeds, AP was 0.064196 ± 0.001000 sample
+SD (CV 1.56%), and Lift@1% was 29.353 ± 0.415 (CV 1.41%). All five seeds
+exceeded Logistic on pooled AP, Lift@1%, ROC AUC, and both probability losses.
+
+Worst-week Lift was more seed-sensitive: weekly-min Lift averaged 22.359 with
+sample SD 1.594 (CV 7.13%) and ranged from 20.424 to 24.724. Seed 42 was the
+only R4 seed whose weekly-min Lift exceeded Logistic's 23.649. Seed 42 ranked
+fourth of five on AP but first on pooled Lift and weekly-min Lift.
+
+The evidence supports seed-stable pooled R4 performance but not a seed-stable
+worst-week advantage over Logistic. Seed 42 remains the selected artifact; no
+seed was promoted and the locked final-test evidence remains unchanged. Full
+results and limitations are recorded in
+`docs/issues/phase-3a/02-r4-seed-stability-closeout.md`.
