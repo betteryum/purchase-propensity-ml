@@ -44,3 +44,7 @@ reports/metrics/*_registry.json
 kaggle_upload/
 kaggle_download/
 reports/metrics/ft_transformer_registry.json
+
+# Issue 54 local registration outputs
+reports/metrics/deep_sensitivity_registry.json
+reports/metrics/deep_sensitivity_screening_decision.json

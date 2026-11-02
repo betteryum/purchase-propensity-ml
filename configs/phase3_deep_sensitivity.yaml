@@ -1,0 +1,105 @@
+version: deep-sensitivity-screening-v1
+issue: 54
+
+representation:
+  drop_features:
+    - distinct_device_categories_30d
+  expected_numeric_features: 18
+  expected_categorical_features: 6
+
+temporal_selection:
+  early_stopping_cutoffs: 4
+  purge_cutoffs: 1
+  max_epochs: 20
+  patience: 3
+  min_delta: 0.0001
+  primary_metric: average_precision
+
+training:
+  batch_size: 4096
+  inference_batch_size: 8192
+  learning_rate: 0.0001
+  num_workers: 2
+  class_weighting: none
+  mixed_precision: true
+
+candidates:
+  - candidate_id: ft_reference_seed_628
+    family: ft_transformer
+    variant: reference
+    seed: 628
+    weight_decay: 0.00001
+    architecture:
+      n_blocks: 3
+      d_block: 192
+      attention_n_heads: 8
+      attention_dropout: 0.2
+      ffn_d_hidden_multiplier: 1.3333333333333333
+      ffn_dropout: 0.1
+      residual_dropout: 0.0
+
+  - candidate_id: ft_reference_seed_2026
+    family: ft_transformer
+    variant: reference
+    seed: 2026
+    weight_decay: 0.00001
+    architecture:
+      n_blocks: 3
+      d_block: 192
+      attention_n_heads: 8
+      attention_dropout: 0.2
+      ffn_d_hidden_multiplier: 1.3333333333333333
+      ffn_dropout: 0.1
+      residual_dropout: 0.0
+
+  - candidate_id: ft_small_regularized_seed_42
+    family: ft_transformer
+    variant: small_regularized
+    seed: 42
+    weight_decay: 0.0001
+    architecture:
+      n_blocks: 2
+      d_block: 128
+      attention_n_heads: 8
+      attention_dropout: 0.25
+      ffn_d_hidden_multiplier: 1.3333333333333333
+      ffn_dropout: 0.15
+      residual_dropout: 0.0
+
+  - candidate_id: resnet_reference_seed_42
+    family: tabular_resnet
+    variant: reference
+    seed: 42
+    weight_decay: 0.00001
+    architecture:
+      categorical_encoding: one_hot
+      n_blocks: 3
+      d_block: 256
+      d_hidden_multiplier: 2.0
+      dropout1: 0.25
+      dropout2: 0.0
+
+screening_gate:
+  reference_ft_seed_42_ap: 0.055083
+  reference_ft_seed_42_lift_at_1pct: 27.023
+  r4_ap: 0.063404
+  r4_lift_at_1pct: 29.998
+  r4_weekly_min_lift_at_1pct: 24.724
+  minimum_ap_fraction_of_r4: 0.95
+  minimum_lift_at_1pct: 27.023
+  maximum_weekly_min_lift_drop_vs_r4: 1.0
+  maximum_followup_candidates: 1
+  followup_seeds:
+    - 628
+    - 2026
+
+promotion_rule:
+  seeds:
+    - 42
+    - 628
+    - 2026
+  mean_ap_must_exceed_r4: true
+  minimum_seed_wins_vs_r4: 2
+  mean_lift_at_1pct_must_not_trail_r4: true
+  test_policy: locked
+
