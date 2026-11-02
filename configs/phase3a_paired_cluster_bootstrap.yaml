@@ -1,0 +1,68 @@
+version: phase3a-paired-cluster-bootstrap-v1
+issue: 58
+phase: phase-3a
+experiment_family: paired_cluster_bootstrap
+
+governance:
+  purpose: retrospective_uncertainty_audit
+  may_change_final_selection: false
+  selected_model_remains: lgbm_r4_stochastic_regularized
+  selected_seed_remains: 42
+  test_accessed: false
+  record_status: current
+
+data:
+  evaluation_split: validation
+  resampling_unit: visitor_id
+  manifest: data/manifests/modeling_v1_train_validation_only.json
+  manifest_sha256: 6639175eb5830a057abbf2cda566d81234d61288a844bbe731073306e665fc57
+  feature_contract: configs/feature_contract.yaml
+  feature_contract_sha256: 38d89fb1f12e7a3cc9e178913ff870bb157707c4633ebda1ccf403ce3dcf8783
+  expected_rows: 205112
+  expected_positives: 403
+  expected_cutoffs: 4
+
+models:
+  r4:
+    model_name: lgbm_r4_stochastic_regularized
+    source_run_id: 85a0150d05bf4961a892b1379bdc88b0
+    selected_seed: 42
+  logistic:
+    model_name: logistic_baseline
+    source_run_id: 44c516593d2c49d398f796a8115d5c1c
+  source_scorecard: reports/metrics/model_scorecard.json
+  source_scorecard_sha256: c77508ac02fd180320662daaade4ac6c039d9a6c2c85b73e6788648ff31365a2
+  reproduction_tolerance:
+    absolute: 0.000000000001
+    relative: 0.0000000001
+
+bootstrap:
+  n_resamples: 2000
+  seed: 2026
+  cluster_draws: original_unique_visitor_count
+  sampling: clusters_with_replacement
+  paired_models: true
+  retain_all_rows_per_selected_cluster: true
+  duplicate_cluster_policy: integer_multiplicity_equivalent_to_unique_occurrences
+  interval:
+    method: percentile
+    confidence_level: 0.95
+    lower_quantile: 0.025
+    median_quantile: 0.5
+    upper_quantile: 0.975
+
+evaluation:
+  delta_definition: r4_minus_logistic
+  top_fraction: 0.01
+  top_k_policy: within_cutoff
+  reported_top_k_metrics: tie_aware_expected
+  required_metrics:
+    - average_precision
+    - lift_at_1pct
+    - log_loss
+    - brier_score
+  exploratory_metrics:
+    - weekly_min_lift_at_1pct
+  report_fraction_delta_gt_zero: true
+  report_favorable_fraction: true
+  performance_gate: none

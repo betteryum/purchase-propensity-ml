@@ -59,3 +59,36 @@ replicate identifier so duplicated clusters remain distinct scoring occasions.
 - Separate resamples for R4 and Logistic.
 - Dropping unfavorable replicates or changing the seed/resample count after inspection.
 - Treating an interval containing zero as proof of equivalence.
+
+## Frozen implementation clarifications
+
+- Row-level predictions are generated once from the approved Logistic MLflow
+  artifact and selected R4 seed-42 MLflow artifact. No estimator or
+  preprocessor is fit.
+- Both prediction vectors must reproduce their existing source-run validation
+  metrics before resampling starts.
+- Cluster sampling draws the original number of unique visitors with
+  replacement. All cutoff rows for a selected visitor receive the same integer
+  multiplicity.
+- Integer multiplicity weighting is the computational representation of
+  physically repeating a sampled cluster with unique occurrence IDs. Tests
+  must demonstrate metric equivalence to physical expansion.
+- Every replicate records a hash of its cluster multiplicity vector. The
+  validator replays all hashes from seed 2026.
+- All deltas are `R4 - Logistic`. Positive deltas favor R4 for AP and Lift;
+  negative deltas favor R4 for log loss and Brier.
+- `fraction_delta_gt_zero` is always reported. A separate direction-aware
+  favorable fraction may also be reported to prevent loss-direction errors.
+- Percentile calculations use all 2,000 replicates and linear quantile
+  interpolation. No replicate may be retried or silently discarded.
+
+## Method references
+
+- Efron (1979), “Bootstrap Methods: Another Look at the Jackknife,”
+  <https://doi.org/10.1214/aos/1176344552>
+- Field and Welsh (2007), “Bootstrapping Clustered Data,”
+  <https://doi.org/10.1111/j.1467-9868.2007.00593.x>
+- Rifkin and Klautau (2004), paired classifier bootstrap in Appendix A,
+  <https://www.jmlr.org/papers/volume5/rifkin04a/rifkin04a.pdf>
+- SciPy bootstrap reference for paired resampling and percentile intervals,
+  <https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html>
