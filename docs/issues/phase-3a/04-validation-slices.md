@@ -63,6 +63,12 @@ for log loss and Brier score.
 Undefined metrics remain null with an explicit reason. They are never replaced
 with zero.
 
+If a predefined group has zero observed validation rows, it is still retained
+in both model scorecards with `rows=0`,
+`insufficient_positive_support`, and null metrics carrying the explicit reason
+`empty_slice`. An empty declared group is a valid data-composition result, not
+a reason to delete the group or fail the audit.
+
 ## Positive-support rule
 
 Any slice with fewer than 30 positives is marked exactly:

@@ -200,6 +200,36 @@ def test_scorecard_retains_all_models_and_slices() -> None:
     assert scorecard["support_status"].eq("insufficient_positive_support").all()
 
 
+def test_empty_predefined_slice_is_retained_with_explicit_reasons() -> None:
+    frame = audit_frame().copy()
+    frame = frame.loc[frame["last_device_category"].ne("unknown_other")].copy()
+    scorecard = build_slice_scorecard(frame, model_specs=model_specs())
+    empty = scorecard.loc[
+        scorecard["slice_family"].eq("last_device_category")
+        & scorecard["slice_name"].eq("unknown_other")
+    ]
+    assert len(empty) == 2
+    assert empty["rows"].eq(0).all()
+    assert empty["positives"].eq(0).all()
+    assert empty["prevalence"].isna().all()
+    assert empty["support_status"].eq("insufficient_positive_support").all()
+    for metric in METRIC_NAMES:
+        assert empty[metric].isna().all()
+        assert empty[f"{metric}_undefined_reason"].eq("empty_slice").all()
+    differences = build_slice_differences(scorecard)
+    empty_difference = differences.loc[
+        differences["slice_family"].eq("last_device_category")
+        & differences["slice_name"].eq("unknown_other")
+    ].iloc[0]
+    assert empty_difference["rows"] == 0
+    for metric in METRIC_NAMES:
+        assert pd.isna(empty_difference[f"delta_{metric}"])
+        assert (
+            empty_difference[f"delta_{metric}_undefined_reason"]
+            == "undefined_in_one_or_both_models"
+        )
+
+
 def test_differences_are_r4_minus_logistic_on_identical_rows() -> None:
     scorecard = build_slice_scorecard(audit_frame(), model_specs=model_specs())
     differences = build_slice_differences(scorecard)

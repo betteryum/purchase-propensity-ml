@@ -177,7 +177,25 @@ def evaluate_slice_model(
     if missing:
         raise ValueError(f"Slice frame is missing columns: {sorted(missing)}")
     if frame.empty:
-        raise ValueError("A declared slice has no rows.")
+        result: dict[str, Any] = {
+            "model_role": model_role,
+            "model_name": model_name,
+            "rows": 0,
+            "unique_visitors": 0,
+            "positives": 0,
+            "prevalence": None,
+            "represented_cutoffs": 0,
+            "cutoff_dates": "",
+            "selected_count_at_1pct": 0,
+            "tie_aware_expected_true_positives_at_1pct": None,
+            "support_status": "insufficient_positive_support",
+            "strong_conclusion_permitted": False,
+            "ranking_scope": "within_slice_within_cutoff",
+        }
+        for name in METRIC_NAMES:
+            result[name] = None
+            result[f"{name}_undefined_reason"] = "empty_slice"
+        return result
 
     target = frame["target"].astype("int8").to_numpy()
     scores = frame[score_column].to_numpy(dtype="float64")
@@ -267,8 +285,6 @@ def build_slice_scorecard(
     for family in FAMILY_ORDER:
         for slice_name in SLICE_ORDER[family]:
             subset = frame.loc[frame[family].eq(slice_name)].copy()
-            if subset.empty:
-                raise ValueError(f"Declared slice is empty: {family}/{slice_name}.")
             for role in ("r4", "logistic"):
                 spec = model_specs[role]
                 result = evaluate_slice_model(
@@ -316,7 +332,9 @@ def build_slice_differences(scorecard: pd.DataFrame) -> pd.DataFrame:
         for name in count_columns:
             left = r4_row[name]
             right = logistic_row[name]
-            if isinstance(left, float):
+            if pd.isna(left) and pd.isna(right):
+                same = True
+            elif isinstance(left, float):
                 same = math.isclose(left, right, rel_tol=0, abs_tol=0)
             else:
                 same = left == right

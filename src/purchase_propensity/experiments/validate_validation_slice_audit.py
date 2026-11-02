@@ -312,8 +312,8 @@ def main() -> None:
             f"Stored slice assignment drift: {family}.",
         )
         require(
-            set(assignments[family].unique()) == set(SLICE_ORDER[family]),
-            f"A predefined group is absent from {family}.",
+            set(assignments[family].unique()) <= set(SLICE_ORDER[family]),
+            f"An undeclared group appears in {family}.",
         )
 
     scorecard = pd.read_csv(args.output_dir / OUTPUT_NAMES[0])

@@ -129,6 +129,12 @@ null when a slice has no positives. Every null has a machine-readable reason.
 Log loss and Brier remain computable with explicit binary labels. A null metric
 is never silently converted to zero.
 
+A predefined group may have no rows in the frozen validation period. Such a
+group remains in the 18-row scorecard with zero counts, low-support status and
+`empty_slice` as the reason for every null performance metric. This preserves
+the predeclared schema without pretending that unobserved data provide model
+evidence.
+
 ## Outputs
 
 Repository evidence under `reports/phase3a/`:

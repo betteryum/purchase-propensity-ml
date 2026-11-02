@@ -87,6 +87,8 @@ closeout document has been supplied.
 - Missing source run/artifact: confirm the same `.mlflow/mlflow.db` used for
   Issues #57 and #58.
 - Partition failure: return the error and do not edit slice definitions.
+- Empty predefined group: retain its zero-count row and `empty_slice` metric
+  reasons; this is a valid data-composition outcome.
 - Low positive support: this is a valid result, not a runner failure.
 - R4 losing a slice: this is a valid performance outcome, not a process failure.
 - Undefined metric: retain the null and reason; do not replace it with zero.
