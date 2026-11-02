@@ -266,3 +266,83 @@ The conditional package is intentionally created only after the screening gate
 chooses a candidate. Prebuilding both branches would allow an accidental
 post-result choice and weaken the audit trail.
 
+## 9. Screening results
+
+The four preregistered screening runs completed on Kaggle GPU, passed local
+evidence verification, and were registered in MLflow. Test data was not
+accessed.
+
+| Candidate | Seed | Epochs | AP | ROC AUC | Log loss | Brier | Lift@1% | Weekly minimum Lift |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| FT reference | 42 | 3 | 0.055083 | 0.947051 | 0.010349 | 0.001903 | 27.023 | 24.724 |
+| FT reference | 628 | 6 | 0.056706 | 0.947467 | 0.010293 | 0.001902 | 29.006 | 24.724 |
+| FT reference | 2026 | 3 | 0.057290 | 0.945682 | 0.010670 | 0.001907 | 27.519 | 21.499 |
+| FT small regularized | 42 | 3 | 0.051231 | 0.941020 | 0.011108 | 0.001913 | 27.271 | 23.649 |
+| ResNet reference | 42 | 3 | 0.030165 | 0.934486 | 0.016243 | 0.002773 | 23.304 | 19.349 |
+
+The reference FT three-seed summary was:
+
+- AP: 0.056360 mean, 0.001143 sample SD;
+- Lift@1%: 27.849 mean, 1.032 sample SD;
+- weekly-minimum Lift@1%: 23.649 mean, 1.862 sample SD;
+- seeds beating LightGBM R4 AP: 0 of 3.
+
+LightGBM R4 remained the benchmark at AP 0.063404, Lift@1% 29.998, and
+weekly-minimum Lift@1% 24.724. Mean reference-FT AP was 0.007044 lower than R4,
+an 11.1% relative deficit. Mean FT Lift@1% was 2.149 lower, a 7.2% relative
+deficit.
+
+## 10. Gate decision
+
+Neither seed-42 challenger passed the preregistered follow-up gate:
+
+- The smaller regularized FT did not reach the minimum AP of 0.060234. Its AP
+  also decreased by 0.003852 relative to the reference FT seed-42 run. Its
+  weekly-minimum Lift was 23.649, just below the gate of 23.724.
+- The ResNet was materially weaker on AP, Lift@1%, probability diagnostics, and
+  weekly stability.
+
+The unchanged FT configuration was reasonably stable in AP across seeds, but
+all three seeds remained below R4. Seed 628 approached R4's Lift@1%, while seed
+2026 exposed weaker weekly performance. The selection rule uses the three-seed
+distribution rather than choosing the best seed after seeing results.
+
+Therefore:
+
+```text
+Deep-learning sensitivity study completed:
+no GPU challenger displaced regularized LightGBM.
+```
+
+No conditional follow-up runs are permitted or required. Issue #54 closes as a
+successful bounded negative experiment. Phase 3 proceeds to Issue #23 without
+opening the locked test split.
+
+## 11. Scope of the conclusion
+
+The supported conclusion is narrow:
+
+> Under the fixed modeling table, 18 numeric and 6 categorical fields, temporal
+> validation protocol, and bounded training budget, neither the tested
+> FT-Transformer configurations nor the RTDL ResNet displaced regularized
+> LightGBM R4.
+
+The study does not establish that deep learning can never work for purchase
+propensity or tabular data. Plausible contributors include only 3,635 positive
+training rows, a compact set of engineered aggregate features, and signal forms
+that align well with boosted-tree splits. These are interpretations, not causal
+findings from this experiment.
+
+## 12. Final interview takeaway
+
+> I treated the first FT-Transformer result as one noisy estimate rather than a
+> verdict on deep learning. I preregistered a maximum six-run sensitivity study,
+> checked two additional seeds, tested a smaller regularized FT based on an
+> over-capacity hypothesis, and added an RTDL ResNet as a family-level control.
+> The reference FT was stable in AP but all three seeds remained below the
+> regularized LightGBM benchmark. The smaller FT and ResNet failed a
+> preregistered follow-up gate, so I stopped after four new runs instead of
+> tuning until validation improved. Every run used the same time protocol and
+> business metrics, was executed on Kaggle GPU, verified locally, and recorded
+> in MLflow; the test set remained locked.
+
