@@ -1,0 +1,53 @@
+version: locked-final-test-v1
+issue: 26
+
+authorization:
+  environment_variable: FINAL_TEST_AUTHORIZATION
+  required_value: I_UNDERSTAND_TEST_IS_ONE_TIME
+  maximum_scoring_attempts: 1
+
+frozen_model:
+  model_name: lgbm_r4_stochastic_regularized
+  source_run_id: 85a0150d05bf4961a892b1379bdc88b0
+  selection_decision_run_id: 6975f1898cd94aeaae9b142b3defc623
+  model_uri: runs:/85a0150d05bf4961a892b1379bdc88b0/model
+  evaluation_mode: frozen_train_only_artifact_no_refit
+  selected_tree_count: 168
+
+representation:
+  feature_windows: mixed_7d_30d
+  probability_representation: raw
+  categorical_min_frequency: 500
+  drop_features:
+    - distinct_device_categories_30d
+  target: future_purchase_14d
+  scoring_unit: visitor_cutoff
+
+expected_test:
+  rows: 259007
+  positives: 551
+  cutoff_count: 5
+  first_cutoff: 2017-06-19
+  last_cutoff: 2017-07-17
+
+validation_benchmark:
+  rows: 205112
+  positives: 403
+  positive_rate: 0.0019647802176371932
+  average_precision: 0.063404
+  roc_auc: 0.946933
+  log_loss: 0.010212
+  brier_score: 0.001895
+  expected_lift_at_1pct: 29.998
+  weekly_min_expected_lift_at_1pct: 24.724
+
+reporting:
+  top_fractions:
+    - 0.001
+    - 0.005
+    - 0.01
+    - 0.02
+    - 0.05
+  report_per_cutoff: true
+  performance_threshold_for_acceptance: none
+  post_test_tuning_allowed: false
