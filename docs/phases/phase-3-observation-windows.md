@@ -446,3 +446,54 @@ tags.issue = "23"
 
 Whatever wins validation remains provisional. Issue #25 chooses the final
 validation candidate and Issue #26 opens the locked test exactly once.
+
+## 11. Observed validation results
+
+The three current MLflow runs passed the Issue #23 validator with clean Git
+metadata and `test_accessed=false`.
+
+| Window | Trees | AP | ROC AUC | Log loss | Brier | Precision@1% | Recall@1% | Lift@1% | Weekly minimum Lift | History coverage |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 days | 43 | 0.035171 | 0.762548 | 0.012413 | 0.001932 | 0.038480 | 0.196030 | 19.585 | 13.975 | 0.238855 |
+| 14 days | 146 | 0.044680 | 0.870976 | 0.011318 | 0.001916 | 0.047735 | 0.243176 | 24.296 | 18.275 | 0.470499 |
+| 30 days | 143 | 0.062940 | 0.946687 | 0.010216 | 0.001895 | 0.059912 | 0.305211 | 30.494 | 23.649 | 1.000000 |
+| Mixed 7+30 R4 | 168 | **0.063404** | 0.946933 | **0.010212** | **0.001895** | — | — | 29.998 | **24.724** | 1.000000 for 30-day eligibility |
+
+### What the window progression means
+
+Performance rises monotonically as the history window expands. Only 23.9% of
+the fixed scoring population has a session in the latest seven days; 47.0% has
+one in the latest fourteen days; every row has 30-day history because the
+existing scoring population is defined from 30-day activity. Holding the
+population fixed is intentional: filtering each candidate to users active in
+its own window would change who is scored and make the metric comparison
+invalid.
+
+The 7-day model therefore has too little evidence for most eligible visitors.
+Its AP is `0.028233` below mixed R4 and its minimum weekly Lift is `10.749`
+lower. Fourteen days recovers substantial signal but remains `0.018724` AP
+below mixed R4. This dataset needs longer behavioral accumulation; recent
+activity alone is not an adequate representation.
+
+### Why 30-day only is not adopted
+
+Thirty-day only is the strongest symmetric single-window candidate and has a
+slightly higher pooled Lift@1% than mixed R4 (`30.494` versus `29.998`). It does
+not, however, improve the primary metric: AP is `0.062940`, which is `0.000464`
+lower than mixed R4. Its minimum weekly Lift is also `1.075` lower (`23.649`
+versus `24.724`). Log loss is marginally worse and Brier is effectively tied.
+
+The preregistered adoption rule required at least `+0.001` AP improvement and
+no more than `1.0` loss in minimum weekly Lift. The 30-day candidate satisfies
+neither condition. The rule is not changed after observing results.
+
+## 12. Issue #23 decision
+
+- Retain `lgbm_r4_stochastic_regularized` with mixed 7+30-day inputs.
+- Record 30 days as the best pure symmetric window.
+- Interpret the result as evidence that long history supplies the base signal
+  while explicit seven-day recency adds a small amount of pooled ranking and
+  weekly-stability value.
+- Do not promote 7-day or 14-day-only representations.
+- Do not access test.
+- Carry mixed R4 forward to calibration and the final validation scorecard.
