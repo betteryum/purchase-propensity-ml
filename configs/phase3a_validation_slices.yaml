@@ -1,0 +1,101 @@
+version: phase3a-validation-slices-v1
+issue: 59
+phase: phase-3a
+experiment_family: validation_slice_audit
+
+governance:
+  purpose: retrospective_descriptive_slice_audit
+  may_change_final_selection: false
+  selected_model_remains: lgbm_r4_stochastic_regularized
+  selected_seed_remains: 42
+  test_accessed: false
+  record_status: current
+
+data:
+  evaluation_split: validation
+  manifest: data/manifests/modeling_v1_train_validation_only.json
+  manifest_sha256: 6639175eb5830a057abbf2cda566d81234d61288a844bbe731073306e665fc57
+  feature_contract: configs/feature_contract.yaml
+  feature_contract_sha256: 38d89fb1f12e7a3cc9e178913ff870bb157707c4633ebda1ccf403ce3dcf8783
+  expected_rows: 205112
+  expected_positives: 403
+  expected_cutoffs: 4
+  join_keys:
+    - visitor_id
+    - cutoff_date
+  slice_features:
+    - prior_purchase_sessions_30d
+    - last_device_category
+    - sessions_30d
+
+source_predictions:
+  run_id: 709af8f5af1d44b299f064cfa3a88803
+  artifact_path: evidence/paired_cluster_bootstrap_predictions.parquet
+  protocol_version: phase3a-paired-cluster-bootstrap-v1
+  experiment_family: paired_cluster_bootstrap
+  prediction_identity_sha256: 11f1d7796ff85975491cb56d5ea8103ed35bf62e63e62ecac9f5dba2a2821e42
+  source_registry: reports/phase3a/paired_cluster_bootstrap_registry.json
+  source_registry_sha256: 010cdbe23cebb01ccd754132aea08028f53854a4c45e97261bc1095055fdeb47
+  source_observed: reports/phase3a/paired_cluster_bootstrap_observed.json
+  source_observed_sha256: f405ef7f0ee76ea622f9f9454c77add7d2a5bd94730e8a0262acfa15e583e780
+  models:
+    r4:
+      model_name: lgbm_r4_stochastic_regularized
+      source_run_id: 85a0150d05bf4961a892b1379bdc88b0
+      score_column: r4_score
+    logistic:
+      model_name: logistic_baseline
+      source_run_id: 44c516593d2c49d398f796a8115d5c1c
+      score_column: logistic_score
+
+slices:
+  families:
+    purchase_history:
+      source_column: prior_purchase_sessions_30d
+      groups:
+        - no_prior_purchase_30d
+        - prior_purchase_30d
+      rule: zero_vs_strictly_positive
+    last_device_category:
+      source_column: last_device_category
+      groups:
+        - desktop
+        - mobile
+        - tablet
+        - unknown_other
+      rule: lowercase_trim_then_exact_known_else_unknown_other
+    activity_30d:
+      source_column: sessions_30d
+      groups:
+        - exactly_1_session
+        - 2_to_3_sessions
+        - 4_plus_sessions
+      rule: one_vs_two_to_three_vs_four_or_more
+  unknown_device_policy: retain_in_unknown_other
+  missing_numeric_policy: fail_closed
+  invalid_numeric_policy: fail_closed
+  partition_requirement: exactly_one_group_per_family
+
+evaluation:
+  top_fraction: 0.01
+  ranking_scope: within_slice_within_cutoff
+  top_k_policy: ceil_rows_times_fraction_minimum_one
+  reported_top_k_metrics: tie_aware_expected
+  delta_definition: r4_minus_logistic
+  required_metrics:
+    - average_precision
+    - roc_auc
+    - log_loss
+    - brier_score
+    - precision_at_1pct
+    - recall_at_1pct
+    - lift_at_1pct
+  undefined_metric_policy: preserve_null_with_reason
+  performance_gate: none
+
+support:
+  minimum_positives_for_strong_conclusion: 30
+  insufficient_label: insufficient_positive_support
+  sufficient_label: sufficient_positive_support
+  low_support_metrics_may_be_displayed: true
+  low_support_strong_conclusion_forbidden: true
