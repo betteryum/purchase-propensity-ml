@@ -47,6 +47,18 @@ ROC AUC improves slightly while AP and probability-quality metrics worsen. This
 is not contradictory: ROC AUC summarizes pairwise ranking across all thresholds,
 whereas AP is more sensitive to positive retrieval under severe class imbalance.
 
+The selected model's improvement over baselines was established on validation,
+before test access. Relative to Logistic Regression, R4 improved validation AP by
+32.38%, Lift@1% by 18.63%, weekly-min Lift@1% by 4.54%, and log loss by 3.32%.
+Relative to the Dummy prior, it achieved 32.27 times the AP and 30.00 times the
+Lift@1%.
+
+No rejected candidate was scored on test. That restriction preserves test as a
+confirmation set rather than a second validation leaderboard. Consequently, the
+final report compares R4 with random targeting on test and compares model families
+only on validation; it does not claim an unobserved test-set advantage over the
+Logistic, CatBoost, ranking, or deep-learning challengers.
+
 ## Consequences
 
 1. Phase 3 model development is complete.

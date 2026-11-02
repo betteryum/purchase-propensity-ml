@@ -39,6 +39,24 @@ At the 1% campaign capacity, the model concentrates approximately 161 of the
 rate is about 6.21%, compared with the 0.213% overall test prevalence. This is
 approximately 29.2 times random targeting.
 
+The test AP of 0.053201 is about 25.0 times the random-ranking AP baseline of
+0.002127 (the test positive prevalence). At 1% capacity, random targeting would
+recover about 1% of purchasers, whereas R4 recovers 29.22%.
+
+## Improvement over development baselines
+
+All model-family comparisons were made on the common validation set before test
+access. Against Logistic Regression, selected R4 improved AP by 0.015510 (32.38%)
+and Lift@1% by 4.711 (18.63%), while reducing log loss by 3.32%. Against the Dummy
+prior, R4 achieved 32.27 times the AP and 30.00 times the Lift@1%.
+
+Only R4 was evaluated on test. Scoring every candidate would turn the locked test
+into another model-comparison set and would allow test results to influence which
+model is presented as the winner. CatBoost, ranking, deep-learning and other
+challengers therefore remain validation-only evidence. The project does not claim
+a test-set improvement over Logistic Regression because Logistic Regression was
+intentionally not scored on test.
+
 ## Validation-to-test comparison
 
 | Metric | Validation | Test | Test minus validation | Relative change |

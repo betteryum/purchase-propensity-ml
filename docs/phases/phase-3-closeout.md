@@ -24,6 +24,23 @@ test evaluation passed all integrity checks.
 | Final selection | R4 won precommitted validation guardrails |
 | Locked test | AP 0.053201, Lift@1% 29.198; accepted once |
 
+## Improvement over the baselines
+
+The fair model-family comparison uses the common validation split because all
+model choices had to finish before test access.
+
+| Comparison | AP result | Lift@1% result | Additional evidence |
+|---|---:|---:|---|
+| R4 vs Dummy prior | 32.27x | 30.00x | log loss 28.28% lower |
+| R4 vs Logistic Regression | 32.38% higher | 18.63% higher | weekly-min Lift 4.54% higher; log loss 3.32% lower |
+| R4 final test vs random | AP/random AP = 25.01x | 29.20x | Recall@1% is 29.22x random recall |
+
+The test comparison is against random targeting, not against every rejected model.
+Only the frozen winner entered test. Scoring all candidates and then emphasizing
+the best test result would reuse test for model selection and invalidate its role
+as a one-time confirmation set. Therefore the project makes no unsupported claim
+about Logistic, CatBoost, LambdaRank or neural-network performance on test.
+
 ## Final business interpretation
 
 The test population contains 551 purchasers among 259,007 scoring occasions
