@@ -232,3 +232,27 @@ Acceptance never depends on favorable performance.
   intervals: <https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html>
 - MLflow Tracking documentation: runs, parameters, metrics, tags, and artifacts:
   <https://mlflow.org/docs/latest/ml/tracking/>
+
+## Observed Issue #58 result
+
+The audit completed at protocol commit
+`deb4de3b97f3fac09f7439fee45942e3699b6979`. The independent validator
+replayed all 2,000 visitor-cluster samples from seed 2026, verified common R4
+and Logistic multiplicities, and reported `test_accessed=false`.
+
+R4's observed Lift@1% improvement was +4.710 with a paired visitor-cluster 95%
+percentile interval of [+0.958, +8.577]; 99.2% of replicates favored R4. Log
+loss delta was -0.000350 with interval [-0.000515, -0.000189], and all 2,000
+replicates favored R4.
+
+AP delta was +0.015510, but its interval narrowly crossed zero
+([-0.000801, +0.037400]) despite 97.0% of replicates favoring R4. Brier showed
+the same boundary pattern: 96.85% favored R4, while the interval was
+[-0.00003806, +0.00000094]. Exploratory weekly-min Lift remained highly
+uncertain, with interval [-3.702, +9.429].
+
+The evidence supports a robust capacity-constrained ranking advantage and
+lower log loss for R4. It does not support strong AP, Brier, or worst-week
+superiority claims at the frozen two-sided 95% interval. No model or seed was
+changed. Full evidence and limitations are recorded in
+`docs/issues/phase-3a/03-cluster-bootstrap-closeout.md`.

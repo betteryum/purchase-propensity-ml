@@ -1,0 +1,159 @@
+{
+  "all_source_metrics_within_tolerance": true,
+  "cutoffs": 4,
+  "evaluation_split": "validation",
+  "issue": 58,
+  "maximum_rows_per_visitor": 4,
+  "metrics": {
+    "delta": {
+      "average_precision": 0.015509555508541939,
+      "brier_score": -1.7932342438679427e-05,
+      "lift_at_1pct": 4.710396064148803,
+      "log_loss": -0.0003504737743952324,
+      "weekly_min_lift_at_1pct": 1.0749713119979596
+    },
+    "logistic": {
+      "average_precision": 0.04789449045368939,
+      "brier_score": 0.0019129159840877892,
+      "lift_at_1pct": 25.28738939700936,
+      "log_loss": 0.010562755001777807,
+      "weekly_min_lift_at_1pct": 23.64936886395512
+    },
+    "r4": {
+      "average_precision": 0.06340404596223133,
+      "brier_score": 0.0018949836416491098,
+      "lift_at_1pct": 29.997785461158163,
+      "log_loss": 0.010212281227382575,
+      "weekly_min_lift_at_1pct": 24.72434017595308
+    }
+  },
+  "positives": 403,
+  "prediction_identity_sha256": "11f1d7796ff85975491cb56d5ea8103ed35bf62e63e62ecac9f5dba2a2821e42",
+  "protocol_version": "phase3a-paired-cluster-bootstrap-v1",
+  "row_identity_sha256": "488a0d93d7f257548ac63394f7397be656f345cb354aee5546b4d765a848699a",
+  "rows": 205112,
+  "scoring_seconds": 1.173384833149612,
+  "source_reproduction": [
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "average_precision",
+      "model_role": "r4",
+      "recomputed_value": 0.06340404596223133,
+      "source_value": 0.06340404596223133,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 7.105427357601002e-15,
+      "difference": 7.105427357601002e-15,
+      "metric": "lift_at_1pct",
+      "model_role": "r4",
+      "recomputed_value": 29.997785461158163,
+      "source_value": 29.997785461158156,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 2.2551405187698492e-17,
+      "difference": -2.2551405187698492e-17,
+      "metric": "log_loss",
+      "model_role": "r4",
+      "recomputed_value": 0.010212281227382575,
+      "source_value": 0.010212281227382597,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 2.4936649967166602e-17,
+      "difference": 2.4936649967166602e-17,
+      "metric": "brier_score",
+      "model_role": "r4",
+      "recomputed_value": 0.0018949836416491098,
+      "source_value": 0.0018949836416490848,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "weekly_min_lift_at_1pct",
+      "model_role": "r4",
+      "recomputed_value": 24.72434017595308,
+      "source_value": 24.72434017595308,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "average_precision",
+      "model_role": "logistic",
+      "recomputed_value": 0.04789449045368939,
+      "source_value": 0.04789449045368939,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 3.552713678800501e-15,
+      "difference": 3.552713678800501e-15,
+      "metric": "lift_at_1pct",
+      "model_role": "logistic",
+      "recomputed_value": 25.28738939700936,
+      "source_value": 25.287389397009356,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 3.8163916471489756e-17,
+      "difference": 3.8163916471489756e-17,
+      "metric": "log_loss",
+      "model_role": "logistic",
+      "recomputed_value": 0.010562755001777807,
+      "source_value": 0.010562755001777769,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 1.951563910473908e-18,
+      "difference": 1.951563910473908e-18,
+      "metric": "brier_score",
+      "model_role": "logistic",
+      "recomputed_value": 0.0019129159840877892,
+      "source_value": 0.0019129159840877872,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 3.552713678800501e-15,
+      "difference": 3.552713678800501e-15,
+      "metric": "weekly_min_lift_at_1pct",
+      "model_role": "logistic",
+      "recomputed_value": 23.64936886395512,
+      "source_value": 23.649368863955118,
+      "within_tolerance": true
+    }
+  ],
+  "source_runs": {
+    "logistic": {
+      "artifact_path": "model/logistic_baseline.joblib",
+      "git_commit": "6a2490b0f6af0958dab21ddd2279060cb603a610",
+      "metrics": {
+        "average_precision": 0.04789449045368939,
+        "brier_score": 0.0019129159840877872,
+        "lift_at_1pct": 25.287389397009356,
+        "log_loss": 0.010562755001777769,
+        "weekly_min_lift_at_1pct": 23.649368863955118
+      },
+      "model_name": "logistic_baseline",
+      "run_id": "44c516593d2c49d398f796a8115d5c1c"
+    },
+    "r4": {
+      "artifact_path": "model/lgbm_r4_stochastic_regularized.joblib",
+      "git_commit": "ffb60a32ab7b18fdfe912e6cd62adb07c8320419",
+      "metrics": {
+        "average_precision": 0.06340404596223133,
+        "brier_score": 0.0018949836416490848,
+        "lift_at_1pct": 29.997785461158156,
+        "log_loss": 0.010212281227382597,
+        "weekly_min_lift_at_1pct": 24.72434017595308
+      },
+      "model_name": "lgbm_r4_stochastic_regularized",
+      "run_id": "85a0150d05bf4961a892b1379bdc88b0"
+    }
+  },
+  "test_accessed": false,
+  "unique_visitors": 86535,
+  "visitors_with_repeated_cutoffs": 64215
+}
