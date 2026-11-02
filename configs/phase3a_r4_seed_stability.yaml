@@ -1,0 +1,80 @@
+version: phase3a-r4-seed-stability-v1
+issue: 57
+phase: phase-3a
+experiment_family: r4_seed_stability
+
+governance:
+  purpose: retrospective_robustness_audit
+  may_change_final_selection: false
+  selected_seed_remains: 42
+  test_accessed: false
+  record_status: current
+
+data:
+  fit_split: train
+  evaluation_split: validation
+  manifest: data/manifests/modeling_v1_train_validation_only.json
+  manifest_sha256: 6639175eb5830a057abbf2cda566d81234d61288a844bbe731073306e665fc57
+  feature_contract: configs/feature_contract.yaml
+  feature_contract_sha256: 38d89fb1f12e7a3cc9e178913ff870bb157707c4633ebda1ccf403ce3dcf8783
+
+reference:
+  selected_seed: 42
+  selected_source_run_id: 85a0150d05bf4961a892b1379bdc88b0
+  logistic_scorecard: reports/metrics/model_scorecard.json
+  logistic_scorecard_sha256: c77508ac02fd180320662daaade4ac6c039d9a6c2c85b73e6788648ff31365a2
+  reproduction_tolerance:
+    absolute: 0.000001
+    relative: 0.0001
+
+seeds:
+  - 42
+  - 628
+  - 2026
+  - 3407
+  - 2027
+
+representation:
+  drop_features:
+    - distinct_device_categories_30d
+  categorical_min_frequency: 500
+  expected_raw_features: 24
+  expected_transformed_features: 182
+
+model:
+  model_name: lgbm_r4_stochastic_regularized
+  model_family: gradient_boosted_tree
+  source_config: configs/phase3_regularized_lightgbm.yaml
+  source_config_sha256: 9335d1ec0b23645ec1a564cc1b909a954dd3db3914950fa3d95e0fcd5a9bbe2d
+  selected_tree_count: 168
+  parameters:
+    boosting_type: gbdt
+    objective: binary
+    metric: average_precision
+    learning_rate: 0.05
+    num_leaves: 15
+    max_depth: 5
+    min_child_samples: 500
+    min_child_weight: 1.0
+    reg_alpha: 0.5
+    reg_lambda: 5.0
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    scale_pos_weight: 1.0
+    class_weight: null
+    deterministic: true
+    force_col_wise: true
+    importance_type: gain
+
+evaluation:
+  top_fraction: 0.01
+  top_k_policy: within_cutoff
+  reported_top_k_metrics: tie_aware_expected
+  summary_statistics:
+    - mean
+    - sample_sd
+    - coefficient_of_variation
+    - min
+    - max
+  logistic_comparison_is_descriptive_only: true
