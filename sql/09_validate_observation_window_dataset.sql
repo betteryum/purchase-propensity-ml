@@ -125,22 +125,22 @@ ASSERT (
     SELECT
       observation_window_days,
       data_split,
-      COUNT(*) AS rows,
+      COUNT(*) AS row_count,
       SUM(future_purchase_14d) AS positives
     FROM `ml-project-513100.purchase_propensity.observation_window_dataset_v1`
     GROUP BY observation_window_days, data_split
   )
   WHERE
-    (data_split = 'train' AND (rows != 2216532 OR positives != 3635))
-    OR (data_split = 'validation' AND (rows != 205112 OR positives != 403))
-    OR (data_split = 'test' AND (rows != 259007 OR positives != 551))
-    OR (data_split = 'purged' AND (rows != 161097 OR positives != 349))
+    (data_split = 'train' AND (row_count != 2216532 OR positives != 3635))
+    OR (data_split = 'validation' AND (row_count != 205112 OR positives != 403))
+    OR (data_split = 'test' AND (row_count != 259007 OR positives != 551))
+    OR (data_split = 'purged' AND (row_count != 161097 OR positives != 349))
 ) = 0 AS 'Split/window row or positive totals changed.';
 
 SELECT
   observation_window_days,
   data_split,
-  COUNT(*) AS rows,
+  COUNT(*) AS row_count,
   SUM(future_purchase_14d) AS positives,
   AVG(future_purchase_14d) AS positive_rate,
   AVG(has_history) AS history_coverage,
