@@ -76,3 +76,17 @@ def test_kaggle_script_never_packages_raw_inputs_as_evidence() -> None:
     assert "make_archive" in script
     assert "EVIDENCE_ROOT" in script
 
+
+def test_kaggle_config_is_embedded_and_hash_checked() -> None:
+    kernel = (ROOT / "kaggle" / "deep_sensitivity" / "deep_sensitivity_gpu.py").read_text(
+        encoding="utf-8"
+    )
+    preparation = (
+        ROOT / "src" / "purchase_propensity" / "gpu" / "prepare_kaggle_sensitivity.py"
+    ).read_text(encoding="utf-8")
+    assert 'EMBEDDED_CONFIG_JSON = "__ISSUE54_CONFIG_JSON__"' in kernel
+    assert 'manifest["experiment_config_sha256"]' in kernel
+    assert "CONFIG_PLACEHOLDER" in preparation
+    assert "experiment_config_sha256" in preparation
+    assert "rendered_kernel" in preparation
+

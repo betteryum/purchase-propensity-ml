@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -23,6 +24,12 @@ DEFAULT_CONFIG = ROOT / "configs" / "phase3_deep_sensitivity.yaml"
 DEFAULT_DATA_ROOT = ROOT / "kaggle_upload" / "datasets" / "phase3-ft-transformer-v1"
 DEFAULT_KERNEL_ROOT = ROOT / "kaggle_upload" / "kernels" / "phase3-deep-sensitivity-v1"
 KERNEL_SOURCE = ROOT / "kaggle" / "deep_sensitivity" / "deep_sensitivity_gpu.py"
+CONFIG_PLACEHOLDER = '"__ISSUE54_CONFIG_JSON__"'
+
+
+def canonical_object_sha256(value: Any) -> str:
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(payload).hexdigest()
 
 
 def parse_args() -> argparse.Namespace:
@@ -113,6 +120,7 @@ def main() -> None:
         "identifier_columns": list(model_contract.identifier_columns),
         "numeric_features": list(model_contract.numeric_features),
         "categorical_features": list(model_contract.categorical_features),
+        "experiment_config_sha256": canonical_object_sha256(config),
         "files": files,
     }
     write_json(args.data_root / "input_manifest.json", input_manifest)
@@ -147,7 +155,17 @@ def main() -> None:
             "isPrivate": True,
         },
     )
-    shutil.copy2(KERNEL_SOURCE, args.kernel_root / KERNEL_SOURCE.name)
+    kernel_source = KERNEL_SOURCE.read_text(encoding="utf-8")
+    if CONFIG_PLACEHOLDER not in kernel_source:
+        raise RuntimeError("Issue #54 Kernel configuration placeholder is missing.")
+    rendered_kernel = kernel_source.replace(
+        CONFIG_PLACEHOLDER,
+        repr(json.dumps(config, sort_keys=True)),
+        1,
+    )
+    (args.kernel_root / KERNEL_SOURCE.name).write_text(
+        rendered_kernel, encoding="utf-8"
+    )
     write_json(
         args.kernel_root / "kernel-metadata.json",
         {

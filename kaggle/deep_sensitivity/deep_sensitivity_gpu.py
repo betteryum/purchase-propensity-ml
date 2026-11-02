@@ -26,6 +26,7 @@ from torch.utils.data import DataLoader, TensorDataset
 INPUT_ROOT = Path("/kaggle/input")
 WORK_ROOT = Path("/kaggle/working")
 EVIDENCE_ROOT = WORK_ROOT / "issue54_screening_evidence"
+EMBEDDED_CONFIG_JSON = "__ISSUE54_CONFIG_JSON__"
 
 
 def sha256(path: Path) -> str:
@@ -38,6 +39,11 @@ def sha256(path: Path) -> str:
 
 def write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def canonical_object_sha256(value: Any) -> str:
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(payload).hexdigest()
 
 
 def locate_one(pattern: str) -> Path:
@@ -475,9 +481,11 @@ def main() -> None:
     manifest_path = locate_one("**/input_manifest.json")
     input_root = manifest_path.parent
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    config = yaml.safe_load(
-        (input_root / "phase3_deep_sensitivity.yaml").read_text(encoding="utf-8")
-    )
+    if EMBEDDED_CONFIG_JSON == "__ISSUE54_CONFIG_JSON__":
+        raise RuntimeError("Kernel source was not rendered with the committed config.")
+    config = json.loads(EMBEDDED_CONFIG_JSON)
+    if canonical_object_sha256(config) != manifest["experiment_config_sha256"]:
+        raise RuntimeError("Embedded experiment config does not match the input manifest.")
     if manifest["test_included"] or set(manifest["files"]) != {"train", "validation"}:
         raise RuntimeError("Refusing an input package containing locked splits.")
     for split, evidence in manifest["files"].items():
@@ -566,9 +574,9 @@ def main() -> None:
 
     write_json(EVIDENCE_ROOT / "candidate_metrics.json", candidate_metrics)
     shutil.copy2(manifest_path, EVIDENCE_ROOT / "input_manifest.json")
-    shutil.copy2(
-        input_root / "phase3_deep_sensitivity.yaml",
-        EVIDENCE_ROOT / "phase3_deep_sensitivity.yaml",
+    (EVIDENCE_ROOT / "phase3_deep_sensitivity.yaml").write_text(
+        yaml.safe_dump(config, sort_keys=False),
+        encoding="utf-8",
     )
     shutil.copy2(input_root / "remote_refs.json", EVIDENCE_ROOT / "remote_refs.json")
     artifact_hashes = {

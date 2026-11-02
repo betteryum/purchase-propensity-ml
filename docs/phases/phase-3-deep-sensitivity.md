@@ -203,6 +203,13 @@ The Dataset remains private. The Kernel is a GPU script with internet disabled.
 If Kaggle shows an accelerator prompt, select one GPU accelerator and rerun this
 same committed version; do not edit the experiment in the Kaggle browser.
 
+The preparation command embeds the committed experiment configuration in the
+generated Kernel and records its canonical SHA-256 in `input_manifest.json`.
+The human-readable YAML is also uploaded, but the Kernel does not depend on
+Kaggle preserving that file. At runtime it refuses to proceed unless the
+embedded configuration hash matches the input manifest. This prevents a missing
+auxiliary YAML file from breaking the run without weakening provenance checks.
+
 ### 8.5 Download evidence manually
 
 When the Kernel status is `complete`, open its Output tab and manually download
