@@ -18,6 +18,7 @@ from purchase_propensity.data.observation_windows import (
     DEFAULT_MANIFEST,
     load_window_config,
     load_window_split,
+    sessions_table,
     source_table,
 )
 from purchase_propensity.features.contract import FeatureContract, load_feature_contract
@@ -80,6 +81,7 @@ def fingerprint(
     content = {
         "protocol": config["version"],
         "source_table": source_table(config),
+        "sessions_table": sessions_table(config),
         "source_modified": manifest["source_modified"],
         "window_days": window_days,
         "numeric_features": config["numeric_features"],
@@ -272,6 +274,7 @@ def main() -> None:
             "experiment_fingerprint": key,
             "data_contract_version": config["version"],
             "source_table": source_table(config),
+            "sessions_table": sessions_table(config),
             "evaluation_protocol": "probability-topk-v1",
             **git,
         }

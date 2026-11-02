@@ -14,6 +14,7 @@ from purchase_propensity.data.observation_windows import (
     DEFAULT_CONFIG,
     download_columns,
     load_window_config,
+    sessions_table,
     source_table,
     validate_window_frame,
 )
@@ -127,18 +128,23 @@ def download_one(
 def write_manifest(
     path: Path,
     config: dict[str, Any],
-    table: bigquery.Table,
+    spine: bigquery.Table,
+    sessions: bigquery.Table,
     new_records: list[dict[str, Any]],
 ) -> None:
-    modified = table.modified.isoformat() if table.modified else None
+    spine_modified = spine.modified.isoformat() if spine.modified else None
+    sessions_modified = sessions.modified.isoformat() if sessions.modified else None
+    modified = f"spine={spine_modified}|sessions={sessions_modified}"
     existing_records: list[dict[str, Any]] = []
     if path.exists():
         existing = json.loads(path.read_text(encoding="utf-8"))
         if existing["source_table"] != source_table(config):
             raise ValueError("Existing manifest uses another source table.")
+        if existing["sessions_table"] != sessions_table(config):
+            raise ValueError("Existing manifest uses another session table.")
         if existing["source_modified"] != modified:
             raise ValueError(
-                "BigQuery window table changed. Remove the old local snapshot "
+                "A BigQuery source table changed. Remove the old local snapshot "
                 "only after explicitly starting a new dataset version."
             )
         existing_records = list(existing["files"])
@@ -153,9 +159,12 @@ def write_manifest(
         "protocol_version": config["version"],
         "created_at_utc": datetime.now(UTC).isoformat(),
         "source_table": source_table(config),
+        "sessions_table": sessions_table(config),
         "source_modified": modified,
-        "source_rows": int(table.num_rows),
-        "source_bytes": int(table.num_bytes),
+        "source_rows": int(spine.num_rows),
+        "source_bytes": int(spine.num_bytes),
+        "sessions_rows": int(sessions.num_rows),
+        "sessions_bytes": int(sessions.num_bytes),
         "downloaded_splits": sorted({item["split"] for item in records}),
         "total_downloaded_rows": sum(item["rows"] for item in records),
         "total_downloaded_positives": sum(item["positives"] for item in records),
@@ -174,11 +183,14 @@ def main() -> None:
         raise ValueError(f"Split {args.split!r} remains locked.")
     client = bigquery.Client(project=config["source"]["project"])
     table_name = source_table(config)
-    table = client.get_table(table_name)
-    if int(table.num_rows) != int(config["source"]["expected_rows"]):
-        raise ValueError("BigQuery observation-window row count changed.")
-    if len(table.schema) != int(config["source"]["expected_columns"]):
-        raise ValueError("BigQuery observation-window schema width changed.")
+    spine = client.get_table(table_name)
+    sessions = client.get_table(sessions_table(config))
+    if int(spine.num_rows) != int(config["source"]["expected_rows"]):
+        raise ValueError("BigQuery modeling spine row count changed.")
+    if len(spine.schema) != int(config["source"]["expected_columns"]):
+        raise ValueError("BigQuery modeling spine schema width changed.")
+    if int(sessions.num_rows) != int(config["source"]["expected_sessions_rows"]):
+        raise ValueError("BigQuery session source row count changed.")
     query = args.sql.read_text(encoding="utf-8")
     cutoffs = (
         [date.fromisoformat(args.cutoff)]
@@ -197,7 +209,7 @@ def main() -> None:
             f"positives={record['positives']:,} "
             f"size={record['bytes'] / 1024**2:.2f} MiB"
         )
-    write_manifest(args.manifest, config, table, records)
+    write_manifest(args.manifest, config, spine, sessions, records)
     print(f"Manifest written to {args.manifest}")
 
 

@@ -157,21 +157,31 @@ windows this is `7,264,932` rows and `12,114` repeated window-label rows.
 
 ## 8. End-to-end runbook
 
-### Observed BigQuery write anomaly and mitigation
+### Observed BigQuery write constraints and final Sandbox design
 
-The first materialization attempt used one
-`CREATE OR REPLACE TABLE ... AS SELECT` statement. BigQuery reported the CTAS
-job as `DONE`, processed `309,645,343` bytes, and named the correct destination,
-but the persisted table contained zero rows and no partitions. Independent
+The first optional materialization attempt used
+`CREATE OR REPLACE TABLE ... AS SELECT`. BigQuery reported the CTAS job as
+`DONE`, processed `309,645,343` bytes, and named the correct destination, but
+the persisted table contained zero rows and no partitions. Independent
 queries confirmed that the source had `2,841,748` rows and the three-window
-expansion had the expected `8,525,244` rows, so the data logic and expected
-cardinality were not the cause.
+expansion had the expected `8,525,244` rows.
 
-The build now uses explicit table DDL followed by an `INSERT INTO ... SELECT`
-child job. The same script immediately asserts `8,525,244` persisted rows and
-three distinct windows. Consequently, a zero-row write can no longer be
-reported as a successful Issue #23 materialization. This incident is retained
-as engineering evidence rather than hidden from the project history.
+An explicit `INSERT INTO ... SELECT` retry was then rejected because BigQuery
+Sandbox does not allow DML without billing. Moving the same SQL between VS Code
+and BigQuery Studio cannot change that backend permission.
+
+The final Issue #23 path is therefore read-only and Sandbox-compatible:
+
+1. Python requests one approved split/cutoff at a time;
+2. SQL 10 computes symmetric 7/14/30-day rows directly from the audited spine
+   and `sessions_v1`;
+3. Python validates schema, keys, windows, nulls, rows, and labels;
+4. the result is written to checksummed local Parquet;
+5. the committed manifest identifies both source-table versions.
+
+SQL 08 and SQL 09 remain documented as an optional billed-project
+materialization path and as an engineering incident record. They are not run
+in the Sandbox workflow.
 
 ### A. Install the package in VS Code Terminal
 
@@ -183,10 +193,10 @@ python -m pip install -e ".[dev,tree-lightgbm]"
 
 ### B. Install the Issue #23 package
 
-Download `issue23_observation_windows.zip`, then run:
+Download `issue23_sandbox_readonly_v4.zip`, then run:
 
 ```bash
-unzip -o ~/Downloads/issue23_observation_windows.zip -d .
+unzip -o ~/Downloads/issue23_sandbox_readonly_v4.zip -d .
 python scripts/setup_issue23_gitignore.py
 ```
 
@@ -259,41 +269,20 @@ Confirm that `sessions_v1` contains the session aggregates and context fields
 used by SQL 08, and `modeling_dataset_v1` contains the visitor-cutoff-label
 spine and `feature_window_end_exclusive`.
 
-### G. Estimate and execute the materialization
+### G. Confirm the Sandbox-compatible query is read-only
 
-In the terminal, dry run first:
-
-```bash
-bq query \
-  --project_id=ml-project-513100 \
-  --location=US \
-  --use_legacy_sql=false \
-  --dry_run \
-  < sql/08_build_observation_window_dataset.sql
-```
-
-Review bytes processed, then create the table:
+Do not run SQL 08 or SQL 09 in Sandbox. Confirm that the actual download query
+contains no write statements:
 
 ```bash
-bq query \
-  --project_id=ml-project-513100 \
-  --location=US \
-  --use_legacy_sql=false \
-  < sql/08_build_observation_window_dataset.sql
+grep -nE "INSERT|UPDATE|DELETE|MERGE|CREATE OR REPLACE" \
+  sql/10_select_observation_window_input.sql
 ```
 
-Run all SQL assertions:
+Expected: no output.
 
-```bash
-bq query \
-  --project_id=ml-project-513100 \
-  --location=US \
-  --use_legacy_sql=false \
-  < sql/09_validate_observation_window_dataset.sql
-```
-
-Do not continue unless every `ASSERT` passes and the final result has 12 rows
-(3 windows × 4 splits).
+The downloader accepts only `train` and `validation`; `test` and `purged` are
+not command-line choices and are also rejected by the loader.
 
 ### H. Smoke-test one cutoff
 
@@ -411,14 +400,15 @@ tags.issue = "23"
 
 ### Data construction
 
-- [ ] Cloud table has exactly `8,525,244` rows and 32 columns.
-- [ ] Every visitor-cutoff has exactly one row for each of 7/14/30 days.
+- [ ] SQL 10 is read-only and contains no DML or table creation.
+- [ ] Every downloaded visitor-cutoff has one row for each of 7/14/30 days.
 - [ ] All three rows share the same label and split.
 - [ ] No session occurs before window start or at/after end-exclusive.
 - [ ] 7-day counts never exceed 14-day counts; 14 never exceeds 30.
 - [ ] Required modeling values have no NULLs.
 - [ ] Split rows and positives match the existing audited spine.
 - [ ] Train and validation local files pass SHA-256 verification.
+- [ ] Manifest records both `modeling_dataset_v1` and `sessions_v1` versions.
 
 ### Modeling protocol
 

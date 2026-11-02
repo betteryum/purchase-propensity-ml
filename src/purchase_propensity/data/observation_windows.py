@@ -37,6 +37,13 @@ def source_table(config: dict[str, Any]) -> str:
     return ".".join([source["project"], source["dataset"], source["table"]])
 
 
+def sessions_table(config: dict[str, Any]) -> str:
+    source = config["source"]
+    return ".".join(
+        [source["project"], source["dataset"], source["sessions_table"]]
+    )
+
+
 def download_columns(config: dict[str, Any]) -> list[str]:
     return [
         *config["identifier_columns"],
@@ -84,12 +91,55 @@ def validate_window_frame(
         raise ValueError("Numeric window features contain missing values.")
     if frame[config["categorical_features"]].isna().any().any():
         raise ValueError("Categorical window features contain missing values.")
+    nonnegative = [
+        "has_history",
+        "sessions",
+        "pageviews",
+        "hits",
+        "time_on_site_seconds",
+        "max_pageviews_in_session",
+        "bounced_sessions",
+        "mobile_sessions",
+        "prior_purchase_sessions",
+        "prior_transactions",
+        "prior_revenue",
+        "days_since_last_session",
+        "active_days",
+        "distinct_countries",
+    ]
+    if (frame[nonnegative] < 0).any().any():
+        raise ValueError("Observation-window count features must be nonnegative.")
+    for rate in ("bounce_rate", "mobile_session_rate"):
+        if not frame[rate].between(0, 1, inclusive="both").all():
+            raise ValueError(f"{rate} contains values outside [0, 1].")
     counts = frame.groupby("observation_window_days", observed=True).size()
     positives = frame.groupby("observation_window_days", observed=True)[
         config["target"]
     ].sum()
     if counts.nunique() != 1 or positives.nunique() != 1:
         raise ValueError("Window variants do not share identical row/label totals.")
+    nested_features = [
+        "has_history",
+        "sessions",
+        "pageviews",
+        "hits",
+        "time_on_site_seconds",
+        "bounced_sessions",
+        "mobile_sessions",
+        "prior_purchase_sessions",
+        "prior_transactions",
+        "prior_revenue",
+        "active_days",
+        "distinct_countries",
+    ]
+    for feature in nested_features:
+        wide = frame.pivot(
+            index=config["identifier_columns"],
+            columns="observation_window_days",
+            values=feature,
+        )
+        if ((wide[7] > wide[14]) | (wide[14] > wide[30])).any():
+            raise ValueError(f"Nested-window monotonicity failed for {feature}.")
 
 
 def load_window_split(
@@ -113,6 +163,8 @@ def load_window_split(
         raise ValueError("Manifest protocol differs from window config.")
     if manifest["source_table"] != source_table(config):
         raise ValueError("Manifest source differs from window config.")
+    if manifest["sessions_table"] != sessions_table(config):
+        raise ValueError("Manifest session source differs from window config.")
     records = sorted(
         [item for item in manifest["files"] if item["split"] == split],
         key=lambda item: item["cutoff_date"],

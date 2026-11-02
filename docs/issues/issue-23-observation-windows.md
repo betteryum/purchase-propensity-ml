@@ -14,11 +14,13 @@ semantics. That cannot isolate an observation-window effect.
 
 ## Preregistered experiment
 
-Build `observation_window_dataset_v1` from the existing audited
-visitor-cutoff-label spine. For every visitor-cutoff, create 7-, 14-, and
-30-day rows with the same 17 numeric and 6 categorical feature definitions.
-All windows end at the existing `feature_window_end_exclusive`, so the current
-availability gap remains unchanged.
+Use a read-only, parameterized BigQuery query over the existing audited
+visitor-cutoff-label spine and `sessions_v1`. For every requested cutoff,
+create 7-, 14-, and 30-day rows with the same 17 numeric and 6 categorical
+feature definitions, then write the validated result directly to local
+Parquet. No intermediate cloud table or DML is required, so the workflow is
+compatible with BigQuery Sandbox. All windows end at the existing
+`feature_window_end_exclusive`, so the availability gap remains unchanged.
 
 Fit one LightGBM R4 model per pure window. Hold fixed:
 
@@ -63,10 +65,10 @@ Otherwise retain the existing mixed 7+30-day R4 representation.
 
 ## Definition of done
 
-- [ ] SQL creates exactly `8,525,244` rows: three windows for every existing
-      visitor-cutoff.
-- [ ] SQL assertions pass for keys, point-in-time boundaries, nulls, domains,
-      nested-window monotonicity, split totals, and label identity.
+- [ ] Read-only query snapshots contain exactly three windows for every
+      downloaded visitor-cutoff.
+- [ ] Local validation passes for keys, schema, nulls, label identity, split
+      totals, and nested-window counts.
 - [ ] Train and validation snapshots have checksums and are versioned by a
       committed manifest.
 - [ ] Exactly three current MLflow runs exist for Issue #23.

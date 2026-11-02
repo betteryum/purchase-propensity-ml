@@ -4,9 +4,17 @@ issue: 23
 source:
   project: ml-project-513100
   dataset: purchase_propensity
+  table: modeling_dataset_v1
+  sessions_table: sessions_v1
+  expected_rows: 2841748
+  expected_columns: 37
+  expected_sessions_rows: 903653
+
+materialized_output:
   table: observation_window_dataset_v1
   expected_rows: 8525244
   expected_columns: 32
+  requires_billing: true
 
 windows_days:
   - 7
