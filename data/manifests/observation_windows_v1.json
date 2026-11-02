@@ -1,0 +1,1007 @@
+{
+  "protocol_version": "observation-window-v1",
+  "created_at_utc": "2026-11-02T15:59:22.191377+00:00",
+  "source_table": "ml-project-513100.purchase_propensity.modeling_dataset_v1",
+  "sessions_table": "ml-project-513100.purchase_propensity.sessions_v1",
+  "source_modified": "spine=2026-10-29T14:19:51.176000+00:00|sessions=2026-10-29T14:19:01.775000+00:00",
+  "source_rows": 2841748,
+  "source_bytes": 889007725,
+  "sessions_rows": 903653,
+  "sessions_bytes": 223890952,
+  "downloaded_splits": [
+    "train",
+    "validation"
+  ],
+  "total_downloaded_rows": 7264932,
+  "total_downloaded_positives": 12114,
+  "files": [
+    {
+      "split": "train",
+      "cutoff_date": "2016-09-05",
+      "rows": 179256,
+      "positives": 345,
+      "by_window": {
+        "7": {
+          "rows": 59752,
+          "positives": 115
+        },
+        "14": {
+          "rows": 59752,
+          "positives": 115
+        },
+        "30": {
+          "rows": 59752,
+          "positives": 115
+        }
+      },
+      "columns": 28,
+      "bytes": 2800064,
+      "sha256": "543c7ef3646fd4b742820a16b6058dfd0bad931ef56471e677e5454022afb1e0",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-09-05/part-000.parquet",
+      "bigquery_job_id": "d02cbc3a-511b-4185-b5c9-f88d2cab09e0",
+      "total_bytes_processed": 0
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-09-12",
+      "rows": 177027,
+      "positives": 294,
+      "by_window": {
+        "7": {
+          "rows": 59009,
+          "positives": 98
+        },
+        "14": {
+          "rows": 59009,
+          "positives": 98
+        },
+        "30": {
+          "rows": 59009,
+          "positives": 98
+        }
+      },
+      "columns": 28,
+      "bytes": 2758795,
+      "sha256": "f8b0a7b6030ec918fb080968b9e32ebd3713d3edded5ed5a5cb309827cdfa0d6",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-09-12/part-000.parquet",
+      "bigquery_job_id": "a0855076-1eb7-4a79-a4ae-dffb3eedfd3c",
+      "total_bytes_processed": 184469011
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-09-19",
+      "rows": 175521,
+      "positives": 279,
+      "by_window": {
+        "7": {
+          "rows": 58507,
+          "positives": 93
+        },
+        "14": {
+          "rows": 58507,
+          "positives": 93
+        },
+        "30": {
+          "rows": 58507,
+          "positives": 93
+        }
+      },
+      "columns": 28,
+      "bytes": 2744541,
+      "sha256": "cf587a269e2299d77ccd1ccf75573abc9a8102a1809caf666dc1947a9d1da0ed",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-09-19/part-000.parquet",
+      "bigquery_job_id": "087a5a88-3e0c-4f4a-ad6f-38415f396746",
+      "total_bytes_processed": 184469011
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-09-26",
+      "rows": 176586,
+      "positives": 303,
+      "by_window": {
+        "7": {
+          "rows": 58862,
+          "positives": 101
+        },
+        "14": {
+          "rows": 58862,
+          "positives": 101
+        },
+        "30": {
+          "rows": 58862,
+          "positives": 101
+        }
+      },
+      "columns": 28,
+      "bytes": 2778964,
+      "sha256": "b126496680e99f6aecdee6dca8510a61be0237be7781df1251bcd9c88fe33f91",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-09-26/part-000.parquet",
+      "bigquery_job_id": "8bd918ad-b160-47f9-b6f2-79c0c9be1e1c",
+      "total_bytes_processed": 195851247
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-10-03",
+      "rows": 174984,
+      "positives": 339,
+      "by_window": {
+        "7": {
+          "rows": 58328,
+          "positives": 113
+        },
+        "14": {
+          "rows": 58328,
+          "positives": 113
+        },
+        "30": {
+          "rows": 58328,
+          "positives": 113
+        }
+      },
+      "columns": 28,
+      "bytes": 2741202,
+      "sha256": "2c503c10cfb8b73e2e9e3f89438c3d5cc56b6adfbdd6b30ce49c115f8d4867a2",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-10-03/part-000.parquet",
+      "bigquery_job_id": "79b2a741-bdb9-4d9d-9a57-55fc555b9578",
+      "total_bytes_processed": 185205689
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-10-10",
+      "rows": 185907,
+      "positives": 336,
+      "by_window": {
+        "7": {
+          "rows": 61969,
+          "positives": 112
+        },
+        "14": {
+          "rows": 61969,
+          "positives": 112
+        },
+        "30": {
+          "rows": 61969,
+          "positives": 112
+        }
+      },
+      "columns": 28,
+      "bytes": 2907402,
+      "sha256": "a170c07ffc976ff20d2b3a6801aaff650c2b27a343b39a34348aa5152be53f8c",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-10-10/part-000.parquet",
+      "bigquery_job_id": "c1d92b90-d5b1-44f7-b1d6-0f22d5353dbd",
+      "total_bytes_processed": 185205689
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-10-17",
+      "rows": 193353,
+      "positives": 294,
+      "by_window": {
+        "7": {
+          "rows": 64451,
+          "positives": 98
+        },
+        "14": {
+          "rows": 64451,
+          "positives": 98
+        },
+        "30": {
+          "rows": 64451,
+          "positives": 98
+        }
+      },
+      "columns": 28,
+      "bytes": 3019212,
+      "sha256": "cf78dd3229bbf22d68fd2ecad3762104db309c62520d8378c41025e8959bae26",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-10-17/part-000.parquet",
+      "bigquery_job_id": "5aa3fa90-3b35-477a-9206-b3e68f040679",
+      "total_bytes_processed": 185205689
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-10-24",
+      "rows": 213078,
+      "positives": 309,
+      "by_window": {
+        "7": {
+          "rows": 71026,
+          "positives": 103
+        },
+        "14": {
+          "rows": 71026,
+          "positives": 103
+        },
+        "30": {
+          "rows": 71026,
+          "positives": 103
+        }
+      },
+      "columns": 28,
+      "bytes": 3299337,
+      "sha256": "ab91e0c99556c83cab90bd46a6d589a6bf195b7e3b3c5f68e9a93639642e4215",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-10-24/part-000.parquet",
+      "bigquery_job_id": "286d513c-8199-470a-8e79-ab93242a5dc3",
+      "total_bytes_processed": 195047925
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-10-31",
+      "rows": 242079,
+      "positives": 369,
+      "by_window": {
+        "7": {
+          "rows": 80693,
+          "positives": 123
+        },
+        "14": {
+          "rows": 80693,
+          "positives": 123
+        },
+        "30": {
+          "rows": 80693,
+          "positives": 123
+        }
+      },
+      "columns": 28,
+      "bytes": 3668572,
+      "sha256": "02fabe8b0b1f47a019390707bb4fa668d98f820620a59a34dcb043fe698dbd4d",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-10-31/part-000.parquet",
+      "bigquery_job_id": "8f0ca50d-0bc6-4e3a-a37f-d17d7d14e0b9",
+      "total_bytes_processed": 183665689
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-11-07",
+      "rows": 260544,
+      "positives": 366,
+      "by_window": {
+        "7": {
+          "rows": 86848,
+          "positives": 122
+        },
+        "14": {
+          "rows": 86848,
+          "positives": 122
+        },
+        "30": {
+          "rows": 86848,
+          "positives": 122
+        }
+      },
+      "columns": 28,
+      "bytes": 3893740,
+      "sha256": "8b388c03a5aac18ba48d5eae88f24a2844298c42d413bf0c9128444b1642f304",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-11-07/part-000.parquet",
+      "bigquery_job_id": "0e1740a5-cd37-4713-92d6-6e3e19704de0",
+      "total_bytes_processed": 195262315
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-11-14",
+      "rows": 280950,
+      "positives": 306,
+      "by_window": {
+        "7": {
+          "rows": 93650,
+          "positives": 102
+        },
+        "14": {
+          "rows": 93650,
+          "positives": 102
+        },
+        "30": {
+          "rows": 93650,
+          "positives": 102
+        }
+      },
+      "columns": 28,
+      "bytes": 4122760,
+      "sha256": "fbf851c6c81f635844887f18df26cfd7acf92773922023b9f02db4021f404b9c",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-11-14/part-000.parquet",
+      "bigquery_job_id": "67008f2f-5ed0-4b90-93ec-0f64b9d79cfd",
+      "total_bytes_processed": 185420079
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-11-21",
+      "rows": 293787,
+      "positives": 309,
+      "by_window": {
+        "7": {
+          "rows": 97929,
+          "positives": 103
+        },
+        "14": {
+          "rows": 97929,
+          "positives": 103
+        },
+        "30": {
+          "rows": 97929,
+          "positives": 103
+        }
+      },
+      "columns": 28,
+      "bytes": 4313992,
+      "sha256": "71b8d4a3de497cad795da3a7ca06e32d57eec8d4ce49317926eddf399b735b4b",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-11-21/part-000.parquet",
+      "bigquery_job_id": "d59ff23b-b263-4f24-837f-9829f52510a8",
+      "total_bytes_processed": 185420079
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-11-28",
+      "rows": 292794,
+      "positives": 423,
+      "by_window": {
+        "7": {
+          "rows": 97598,
+          "positives": 141
+        },
+        "14": {
+          "rows": 97598,
+          "positives": 141
+        },
+        "30": {
+          "rows": 97598,
+          "positives": 141
+        }
+      },
+      "columns": 28,
+      "bytes": 4306517,
+      "sha256": "71545e1c70ee80848954f1b540c05bf7f9136e248576d4a8925fdc7255ae7617",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-11-28/part-000.parquet",
+      "bigquery_job_id": "60fcb770-d15d-46cc-b492-ad6ea8319cb2",
+      "total_bytes_processed": 197331867
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-12-05",
+      "rows": 296448,
+      "positives": 609,
+      "by_window": {
+        "7": {
+          "rows": 98816,
+          "positives": 203
+        },
+        "14": {
+          "rows": 98816,
+          "positives": 203
+        },
+        "30": {
+          "rows": 98816,
+          "positives": 203
+        }
+      },
+      "columns": 28,
+      "bytes": 4411607,
+      "sha256": "a703f198a41968b64fd65424d7f073a89fd21ac8e23df7f4f562dee83d3f0ce7",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-12-05/part-000.parquet",
+      "bigquery_job_id": "3ba39b49-9c41-4f8a-ad62-f3c551bbacf1",
+      "total_bytes_processed": 185735241
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-12-12",
+      "rows": 280446,
+      "positives": 597,
+      "by_window": {
+        "7": {
+          "rows": 93482,
+          "positives": 199
+        },
+        "14": {
+          "rows": 93482,
+          "positives": 199
+        },
+        "30": {
+          "rows": 93482,
+          "positives": 199
+        }
+      },
+      "columns": 28,
+      "bytes": 4155935,
+      "sha256": "baf738420d9926fc0efc5c25fe158603b4fed2f3db226f729196ccf05deba9bd",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-12-12/part-000.parquet",
+      "bigquery_job_id": "70974fe0-b815-4477-a529-92a56b4003db",
+      "total_bytes_processed": 196674116
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-12-19",
+      "rows": 256773,
+      "positives": 336,
+      "by_window": {
+        "7": {
+          "rows": 85591,
+          "positives": 112
+        },
+        "14": {
+          "rows": 85591,
+          "positives": 112
+        },
+        "30": {
+          "rows": 85591,
+          "positives": 112
+        }
+      },
+      "columns": 28,
+      "bytes": 3842586,
+      "sha256": "2c6ced2d6a1435c5a793c1ba571fa37ef86969d5528b519ad4bbffe1f4d35125",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-12-19/part-000.parquet",
+      "bigquery_job_id": "24ef5ff7-caf7-4818-b86b-295251f358be",
+      "total_bytes_processed": 184762328
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2016-12-26",
+      "rows": 227097,
+      "positives": 255,
+      "by_window": {
+        "7": {
+          "rows": 75699,
+          "positives": 85
+        },
+        "14": {
+          "rows": 75699,
+          "positives": 85
+        },
+        "30": {
+          "rows": 75699,
+          "positives": 85
+        }
+      },
+      "columns": 28,
+      "bytes": 3433287,
+      "sha256": "0bc2004b80c56aea57834b8765d0d6adb02a5b2e8d2c246228ba0800f6588bb0",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2016-12-26/part-000.parquet",
+      "bigquery_job_id": "3a5ec6a3-b97c-4982-89a4-f32c5eff9448",
+      "total_bytes_processed": 184762328
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-01-02",
+      "rows": 181140,
+      "positives": 309,
+      "by_window": {
+        "7": {
+          "rows": 60380,
+          "positives": 103
+        },
+        "14": {
+          "rows": 60380,
+          "positives": 103
+        },
+        "30": {
+          "rows": 60380,
+          "positives": 103
+        }
+      },
+      "columns": 28,
+      "bytes": 2753095,
+      "sha256": "6acb05ca70d8bfb68e41061de0f84a6f5d33d976dd26e4c26c471fe4cb05c981",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-01-02/part-000.parquet",
+      "bigquery_job_id": "3ec36d96-a63c-4041-804c-106e6f87e8e7",
+      "total_bytes_processed": 197676317
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-01-09",
+      "rows": 157275,
+      "positives": 240,
+      "by_window": {
+        "7": {
+          "rows": 52425,
+          "positives": 80
+        },
+        "14": {
+          "rows": 52425,
+          "positives": 80
+        },
+        "30": {
+          "rows": 52425,
+          "positives": 80
+        }
+      },
+      "columns": 28,
+      "bytes": 2461895,
+      "sha256": "bb6f5ce9a70512990684cbd7c5c2345a1da12dcaa1ff09ece0e3c513f8d8508b",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-01-09/part-000.parquet",
+      "bigquery_job_id": "1d38da77-3c61-4182-89ea-56ed96b4fa6f",
+      "total_bytes_processed": 186737442
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-01-16",
+      "rows": 145380,
+      "positives": 201,
+      "by_window": {
+        "7": {
+          "rows": 48460,
+          "positives": 67
+        },
+        "14": {
+          "rows": 48460,
+          "positives": 67
+        },
+        "30": {
+          "rows": 48460,
+          "positives": 67
+        }
+      },
+      "columns": 28,
+      "bytes": 2307184,
+      "sha256": "8e5254bea539ff9b3e7bc14ef0694c33a436d08f943e1e0df005e4a606be1100",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-01-16/part-000.parquet",
+      "bigquery_job_id": "0a201daf-e63c-44c4-bdc2-f8e8c365f6ab",
+      "total_bytes_processed": 186737442
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-01-23",
+      "rows": 135936,
+      "positives": 216,
+      "by_window": {
+        "7": {
+          "rows": 45312,
+          "positives": 72
+        },
+        "14": {
+          "rows": 45312,
+          "positives": 72
+        },
+        "30": {
+          "rows": 45312,
+          "positives": 72
+        }
+      },
+      "columns": 28,
+      "bytes": 1380440,
+      "sha256": "647e1846472f5117894bd42f86e8c6c2f2c11873af3885abbdae1fed0d483e6e",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-01-23/part-000.parquet",
+      "bigquery_job_id": "49bcac89-3742-4e71-afb7-a133ea38a38d",
+      "total_bytes_processed": 186737442
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-01-30",
+      "rows": 149601,
+      "positives": 201,
+      "by_window": {
+        "7": {
+          "rows": 49867,
+          "positives": 67
+        },
+        "14": {
+          "rows": 49867,
+          "positives": 67
+        },
+        "30": {
+          "rows": 49867,
+          "positives": 67
+        }
+      },
+      "columns": 28,
+      "bytes": 2369499,
+      "sha256": "a5bd0ad51d9ebfa9d6c46a336bf97b7256682452485c1c042ec20be2daa6706b",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-01-30/part-000.parquet",
+      "bigquery_job_id": "0ea37895-4c1a-46f3-af9c-a91bf5cf1e92",
+      "total_bytes_processed": 197154905
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-02-06",
+      "rows": 156336,
+      "positives": 243,
+      "by_window": {
+        "7": {
+          "rows": 52112,
+          "positives": 81
+        },
+        "14": {
+          "rows": 52112,
+          "positives": 81
+        },
+        "30": {
+          "rows": 52112,
+          "positives": 81
+        }
+      },
+      "columns": 28,
+      "bytes": 2453992,
+      "sha256": "141492ffaa1069c3f2a4681e68dc47e3b8779d4bbaa117bf90b709bded758c74",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-02-06/part-000.parquet",
+      "bigquery_job_id": "508acee6-e50b-4774-b7f2-8446fb497289",
+      "total_bytes_processed": 184240916
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-02-13",
+      "rows": 158898,
+      "positives": 264,
+      "by_window": {
+        "7": {
+          "rows": 52966,
+          "positives": 88
+        },
+        "14": {
+          "rows": 52966,
+          "positives": 88
+        },
+        "30": {
+          "rows": 52966,
+          "positives": 88
+        }
+      },
+      "columns": 28,
+      "bytes": 2508047,
+      "sha256": "b33f1a49e4150ab78cb4bc3362cc76f894e2bf29b8f289d9ff56e93f615abfa3",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-02-13/part-000.parquet",
+      "bigquery_job_id": "408c3029-83c6-4b3b-a1ae-794b4338f968",
+      "total_bytes_processed": 184240916
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-02-20",
+      "rows": 164970,
+      "positives": 273,
+      "by_window": {
+        "7": {
+          "rows": 54990,
+          "positives": 91
+        },
+        "14": {
+          "rows": 54990,
+          "positives": 91
+        },
+        "30": {
+          "rows": 54990,
+          "positives": 91
+        }
+      },
+      "columns": 28,
+      "bytes": 2591378,
+      "sha256": "fa238f09aae95cff25e453ea2cdea94a2151f8388e026b30cca9d48985476faf",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-02-20/part-000.parquet",
+      "bigquery_job_id": "3ca2d1bc-5c64-4e7b-8723-1250f92e4932",
+      "total_bytes_processed": 184240916
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-02-27",
+      "rows": 162621,
+      "positives": 279,
+      "by_window": {
+        "7": {
+          "rows": 54207,
+          "positives": 93
+        },
+        "14": {
+          "rows": 54207,
+          "positives": 93
+        },
+        "30": {
+          "rows": 54207,
+          "positives": 93
+        }
+      },
+      "columns": 28,
+      "bytes": 2563547,
+      "sha256": "c83ec25b81994fa9ce7833d0e04cc3e4af2315bf71928a673d2cfb920f8efa4e",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-02-27/part-000.parquet",
+      "bigquery_job_id": "414d66b0-00a6-4201-900e-69aeb555107e",
+      "total_bytes_processed": 197158997
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-03-06",
+      "rows": 163461,
+      "positives": 309,
+      "by_window": {
+        "7": {
+          "rows": 54487,
+          "positives": 103
+        },
+        "14": {
+          "rows": 54487,
+          "positives": 103
+        },
+        "30": {
+          "rows": 54487,
+          "positives": 103
+        }
+      },
+      "columns": 28,
+      "bytes": 2559522,
+      "sha256": "bbee8b789bce1c466d40f7baad89da7b0e73f79ce46880c1ed96c1b756a7feb7",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-03-06/part-000.parquet",
+      "bigquery_job_id": "236c5608-68b6-4954-bfbc-a249004f9c2a",
+      "total_bytes_processed": 186741534
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-03-13",
+      "rows": 164022,
+      "positives": 339,
+      "by_window": {
+        "7": {
+          "rows": 54674,
+          "positives": 113
+        },
+        "14": {
+          "rows": 54674,
+          "positives": 113
+        },
+        "30": {
+          "rows": 54674,
+          "positives": 113
+        }
+      },
+      "columns": 28,
+      "bytes": 2587217,
+      "sha256": "4978c872cf65fddfa0967239ffef48d3ebcb335aceead8d49ef1f9fa3292aa66",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-03-13/part-000.parquet",
+      "bigquery_job_id": "f3d2e71a-f6b2-41e9-982a-334f69fd7dc7",
+      "total_bytes_processed": 186741534
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-03-20",
+      "rows": 164199,
+      "positives": 339,
+      "by_window": {
+        "7": {
+          "rows": 54733,
+          "positives": 113
+        },
+        "14": {
+          "rows": 54733,
+          "positives": 113
+        },
+        "30": {
+          "rows": 54733,
+          "positives": 113
+        }
+      },
+      "columns": 28,
+      "bytes": 2600954,
+      "sha256": "1a9218c2fb62ca2f2408f492b5b994dde4ae21985949ad5fb7a693b1e42acd86",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-03-20/part-000.parquet",
+      "bigquery_job_id": "c2a58072-79b9-4bdd-a4a5-bb7230816fdc",
+      "total_bytes_processed": 186741534
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-03-27",
+      "rows": 163443,
+      "positives": 342,
+      "by_window": {
+        "7": {
+          "rows": 54481,
+          "positives": 114
+        },
+        "14": {
+          "rows": 54481,
+          "positives": 114
+        },
+        "30": {
+          "rows": 54481,
+          "positives": 114
+        }
+      },
+      "columns": 28,
+      "bytes": 2583909,
+      "sha256": "e5f65c09568e20d27a551e98435c4e2b92612f37f3f24f96d40229ec78fa0c86",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-03-27/part-000.parquet",
+      "bigquery_job_id": "e90ec20c-58c3-452b-8498-6a309a5dc980",
+      "total_bytes_processed": 186741534
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-04-03",
+      "rows": 168201,
+      "positives": 300,
+      "by_window": {
+        "7": {
+          "rows": 56067,
+          "positives": 100
+        },
+        "14": {
+          "rows": 56067,
+          "positives": 100
+        },
+        "30": {
+          "rows": 56067,
+          "positives": 100
+        }
+      },
+      "columns": 28,
+      "bytes": 2673491,
+      "sha256": "2619281d133e43d4a78784d5d33e35e5a13be6514466489f9d8b19fabf286cca",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-04-03/part-000.parquet",
+      "bigquery_job_id": "4f2aec41-1aff-4f1e-bc9e-3afb22fcd181",
+      "total_bytes_processed": 195916904
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-04-10",
+      "rows": 171519,
+      "positives": 297,
+      "by_window": {
+        "7": {
+          "rows": 57173,
+          "positives": 99
+        },
+        "14": {
+          "rows": 57173,
+          "positives": 99
+        },
+        "30": {
+          "rows": 57173,
+          "positives": 99
+        }
+      },
+      "columns": 28,
+      "bytes": 2683284,
+      "sha256": "cd349e371fa3f1b5636f83e7a7c88ca6ac64a5c291a9feef163f4a001c022b54",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-04-10/part-000.parquet",
+      "bigquery_job_id": "0a1cfa29-2b1e-4a93-9e6a-0c13e4da50fc",
+      "total_bytes_processed": 182998823
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-04-17",
+      "rows": 169476,
+      "positives": 345,
+      "by_window": {
+        "7": {
+          "rows": 56492,
+          "positives": 115
+        },
+        "14": {
+          "rows": 56492,
+          "positives": 115
+        },
+        "30": {
+          "rows": 56492,
+          "positives": 115
+        }
+      },
+      "columns": 28,
+      "bytes": 2635324,
+      "sha256": "bbb40b8aa6213046e8e198653cf1af938991fcaab921af5d6eda2695af1bc4bd",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-04-17/part-000.parquet",
+      "bigquery_job_id": "40bd12c8-bfcf-448b-86a1-99276b33b842",
+      "total_bytes_processed": 182998823
+    },
+    {
+      "split": "train",
+      "cutoff_date": "2017-04-24",
+      "rows": 166488,
+      "positives": 339,
+      "by_window": {
+        "7": {
+          "rows": 55496,
+          "positives": 113
+        },
+        "14": {
+          "rows": 55496,
+          "positives": 113
+        },
+        "30": {
+          "rows": 55496,
+          "positives": 113
+        }
+      },
+      "columns": 28,
+      "bytes": 2603777,
+      "sha256": "cca8c06dedfa7715e4b7173337a2019ce596be71deee16a53b7659b883fd9d9b",
+      "relative_path": "data/processed/observation_windows_v1/split=train/cutoff_date=2017-04-24/part-000.parquet",
+      "bigquery_job_id": "be99b868-6360-4c32-8caa-1e2d2ef10e6b",
+      "total_bytes_processed": 196379463
+    },
+    {
+      "split": "validation",
+      "cutoff_date": "2017-05-15",
+      "rows": 156036,
+      "positives": 303,
+      "by_window": {
+        "7": {
+          "rows": 52012,
+          "positives": 101
+        },
+        "14": {
+          "rows": 52012,
+          "positives": 101
+        },
+        "30": {
+          "rows": 52012,
+          "positives": 101
+        }
+      },
+      "columns": 28,
+      "bytes": 2455929,
+      "sha256": "1ec04452f947111efe33a9989f6edd7f86c8adcd94c8f85cc93d27cc05f089a7",
+      "relative_path": "data/processed/observation_windows_v1/split=validation/cutoff_date=2017-05-15/part-000.parquet",
+      "bigquery_job_id": "e3f25de1-c8b2-4af9-b038-a90847b5479f",
+      "total_bytes_processed": 174672445
+    },
+    {
+      "split": "validation",
+      "cutoff_date": "2017-05-22",
+      "rows": 159996,
+      "positives": 297,
+      "by_window": {
+        "7": {
+          "rows": 53332,
+          "positives": 99
+        },
+        "14": {
+          "rows": 53332,
+          "positives": 99
+        },
+        "30": {
+          "rows": 53332,
+          "positives": 99
+        }
+      },
+      "columns": 28,
+      "bytes": 2529437,
+      "sha256": "8685da1902800b1e16e6030676e1d18565946a9472fa30f4c0bf41e5357b4c67",
+      "relative_path": "data/processed/observation_windows_v1/split=validation/cutoff_date=2017-05-22/part-000.parquet",
+      "bigquery_job_id": "a3f835f9-d944-4b66-91c5-eb11f2966625",
+      "total_bytes_processed": 174672445
+    },
+    {
+      "split": "validation",
+      "cutoff_date": "2017-05-29",
+      "rows": 151758,
+      "positives": 279,
+      "by_window": {
+        "7": {
+          "rows": 50586,
+          "positives": 93
+        },
+        "14": {
+          "rows": 50586,
+          "positives": 93
+        },
+        "30": {
+          "rows": 50586,
+          "positives": 93
+        }
+      },
+      "columns": 28,
+      "bytes": 2409615,
+      "sha256": "d562c5463b242849fc8e38db490485a301ab9df9b4115c9cec75a59017a554ba",
+      "relative_path": "data/processed/observation_windows_v1/split=validation/cutoff_date=2017-05-29/part-000.parquet",
+      "bigquery_job_id": "8da62b2c-e1a2-4425-8bbe-9b45cf2551af",
+      "total_bytes_processed": 174672445
+    },
+    {
+      "split": "validation",
+      "cutoff_date": "2017-06-05",
+      "rows": 147546,
+      "positives": 330,
+      "by_window": {
+        "7": {
+          "rows": 49182,
+          "positives": 110
+        },
+        "14": {
+          "rows": 49182,
+          "positives": 110
+        },
+        "30": {
+          "rows": 49182,
+          "positives": 110
+        }
+      },
+      "columns": 28,
+      "bytes": 2340776,
+      "sha256": "7e7489b30b7be87bbb947ce37a69e4c9b1b8bfb7888e183b2ed437bfeb0506e7",
+      "relative_path": "data/processed/observation_windows_v1/split=validation/cutoff_date=2017-06-05/part-000.parquet",
+      "bigquery_job_id": "fe377c62-05e6-4bee-8fdf-0a1d94c45f7d",
+      "total_bytes_processed": 174672445
+    }
+  ]
+}
