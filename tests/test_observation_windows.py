@@ -47,6 +47,10 @@ def test_r4_learner_is_held_fixed() -> None:
 
 def test_sql_uses_the_existing_audited_spine_and_strict_past_join() -> None:
     sql = BUILD_SQL.read_text(encoding="utf-8")
+    assert "INSERT INTO" in sql
+    assert "CLUSTER BY observation_window_days, data_split, visitor_id;" in sql
+    assert "INSERT did not persist the expected 8,525,244 rows" in sql
+    assert " AS\n\nWITH spine" not in sql
     assert "modeling_dataset_v1" in sql
     assert "feature_window_end_exclusive" in sql
     assert "s.session_date >= e.feature_window_start" in sql

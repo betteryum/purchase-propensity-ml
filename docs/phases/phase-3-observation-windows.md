@@ -157,6 +157,22 @@ windows this is `7,264,932` rows and `12,114` repeated window-label rows.
 
 ## 8. End-to-end runbook
 
+### Observed BigQuery write anomaly and mitigation
+
+The first materialization attempt used one
+`CREATE OR REPLACE TABLE ... AS SELECT` statement. BigQuery reported the CTAS
+job as `DONE`, processed `309,645,343` bytes, and named the correct destination,
+but the persisted table contained zero rows and no partitions. Independent
+queries confirmed that the source had `2,841,748` rows and the three-window
+expansion had the expected `8,525,244` rows, so the data logic and expected
+cardinality were not the cause.
+
+The build now uses explicit table DDL followed by an `INSERT INTO ... SELECT`
+child job. The same script immediately asserts `8,525,244` persisted rows and
+three distinct windows. Consequently, a zero-row write can no longer be
+reported as a successful Issue #23 materialization. This incident is retained
+as engineering evidence rather than hidden from the project history.
+
 ### A. Install the package in VS Code Terminal
 
 ```bash

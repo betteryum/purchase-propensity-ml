@@ -1,11 +1,48 @@
 -- Issue #23: construct symmetric 7/14/30-day point-in-time features.
--- The existing modeling_dataset_v1 is the entity/cutoff/label spine. Its
--- feature_window_end_exclusive preserves the already-audited availability gap.
+-- Use explicit DDL followed by INSERT rather than CTAS. This makes the write
+-- observable as a DML child job and lets the script assert persisted rows
+-- before reporting success.
 
 CREATE OR REPLACE TABLE
-  `ml-project-513100.purchase_propensity.observation_window_dataset_v1`
+  `ml-project-513100.purchase_propensity.observation_window_dataset_v1` (
+    visitor_id STRING NOT NULL,
+    cutoff_date DATE NOT NULL,
+    observation_window_days INT64 NOT NULL,
+    data_split STRING NOT NULL,
+    future_purchase_14d INT64 NOT NULL,
+    has_history INT64 NOT NULL,
+    sessions INT64 NOT NULL,
+    pageviews INT64 NOT NULL,
+    hits INT64 NOT NULL,
+    time_on_site_seconds INT64 NOT NULL,
+    avg_pageviews_per_session FLOAT64 NOT NULL,
+    max_pageviews_in_session INT64 NOT NULL,
+    bounced_sessions INT64 NOT NULL,
+    bounce_rate FLOAT64 NOT NULL,
+    mobile_sessions INT64 NOT NULL,
+    mobile_session_rate FLOAT64 NOT NULL,
+    prior_purchase_sessions INT64 NOT NULL,
+    prior_transactions INT64 NOT NULL,
+    prior_revenue INT64 NOT NULL,
+    days_since_last_session INT64 NOT NULL,
+    active_days INT64 NOT NULL,
+    distinct_countries INT64 NOT NULL,
+    last_operating_system STRING NOT NULL,
+    last_device_category STRING NOT NULL,
+    last_country STRING NOT NULL,
+    last_channel_grouping STRING NOT NULL,
+    last_traffic_source STRING NOT NULL,
+    last_traffic_medium STRING NOT NULL,
+    feature_window_start DATE NOT NULL,
+    feature_window_end_exclusive DATE NOT NULL,
+    feature_min_session_date DATE,
+    feature_max_session_date DATE
+  )
 PARTITION BY cutoff_date
-CLUSTER BY observation_window_days, data_split, visitor_id AS
+CLUSTER BY observation_window_days, data_split, visitor_id;
+
+INSERT INTO
+  `ml-project-513100.purchase_propensity.observation_window_dataset_v1`
 
 WITH spine AS (
   SELECT
@@ -155,4 +192,22 @@ aggregated AS (
 
 SELECT *
 FROM aggregated;
+
+ASSERT (
+  SELECT COUNT(*)
+  FROM `ml-project-513100.purchase_propensity.observation_window_dataset_v1`
+) = 8525244 AS 'INSERT did not persist the expected 8,525,244 rows.';
+
+ASSERT (
+  SELECT COUNT(DISTINCT observation_window_days)
+  FROM `ml-project-513100.purchase_propensity.observation_window_dataset_v1`
+) = 3 AS 'INSERT did not persist all three observation windows.';
+
+SELECT
+  COUNT(*) AS persisted_row_count,
+  COUNT(DISTINCT observation_window_days) AS persisted_window_count,
+  MIN(cutoff_date) AS min_cutoff_date,
+  MAX(cutoff_date) AS max_cutoff_date
+FROM
+  `ml-project-513100.purchase_propensity.observation_window_dataset_v1`;
 
