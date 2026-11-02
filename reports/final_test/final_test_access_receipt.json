@@ -1,0 +1,19 @@
+{
+  "attempt": 1,
+  "completed_at_utc": "2026-11-02T21:05:40.730609+00:00",
+  "final_test_run_id": "2163929eb79444a3907508c54be514dc",
+  "git": {
+    "git.branch": "main",
+    "git.commit": "f09ad5a26e99c1d7311c28131c3b64adb0526a58",
+    "git.dirty": "false"
+  },
+  "issue": 26,
+  "metrics_path": "reports/final_test/final_test_metrics.json",
+  "model_sha256": "a4e6acc3e3344ea7630f4e263e28ae37bc78d7580c1df0904c9739e1bd720d17",
+  "protocol_version": "locked-final-test-v1",
+  "selection_decision_run_id": "6975f1898cd94aeaae9b142b3defc623",
+  "source_run_id": "85a0150d05bf4961a892b1379bdc88b0",
+  "started_at_utc": "2026-11-02T21:05:37.574888+00:00",
+  "status": "completed",
+  "test_accessed": true
+}
