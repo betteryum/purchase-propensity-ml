@@ -1,0 +1,33 @@
+version: final-model-selection-v1
+issue: 25
+test_policy: locked
+
+shortlist:
+  - model_name: lgbm_r2_leaf_constrained
+    issue: 50
+  - model_name: lgbm_r4_stochastic_regularized
+    issue: 50
+
+selection_rule:
+  primary_metric: validation_average_precision
+  minimum_fraction_of_best_lift_at_1pct: 0.98
+  minimum_fraction_of_best_weekly_min_lift: 0.95
+  require_log_loss_no_worse_than_logistic: true
+  require_brier_no_worse_than_logistic: true
+  tie_tolerance_average_precision: 0.0001
+
+selected_representation_contract:
+  feature_windows: mixed_7d_30d
+  probability_representation: raw
+  categorical_min_frequency: 500
+  dropped_features:
+    - distinct_device_categories_30d
+  target: future_purchase_14d
+  scoring_unit: visitor_cutoff
+
+context_models:
+  logistic: logistic_baseline
+  catboost: catboost_c2_bernoulli_stochastic
+  ranking: rank_q0_lambdarank
+  symmetric_30d: lgbm_r4_window_30d
+  ft_reference_seed_42: ft_transformer_gpu_v1

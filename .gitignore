@@ -54,3 +54,6 @@ reports/metrics/observation_window_registry.json
 reports/metrics/observation_window_decision.json
 reports/metrics/calibration_registry.json
 reports/metrics/calibration_decision.json
+reports/metrics/final_validation_scorecard.json
+reports/metrics/final_validation_scorecard.csv
+reports/metrics/final_model_manifest.json
