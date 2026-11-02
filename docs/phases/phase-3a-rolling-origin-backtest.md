@@ -198,3 +198,35 @@ inside Issue #56.
   seeds: <https://lightgbm.readthedocs.io/en/stable/Parameters.html>
 - MLflow Tracking concepts for runs, parameters, metrics, tags, and artifacts:
   <https://mlflow.org/docs/latest/ml/tracking/>
+
+## Observed Issue #56 result
+
+The frozen audit completed at protocol commit
+`9c6db30c250cc3847b51dd96b561b1b3b93d6794`. All eight model-fold runs were
+created from `git.dirty=false`, the independent validator passed, and
+`test_accessed=false`.
+
+R4 exceeded Logistic on pooled AP, ROC AUC, Lift@1%, and weekly-min Lift@1% in
+all four folds. It also had lower log loss and Brier score in every fold.
+
+Across the four folds:
+
+| Metric | Logistic mean | R4 mean | R4 − Logistic |
+|---|---:|---:|---:|
+| AP | 0.048049 | 0.063755 | +0.015706 |
+| ROC AUC | 0.944902 | 0.950981 | +0.006078 |
+| Log loss | 0.009643 | 0.009319 | -0.000324 |
+| Brier | 0.001755 | 0.001732 | -0.00002282 |
+| Lift@1% | 29.617 | 33.465 | +3.848 |
+| Weekly-min Lift@1% | 25.331 | 30.324 | +4.993 |
+
+At the individual-week level, R4 Lift@1% was higher in 13 of 16 weeks, equal
+in one week, and lower in two weeks. R4's AP varied materially across time and
+its AP sample SD was slightly higher than Logistic's, so the result does not
+support a claim of uniformly lower variance.
+
+The point estimates support temporal robustness of the existing R4 selection,
+but the four expanding-window folds are not independent and this issue did not
+compute statistical significance. The selected R4 seed 42 artifact and locked
+Issue #26 test result remain unchanged. Full evidence and limitations are in
+`docs/issues/phase-3a/01-rolling-origin-backtest-closeout.md`.

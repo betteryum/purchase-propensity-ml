@@ -1,0 +1,80 @@
+{
+  "created_at_utc": "2026-11-02T21:44:43.894469+00:00",
+  "experiment": "purchase-propensity-phase3-validation",
+  "experiment_family": "rolling_origin_backtest",
+  "git": {
+    "git.branch": "main",
+    "git.commit": "9c6db30c250cc3847b51dd96b561b1b3b93d6794",
+    "git.dirty": "false"
+  },
+  "issue": 56,
+  "phase": "phase-3a",
+  "protocol_version": "phase3a-rolling-origin-v1",
+  "runs": [
+    {
+      "experiment_fingerprint": "7e0e2a480122e94e6932164efe197438ad95bc66f9e14e0aeac4456b8e18e7c7",
+      "fold_id": 1,
+      "model_key": "logistic",
+      "model_name": "logistic_baseline",
+      "run_id": "4b4c2b3294874569abe1c33e1d12698e",
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "6e5e73693a4844f3ab56d9c77cd8e9bfafd17146888c69b932a263d8619142ca",
+      "fold_id": 1,
+      "model_key": "r4",
+      "model_name": "lgbm_r4_stochastic_regularized",
+      "run_id": "20c43b6f75644ed0bdfe03bb151b0a22",
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "94ccb0fcc763ac812f23ebd74b291d9960f8a8bbccff77e7569ef84228e00c16",
+      "fold_id": 2,
+      "model_key": "logistic",
+      "model_name": "logistic_baseline",
+      "run_id": "4eee67601b9e4cf8a7a0a23d949d741c",
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "a89a4c6937b77534b660b218b76b67f0624ff299ba8a614c724fcd124acbe645",
+      "fold_id": 2,
+      "model_key": "r4",
+      "model_name": "lgbm_r4_stochastic_regularized",
+      "run_id": "50e70ee38eab4a16931dde73e04432c8",
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "abee9d89de3ae54903b843806c995122ff062f1a7bc7e7e858e9d7d3df1b5b88",
+      "fold_id": 3,
+      "model_key": "logistic",
+      "model_name": "logistic_baseline",
+      "run_id": "de78f579e326415b9e64e4a5a4e81fab",
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "80bef7fced72e56335151ecf38cb053a41f53e0b136c6c74d73037760d524ade",
+      "fold_id": 3,
+      "model_key": "r4",
+      "model_name": "lgbm_r4_stochastic_regularized",
+      "run_id": "0db77b88bc714f458b6c58e9a8d120ae",
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "de15508e93fac227bac67c229677fe5e1d0aca3734189d58e15eac28e2ac863d",
+      "fold_id": 4,
+      "model_key": "logistic",
+      "model_name": "logistic_baseline",
+      "run_id": "ba04cb64797f4616a2cb3234dc9c7f0e",
+      "status": "created"
+    },
+    {
+      "experiment_fingerprint": "a16be9f0c20836af33d406656d4980a84017ea4defb74638a27b6886027f69ad",
+      "fold_id": 4,
+      "model_key": "r4",
+      "model_name": "lgbm_r4_stochastic_regularized",
+      "run_id": "1cc574382d6d4a988e99781bb44e281b",
+      "status": "created"
+    }
+  ],
+  "test_accessed": false
+}
