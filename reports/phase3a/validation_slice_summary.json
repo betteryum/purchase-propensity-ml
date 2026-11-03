@@ -1,0 +1,151 @@
+{
+  "all_source_metrics_within_tolerance": true,
+  "assignment_identity_sha256": "162721fe6053b0f9311f6c6f1b449f00974f8189f5d914d4a99a313a166ac39c",
+  "coverage": [
+    {
+      "all_rows_accounted_once": true,
+      "declared_groups": [
+        "no_prior_purchase_30d",
+        "prior_purchase_30d"
+      ],
+      "positives_accounted": 403,
+      "rows_accounted": 205112,
+      "slice_family": "purchase_history"
+    },
+    {
+      "all_rows_accounted_once": true,
+      "declared_groups": [
+        "desktop",
+        "mobile",
+        "tablet",
+        "unknown_other"
+      ],
+      "positives_accounted": 403,
+      "rows_accounted": 205112,
+      "slice_family": "last_device_category"
+    },
+    {
+      "all_rows_accounted_once": true,
+      "declared_groups": [
+        "exactly_1_session",
+        "2_to_3_sessions",
+        "4_plus_sessions"
+      ],
+      "positives_accounted": 403,
+      "rows_accounted": 205112,
+      "slice_family": "activity_30d"
+    }
+  ],
+  "cutoffs": 4,
+  "delta_definition": "r4_minus_logistic",
+  "evaluation_split": "validation",
+  "experiment_family": "validation_slice_audit",
+  "insufficient_positive_support_count": 3,
+  "insufficient_positive_support_slices": [
+    {
+      "positives": 13,
+      "slice_family": "last_device_category",
+      "slice_name": "mobile"
+    },
+    {
+      "positives": 0,
+      "slice_family": "last_device_category",
+      "slice_name": "tablet"
+    },
+    {
+      "positives": 0,
+      "slice_family": "last_device_category",
+      "slice_name": "unknown_other"
+    }
+  ],
+  "issue": 59,
+  "may_change_final_selection": false,
+  "minimum_positives_for_strong_conclusion": 30,
+  "model_slice_rows": 18,
+  "performance_gate": "none",
+  "phase": "phase-3a",
+  "positives": 403,
+  "protocol_version": "phase3a-validation-slices-v1",
+  "ranking_scope": "within_slice_within_cutoff",
+  "rows": 205112,
+  "slice_count": 9,
+  "slice_family_count": 3,
+  "source_prediction_identity_sha256": "11f1d7796ff85975491cb56d5ea8103ed35bf62e63e62ecac9f5dba2a2821e42",
+  "source_prediction_run_id": "709af8f5af1d44b299f064cfa3a88803",
+  "source_reproduction": [
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "average_precision",
+      "model_role": "r4",
+      "recomputed_value": 0.06340404596223133,
+      "source_value": 0.06340404596223133,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 7.105427357601002e-15,
+      "difference": -7.105427357601002e-15,
+      "metric": "lift_at_1pct",
+      "model_role": "r4",
+      "recomputed_value": 29.997785461158156,
+      "source_value": 29.997785461158163,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 2.2551405187698492e-17,
+      "difference": 2.2551405187698492e-17,
+      "metric": "log_loss",
+      "model_role": "r4",
+      "recomputed_value": 0.010212281227382597,
+      "source_value": 0.010212281227382575,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 2.4936649967166602e-17,
+      "difference": -2.4936649967166602e-17,
+      "metric": "brier_score",
+      "model_role": "r4",
+      "recomputed_value": 0.0018949836416490848,
+      "source_value": 0.0018949836416491098,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 0.0,
+      "difference": 0.0,
+      "metric": "average_precision",
+      "model_role": "logistic",
+      "recomputed_value": 0.04789449045368939,
+      "source_value": 0.04789449045368939,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 3.552713678800501e-15,
+      "difference": -3.552713678800501e-15,
+      "metric": "lift_at_1pct",
+      "model_role": "logistic",
+      "recomputed_value": 25.287389397009356,
+      "source_value": 25.28738939700936,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 3.8163916471489756e-17,
+      "difference": -3.8163916471489756e-17,
+      "metric": "log_loss",
+      "model_role": "logistic",
+      "recomputed_value": 0.010562755001777769,
+      "source_value": 0.010562755001777807,
+      "within_tolerance": true
+    },
+    {
+      "absolute_difference": 1.951563910473908e-18,
+      "difference": -1.951563910473908e-18,
+      "metric": "brier_score",
+      "model_role": "logistic",
+      "recomputed_value": 0.0019129159840877872,
+      "source_value": 0.0019129159840877892,
+      "within_tolerance": true
+    }
+  ],
+  "test_accessed": false,
+  "top_fraction": 0.01
+}

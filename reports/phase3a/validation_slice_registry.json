@@ -1,0 +1,20 @@
+{
+  "assignment_identity_sha256": "162721fe6053b0f9311f6c6f1b449f00974f8189f5d914d4a99a313a166ac39c",
+  "created_at_utc": "2026-11-02T22:53:43.856226+00:00",
+  "experiment": "purchase-propensity-phase3-validation",
+  "experiment_family": "validation_slice_audit",
+  "experiment_fingerprint": "434ac540b7faf5fb164c1e319beaa8c7dbdd6bdd9231e19a6623bba69286306c",
+  "git": {
+    "git.branch": "main",
+    "git.commit": "690c92c52fb46ff51c87d57132c25177606d076e",
+    "git.dirty": "false"
+  },
+  "issue": 59,
+  "phase": "phase-3a",
+  "protocol_version": "phase3a-validation-slices-v1",
+  "record_status": "current",
+  "run_id": "cf0560c621a8400b921d8ed1e1cb300c",
+  "source_prediction_identity_sha256": "11f1d7796ff85975491cb56d5ea8103ed35bf62e63e62ecac9f5dba2a2821e42",
+  "source_prediction_run_id": "709af8f5af1d44b299f064cfa3a88803",
+  "test_accessed": false
+}

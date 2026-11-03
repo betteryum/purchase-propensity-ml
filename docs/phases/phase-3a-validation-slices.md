@@ -194,3 +194,26 @@ Locked final-test run: 2163929eb79444a3907508c54be514dc
 
 Acceptance evaluates protocol integrity, complete retention, reproducibility
 and honest interpretation—not whether R4 looks uniformly strong.
+
+## Observed Issue #59 result
+
+The audit completed in MLflow run `cf0560c621a8400b921d8ed1e1cb300c`
+and passed independent process validation. All 205,112 validation rows and 403
+positives were assigned exactly once within each family; all nine slices and 18
+model-slice rows were retained; `test_accessed=false`.
+
+Six slices had at least 30 positives: no prior purchase, prior purchase,
+desktop, exactly one session, two to three sessions, and four or more sessions.
+R4 outperformed Logistic on every reported ranking and probability metric in
+all six. R4-minus-Logistic Lift@1% differences ranged from +2.158 to +4.162.
+
+The device audit also revealed the main limitation. Mobile had only 13
+positives and conflicting AP versus Lift directions; tablet had no positives;
+unknown/other had no rows. These slices remain visible but cannot support
+strong comparative claims.
+
+The audit therefore supports broad descriptive R4 consistency across the
+supported purchase-history, desktop and activity slices while leaving
+non-desktop device robustness unresolved. It does not justify subgroup tuning
+or change the selected R4 seed-42 artifact. Full results and limitations are in
+`docs/issues/phase-3a/04-validation-slices-closeout.md`.
