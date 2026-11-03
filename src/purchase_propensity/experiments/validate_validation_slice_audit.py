@@ -63,6 +63,15 @@ def _assert_frames_equal(
     *,
     label: str,
 ) -> None:
+    actual = actual.copy()
+    expected = expected.copy()
+    # CSV has no distinct representation for an empty string versus a missing
+    # field. pandas therefore reads the empty cutoff list for a zero-row slice
+    # as NaN. Normalize only this display column before comparing the complete
+    # recomputed scorecard; metric nulls and undefined reasons remain untouched.
+    if "cutoff_dates" in actual and "cutoff_dates" in expected:
+        actual["cutoff_dates"] = actual["cutoff_dates"].fillna("")
+        expected["cutoff_dates"] = expected["cutoff_dates"].fillna("")
     try:
         pd.testing.assert_frame_equal(
             actual.reset_index(drop=True),

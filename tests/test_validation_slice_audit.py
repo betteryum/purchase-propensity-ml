@@ -12,6 +12,9 @@ from purchase_propensity.experiments.run_validation_slice_audit import (
     load_yaml,
     validate_protocol,
 )
+from purchase_propensity.experiments.validate_validation_slice_audit import (
+    _assert_frames_equal,
+)
 from purchase_propensity.experiments.validation_slices import (
     FAMILY_ORDER,
     METRIC_NAMES,
@@ -283,3 +286,21 @@ def test_runner_contains_no_model_fit_call() -> None:
         / "run_validation_slice_audit.py"
     ).read_text(encoding="utf-8")
     assert ".fit(" not in runner
+
+
+def test_validator_normalizes_empty_cutoff_list_after_csv_roundtrip() -> None:
+    actual = pd.DataFrame(
+        {
+            "cutoff_dates": [np.nan],
+            "average_precision": [np.nan],
+            "average_precision_undefined_reason": ["empty_slice"],
+        }
+    )
+    expected = pd.DataFrame(
+        {
+            "cutoff_dates": [""],
+            "average_precision": [None],
+            "average_precision_undefined_reason": ["empty_slice"],
+        }
+    )
+    _assert_frames_equal(actual, expected, label="CSV roundtrip")
