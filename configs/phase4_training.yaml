@@ -1,0 +1,56 @@
+version: phase4-training-v1
+issue: 27
+
+purpose: deployment_candidate
+evaluation_claim: false
+test_accessed: false
+
+source_selection:
+  model_name: lgbm_r4_stochastic_regularized
+  source_run_id: 85a0150d05bf4961a892b1379bdc88b0
+  selection_protocol: final-model-selection-v1
+
+data:
+  contract_path: configs/feature_contract.yaml
+  manifest_path: data/manifests/modeling_v1.json
+  fit_splits:
+    - train
+    - validation
+  expected_rows: 2421644
+  expected_positives: 4038
+
+representation:
+  drop_features:
+    - distinct_device_categories_30d
+  categorical_min_frequency: 500
+  expected_raw_features: 24
+  reference_train_only_transformed_features: 182
+
+model:
+  family: lightgbm
+  objective: binary
+  boosting_type: gbdt
+  metric: average_precision
+  n_estimators: 168
+  learning_rate: 0.05
+  num_leaves: 15
+  max_depth: 5
+  min_child_samples: 500
+  min_child_weight: 1.0
+  reg_alpha: 0.5
+  reg_lambda: 5.0
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  scale_pos_weight: 1.0
+  random_state: 42
+  deterministic: true
+  force_col_wise: true
+
+tracking:
+  experiment_name: purchase-propensity-phase4-pipeline
+  require_clean_git: true
+
+outputs:
+  model_path: artifacts/phase4/lgbm_r4_train_validation.joblib
+  receipt_path: reports/phase4/training_receipt.json
