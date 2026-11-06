@@ -1,0 +1,22 @@
+version: phase4-unified-artifact-v1
+issue: 28
+
+source:
+  training_config_path: configs/phase4_training.yaml
+  training_receipt_path: reports/phase4/training_receipt.json
+  expected_model_name: lgbm_r4_stochastic_regularized
+  expected_training_run_id: 36408006d5684d9c88f0db4fd748dfd6
+  expected_source_model_sha256: 61da89d137f3da118ccbe2f8c17773420570c9ec2a637cc63ee9ed8d1deae918
+
+probe:
+  split: train
+  rows: 512
+  absolute_tolerance: 0.0
+
+tracking:
+  experiment_name: purchase-propensity-phase4-pipeline
+  require_clean_git: true
+
+outputs:
+  artifact_path: artifacts/phase4/purchase_propensity_model_v1.joblib
+  receipt_path: reports/phase4/artifact_receipt.json
