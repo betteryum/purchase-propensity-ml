@@ -75,6 +75,65 @@ controlled experiments.
 
 ---
 
+## Phase 3A — Robustness and Uncertainty Audit
+
+### Status
+
+Complete.
+
+### Goal
+
+Evaluate whether the already-selected R4 model remains credible across earlier
+time periods, random training seeds, repeated-visitor sampling uncertainty, and
+predefined user slices.
+
+Phase 3A is a post-selection robustness audit. It does not reopen model
+selection, tune model parameters, or access the locked final test.
+
+### Deliverables
+
+- Four-fold purged rolling-origin temporal backtest
+- Five-seed R4 stability audit
+- Paired visitor-cluster bootstrap with 2,000 resamples
+- Predefined validation-slice audit
+- MLflow runs and versioned evidence for every audit
+- Process validators that do not require favorable performance
+- Explicit documentation of unsupported or low-support conclusions
+
+### Main Findings
+
+- R4 exceeded Logistic on AP, Lift@1%, weekly-min Lift, log loss, and Brier in
+  all four rolling-origin folds.
+- At the individual-week level, R4 Lift@1% was higher in 13 of 16 weeks, equal
+  in one week, and lower in two weeks.
+- Across five predeclared seeds, pooled AP and Lift@1% were stable, while
+  weekly-min Lift showed greater seed sensitivity.
+- The paired visitor-cluster bootstrap supported comparatively stable R4
+  improvements in Lift@1% and log loss.
+- The bootstrap AP interval included zero, so the project does not claim
+  definitive statistical superiority for AP.
+- R4 outperformed Logistic across all reported metrics in the six predefined
+  slices with sufficient positive support.
+- Mobile, tablet, and unknown-device slices lacked enough positive support for
+  strong conclusions.
+
+### Completion Criteria
+
+- The selected model, feature representation, and seed remain unchanged.
+- Every audit uses only its authorized train or validation records.
+- Every Phase 3A run records `test_accessed=false`.
+- Rolling folds preserve chronological order and purge overlapping label
+  windows.
+- Seed experiments change only the random seed.
+- Bootstrap samples keep repeated cutoff rows from the same visitor together.
+- Slice assignments are predefined and retain empty or unsupported slices.
+- Acceptance depends on protocol integrity and reproducibility, not on R4
+  winning.
+- All evidence, limitations, and null or unfavorable findings are retained.
+- All four Phase 3A GitHub issues are closed.
+
+---
+
 ## Phase 4 — Production-Style Batch Pipeline
 
 ### Goal

@@ -9,7 +9,7 @@ the runner intentionally rejects a dirty worktree.
 From VS Code Terminal:
 
 ```bash
-cd /Users/liyouming/Documents/Projects/purchase-propensity-ml
+cd "$(git rev-parse --show-toplevel)"
 conda activate purchase-propensity
 
 git status --short

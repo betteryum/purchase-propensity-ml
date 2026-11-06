@@ -1,7 +1,8 @@
 # Prediction-Time and Leakage Audit
 
-**Status:** Draft  
-**Phase:** Phase 1
+**Status:** Completed
+**Documentation finalized:** 2026-11-06
+**Phase:** Phase 2 — Leakage-Safe Training Dataset
 
 ## Baseline Being Audited
 
@@ -133,4 +134,3 @@ partition expiration is evaluated from the partition boundary, historical
 unpartitioned tables clustered by date and entity while running in Sandbox.
 This changes physical storage optimization only; it does not change feature or
 label definitions.
-

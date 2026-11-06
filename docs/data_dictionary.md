@@ -1,133 +1,82 @@
-# Data Dictionary
+# Data Dictionary — Deprecated Phase 1 Draft
 
-**Status:** Draft  
-**Dataset:** Google Analytics Sample Ecommerce Dataset  
-**Phase:** Phase 1
+**Status:** Deprecated
+**Superseded:** 2026-11-06
 
-> Do not complete field definitions from memory. Every definition should be
-> checked against the official schema or verified using a query.
+This file was an early Phase 1 inventory of candidate Google Analytics source
+fields. It is retained so that historical links remain valid, but it is no
+longer an authoritative schema, feature definition, or modeling contract.
 
-## 1. Dataset Overview
+The original draft mixed three different layers:
 
-### Official Dataset Name
+1. raw Google Analytics export fields;
+2. staged session-table columns;
+3. model-ready visitor-cutoff features.
 
-[TODO]
+Those layers are now documented separately and validated against the
+implemented SQL and Python contracts.
 
-### BigQuery Location
+## Current Authoritative Sources
 
-[TODO]
+| Information needed | Authoritative source |
+|---|---|
+| Model-ready table schema | [Modeling data dictionary](modeling_data_dictionary.md) |
+| Session staging and session identity | [Phase 1 session staging](phases/phase-1-session-staging.md) |
+| Model feature inclusion and roles | [Feature contract](../configs/feature_contract.yaml) |
+| Prediction-time availability | [Prediction contract](prediction_contract.md) |
+| Leakage controls and audit results | [Leakage audit](leakage_audit.md) |
+| Feature-quality findings | [Phase 3 feature experiments](phases/phase-3-feature-experiments.md) |
 
-### Available Date Range
+## Source Dataset
 
-[TODO]
+The public source remains:
 
-### Table Pattern
+`bigquery-public-data.google_analytics_sample.ga_sessions_*`
 
-[TODO]
+The source uses the legacy Universal Analytics export structure. One source row
+generally represents one session and contains nested records including totals,
+device, geography, traffic source, and hits.
 
-### Dataset Description
+Raw source fields must not be used as model features merely because they exist
+in the export. A field is eligible only when the current contracts define:
 
-[TODO]
+- its prediction-time availability;
+- its transformation;
+- its missing-value semantics;
+- its feature role;
+- its leakage status.
 
-## 2. Table Grain
+## Layer Ownership
 
-What does one row represent?
-
-[TODO]
-
-Possible interpretation to verify:
-
-- One row may represent one session
-- Repeated records may contain hits, products, promotions, or custom dimensions
-
-## 3. Important Identifiers
-
-| Field | Meaning | Level | Null Allowed? | Official Source |
-|---|---|---|---:|---|
-| `fullVisitorId` | TODO | TODO | TODO | TODO |
-| `visitId` | TODO | TODO | TODO | TODO |
-| `visitStartTime` | TODO | TODO | TODO | TODO |
-| `date` | TODO | TODO | TODO | TODO |
-
-## 4. Outcome Fields
-
-| Field | Meaning | When Available | Leakage Risk | Notes |
-|---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
-
-Questions to answer:
-
-- Which field indicates a transaction?
-- Is the transaction field defined at session or hit level?
-- When does the field become available?
-- Can the field be used only as a label?
-
-## 5. Candidate Feature Groups
-
-### Traffic Acquisition
-
-| Field | Meaning | Prediction-Time Availability | Notes |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
-
-### Device
-
-| Field | Meaning | Prediction-Time Availability | Notes |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
-
-### Geography
-
-| Field | Meaning | Prediction-Time Availability | Notes |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
-
-### Session Behavior
-
-| Field | Meaning | Prediction-Time Availability | Notes |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
-
-### Historical User Behavior
-
-These fields may need to be constructed by aggregating earlier sessions.
-
-| Derived Feature | Definition | Required History | Notes |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
-
-## 6. Potential Leakage Fields
-
-| Field | Why It May Leak | Allowed Use |
+| Layer | Purpose | Primary implementation |
 |---|---|---|
-| TODO | TODO | Label only / excluded / under investigation |
+| Raw source | Public Google Analytics export | BigQuery public dataset |
+| Session staging | One validated session row | `sql/03a_create_session_table.sql` |
+| Visitor-cutoff modeling table | Point-in-time features and future label | `sql/04_build_modeling_dataset.sql` |
+| Python feature contract | Training and scoring column roles | `configs/feature_contract.yaml` |
+| Model artifact | Preprocessing and estimator behavior | MLflow model artifact |
 
-## 7. Missing Values
+## Historical Findings Preserved Elsewhere
 
-For each important field, determine whether missing means:
+The implemented documentation records several decisions that were unresolved
+in this original draft:
 
-- Not applicable
-- Not observed
-- Unknown
-- Zero activity
-- Data collection limitation
+- the prediction unit is `visitor_id × cutoff_date`;
+- the session identifier was rebuilt after detecting collisions in the initial
+  visitor-plus-visit-ID assumption;
+- features use only permitted pre-cutoff information;
+- the target is future purchase within 14 days;
+- the final representation combines 7-day and 30-day history;
+- `distinct_device_categories_30d` was identified as zero variance and excluded
+  from the effective model feature set.
 
-| Field | Missing Rate | Likely Meaning | Planned Treatment |
-|---|---:|---|---|
-| TODO | TODO | TODO | TODO |
+## Use of This File
 
-## 8. Initial Data Quality Checks
+Do not add new schema definitions to this deprecated file.
 
-- [ ] Date range verified
-- [ ] Row grain verified
-- [ ] User identifier inspected
-- [ ] Session identifier inspected
-- [ ] Duplicate logic checked
-- [ ] Transaction frequency calculated
-- [ ] Missingness summarized
-- [ ] Nested and repeated fields identified
-- [ ] Prediction-time availability documented
+Update the corresponding authoritative contract instead:
 
-## 9. References
-
-See [`references/references.md`](../references/references.md).
+- schema changes belong in `modeling_data_dictionary.md`;
+- feature-role changes belong in `configs/feature_contract.yaml`;
+- timing changes require a new version of `prediction_contract.md`;
+- session-source changes belong in the session-staging documentation and SQL.

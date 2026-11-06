@@ -9,7 +9,7 @@ from `git.dirty=false`. Do not run the bootstrap from an uncommitted worktree.
 From VS Code Terminal:
 
 ```bash
-cd /Users/liyouming/Documents/Projects/purchase-propensity-ml
+cd "$(git rev-parse --show-toplevel)"
 conda activate purchase-propensity
 
 python -m zipfile -e \

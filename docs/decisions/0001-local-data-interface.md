@@ -1,6 +1,7 @@
 # Decision 0001 — Local Phase 3 Data Interface
 
-**Status:** Proposed
+**Status:** Accepted
+**Documentation finalized:** 2026-11-06
 **Scope:** Phase 3 — Python Modeling & Controlled Experiments
 
 ## Context
@@ -44,4 +45,3 @@ files to Git. Test data must remain isolated until model selection is complete.
 - Observation-window experiments that require features not present in
   `modeling_dataset_v1` must rebuild the BigQuery feature table; they cannot be
   invented in Python after extraction.
-

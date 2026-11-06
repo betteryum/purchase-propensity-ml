@@ -41,6 +41,46 @@ the best test result would reuse test for model selection and invalidate its rol
 as a one-time confirmation set. Therefore the project makes no unsupported claim
 about Logistic, CatBoost, LambdaRank or neural-network performance on test.
 
+## Campaign-Capacity Sensitivity
+
+The final model produces a ranking rather than requiring a fixed 0.5 probability
+threshold. The number of visitors selected therefore depends on campaign
+capacity.
+
+The following five capacity levels were written into the locked-test protocol
+before test materialization:
+
+| Campaign capacity | Visitors selected | Purchasers captured | Precision | Recall | Lift |
+|---:|---:|---:|---:|---:|---:|
+| 0.1% | 262 | 33 | 12.60% | 5.99% | 59.20 |
+| 0.5% | 1,297 | 108 | 8.33% | 19.60% | 39.14 |
+| 1.0% | 2,592 | 161 | 6.21% | 29.22% | 29.20 |
+| 2.0% | 5,183 | 240 | 4.63% | 43.56% | 21.77 |
+| 5.0% | 12,953 | 355 | 2.74% | 64.43% | 12.88 |
+
+These results show the expected capacity tradeoff:
+
+- Smaller campaigns concentrate more likely purchasers and therefore have
+  higher precision and lift.
+- Larger campaigns capture more total purchasers and therefore have higher
+  recall.
+- Increasing capacity from 1% to 5% raises recall from 29.22% to 64.43%, while
+  precision declines from 6.21% to 2.74%.
+- The model remains more concentrated than random targeting at every reported
+  capacity.
+
+The 1% operating point is the project's predeclared primary reporting scenario.
+It was not chosen after observing the test results, and it is not presented as
+a measured budget from a real marketing organization.
+
+A production stakeholder should select campaign capacity using contact cost,
+available budget, expected purchase value, channel constraints, and incremental
+treatment evidence. Those inputs are unavailable in the public dataset.
+
+Because this is a propensity model rather than an uplift model, the table
+estimates how many future purchasers are concentrated in each ranked segment.
+It does not estimate how many purchases would be caused by sending a campaign.
+
 ## Final business interpretation
 
 The test population contains 551 purchasers among 259,007 scoring occasions

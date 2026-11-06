@@ -111,13 +111,13 @@ This answer demonstrates controlled experimentation, not model collecting.
 
 ## 8. Reproducible screening runbook
 
-The local repository is `/Users/liyouming/Documents/Projects/purchase-propensity-ml`.
+The local repository is `<REPO_ROOT>`.
 Generated Kaggle upload and download directories are ignored by Git.
 
 ### 8.1 Install the Issue #54 source files
 
 ```bash
-cd /Users/liyouming/Documents/Projects/purchase-propensity-ml
+cd "$(git rev-parse --show-toplevel)"
 conda activate purchase-propensity
 unzip -o ~/Downloads/issue54_deep_sensitivity_files.zip -d .
 python scripts/setup_issue54_gitignore.py

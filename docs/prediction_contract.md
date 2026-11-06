@@ -1,7 +1,7 @@
 # Prediction Contract
 
-**Status:** Provisional v1  
-**Phase:** Phase 1  
+**Status:** Accepted v1
+**Phase:** Phase 2 contract, frozen after Phase 3 selection
 **Prediction unit:** One eligible visitor at one weekly cutoff
 
 ## Business Use
@@ -121,16 +121,33 @@ Version 1 candidate periods are:
 These boundaries must be confirmed after inspecting sample counts and positive
 rates.
 
-## Provisional Decisions
+## Decision Status and Sensitivity Evidence
 
-The following choices require later sensitivity analysis:
+The following decisions are accepted as version 1 of the prediction contract:
 
-- 30-day observation window
-- one-day availability gap
-- 14-day prediction horizon
-- weekly scoring cadence
-- inclusion of previous purchasers
-- candidate split boundaries
+- visitor-cutoff prediction unit;
+- weekly Monday scoring cadence;
+- one-day availability gap;
+- 30-day core observation history;
+- 14-day future-purchase label;
+- inclusion of prior purchasers;
+- temporal train, validation, purge, and test boundaries.
+
+The temporal boundaries and point-in-time feature rules were validated against
+the constructed dataset.
+
+Symmetric 7-day, 14-day, and 30-day histories were compared. The mixed 7-day
+and 30-day representation was retained after validation.
+
+The one-day gap remains a conservative engineering assumption rather than a
+documented source-system SLA. The 14-day horizon and weekly cadence remain
+business-design choices.
+
+Phase 3A rolling-origin, seed, cluster-bootstrap, and slice analyses did not
+require a contract change.
+
+Any future change requires a new contract version and must not be made in
+response to the consumed final-test results.
 
 ## Deployment Assumptions
 
@@ -148,4 +165,3 @@ for the 2016-2017 source period expire immediately in the sandbox.
 Version 1 stores `sessions_v1` and `modeling_dataset_v1` as unpartitioned,
 clustered tables. A billed production environment could instead use historical
 date partitioning with an explicitly configured retention policy.
-

@@ -73,7 +73,7 @@ validation once, and calls only `predict_proba`:
 No model is fitted and test remains locked.
 
 Model artifact locations are stored as repository-relative paths. Absolute
-home-directory paths such as `/Users/<name>/...` are never written to
+home-directory paths such as `<HOME_DIRECTORY>/...` are never written to
 shareable scorecards.
 
 ## Acceptance criteria

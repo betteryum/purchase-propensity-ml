@@ -186,7 +186,7 @@ in the Sandbox workflow.
 ### A. Install the package in VS Code Terminal
 
 ```bash
-cd /Users/liyouming/Documents/Projects/purchase-propensity-ml
+cd "$(git rev-parse --show-toplevel)"
 conda activate purchase-propensity
 python -m pip install -e ".[dev,tree-lightgbm]"
 ```

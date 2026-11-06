@@ -57,7 +57,7 @@ are committed. Looking at test now would turn it into another validation set.
 ## Runbook
 
 ```bash
-cd /Users/liyouming/Documents/Projects/purchase-propensity-ml
+cd "$(git rev-parse --show-toplevel)"
 conda activate purchase-propensity
 
 python scripts/setup_issue25_gitignore.py

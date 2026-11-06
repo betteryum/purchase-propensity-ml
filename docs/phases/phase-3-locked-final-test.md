@@ -59,7 +59,7 @@ thresholds.
 ## 5. Pre-access installation and tests
 
 ```bash
-cd /Users/liyouming/Documents/Projects/purchase-propensity-ml
+cd "$(git rev-parse --show-toplevel)"
 conda activate purchase-propensity
 
 gh issue edit 26 \
