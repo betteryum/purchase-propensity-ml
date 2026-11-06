@@ -15,7 +15,6 @@ from purchase_propensity.deployment.artifact import (
 )
 from purchase_propensity.tracking.mlflow_utils import sqlite_tracking_uri
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_RECEIPT = ROOT / "reports" / "phase4" / "artifact_receipt.json"
 
@@ -93,9 +92,7 @@ def main() -> None:
                 f"{current!r} != {expected_versions.get(key)!r}"
             )
 
-    client = MlflowClient(
-        tracking_uri=args.tracking_uri or sqlite_tracking_uri()
-    )
+    client = MlflowClient(tracking_uri=args.tracking_uri or sqlite_tracking_uri())
     run = client.get_run(receipt["artifact_run_id"])
     required_tags = {
         "phase": "phase-4",
@@ -109,9 +106,7 @@ def main() -> None:
     }
     for key, expected_value in required_tags.items():
         if run.data.tags.get(key) != expected_value:
-            raise ValueError(
-                f"MLflow tag {key!r} differs from the artifact receipt."
-            )
+            raise ValueError(f"MLflow tag {key!r} differs from the artifact receipt.")
 
     print("Issue #28 acceptance checks passed")
     print(f"Run ID: {receipt['artifact_run_id']}")

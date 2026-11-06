@@ -19,7 +19,6 @@ from purchase_propensity.deployment.artifact import (
     validate_payload,
 )
 
-
 RAW_FEATURES = ["amount", "country"]
 
 

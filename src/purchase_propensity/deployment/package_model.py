@@ -35,7 +35,6 @@ from purchase_propensity.tracking.mlflow_utils import (
 from purchase_propensity.training.config import load_phase4_training_config
 from purchase_propensity.training.train import modeling_contract
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_artifact.yaml"
 
@@ -264,9 +263,7 @@ def main() -> None:
             "artifact_path": artifact_path.relative_to(ROOT).as_posix(),
             "artifact_sha256": artifact_sha256,
             "raw_feature_count": len(model_contract.model_features),
-            "transformed_feature_count": training_receipt[
-                "transformed_feature_count"
-            ],
+            "transformed_feature_count": training_receipt["transformed_feature_count"],
             "pipeline_steps": list(source_pipeline.named_steps),
             "probe_split": probe_config["split"],
             "probe_rows": len(probe),

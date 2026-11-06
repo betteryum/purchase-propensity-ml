@@ -1,16 +1,16 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.utils.validation import check_is_fitted
-
 
 ARTIFACT_FORMAT = "phase4-unified-artifact-v1"
 REQUIRED_PIPELINE_STEPS = ("preprocessor", "classifier")
@@ -48,8 +48,7 @@ def validate_payload(payload: Any) -> dict[str, Any]:
         raise ValueError(f"Unified artifact is missing keys: {sorted(missing)}")
     if payload["format_version"] != ARTIFACT_FORMAT:
         raise ValueError(
-            "Unsupported unified artifact format: "
-            f"{payload['format_version']!r}."
+            f"Unsupported unified artifact format: {payload['format_version']!r}."
         )
     metadata = payload["metadata"]
     if not isinstance(metadata, dict):
@@ -68,8 +67,7 @@ def validate_payload(payload: Any) -> dict[str, Any]:
     missing_metadata = required_metadata - set(metadata)
     if missing_metadata:
         raise ValueError(
-            "Unified artifact metadata is missing fields: "
-            f"{sorted(missing_metadata)}"
+            f"Unified artifact metadata is missing fields: {sorted(missing_metadata)}"
         )
     raw_features = tuple(metadata["raw_features"])
     numeric_features = tuple(metadata["numeric_features"])
