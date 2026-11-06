@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from typing import ClassVar
 
 import numpy as np
 import pandas as pd
@@ -16,7 +17,7 @@ from purchase_propensity.scoring.score_batch import (
 class FakeArtifact:
     raw_features = ("sessions_7d", "country")
     categorical_features = ("country",)
-    metadata = {
+    metadata: ClassVar[dict[str, list[str]]] = {
         "numeric_features": ["sessions_7d"],
         "categorical_features": ["country"],
     }
