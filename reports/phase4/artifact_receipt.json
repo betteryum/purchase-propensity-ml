@@ -1,0 +1,37 @@
+{
+  "artifact_path": "artifacts/phase4/purchase_propensity_model_v1.joblib",
+  "artifact_run_id": "bfb130e4d930436ebeacd0404874e409",
+  "artifact_sha256": "4e82e81d67d856ca8fc14506c7fc8723caa96a4eb39e0ea2ef341b7f8478c704",
+  "contract_version": "modeling_v1",
+  "created_at_utc": "2026-11-06T15:57:49.912669+00:00",
+  "evaluation_claim": false,
+  "git": {
+    "git.branch": "main",
+    "git.commit": "5d8cb65e1f56888e1b4c688c620526a76f1895cd",
+    "git.dirty": "false"
+  },
+  "issue": 28,
+  "model_name": "lgbm_r4_stochastic_regularized",
+  "package_versions": {
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.18",
+    "scikit-learn": "1.9.1"
+  },
+  "pipeline_steps": [
+    "preprocessor",
+    "classifier"
+  ],
+  "prediction_max_absolute_difference": 0.0,
+  "probe_rows": 512,
+  "probe_split": "train",
+  "protocol_version": "phase4-unified-artifact-v1",
+  "raw_feature_count": 24,
+  "source_model_path": "artifacts/phase4/lgbm_r4_train_validation.joblib",
+  "source_model_sha256": "61da89d137f3da118ccbe2f8c17773420570c9ec2a637cc63ee9ed8d1deae918",
+  "source_training_run_id": "36408006d5684d9c88f0db4fd748dfd6",
+  "test_accessed": false,
+  "transformed_feature_count": 186
+}
