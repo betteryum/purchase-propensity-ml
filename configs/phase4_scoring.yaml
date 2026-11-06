@@ -1,0 +1,50 @@
+version: phase4-batch-scoring-v1
+issue: 29
+
+artifact:
+  receipt_path: reports/phase4/artifact_receipt.json
+  expected_format: phase4-unified-artifact-v1
+  expected_model_name: lgbm_r4_stochastic_regularized
+  expected_artifact_run_id: bfb130e4d930436ebeacd0404874e409
+  expected_artifact_sha256: 4e82e81d67d856ca8fc14506c7fc8723caa96a4eb39e0ea2ef341b7f8478c704
+
+input_contract:
+  identifier_column: visitor_id
+  cutoff_column: cutoff_date
+  require_single_cutoff: true
+  forbidden_columns:
+    - data_split
+    - future_purchase_14d
+    - feature_window_start
+    - feature_window_end_exclusive
+    - feature_min_session_date
+    - feature_max_session_date
+    - label_window_start
+    - label_window_end_exclusive
+    - future_purchase_sessions_14d
+    - future_first_purchase_date
+
+ranking:
+  top_fraction: 0.01
+  probability_column: purchase_probability
+  rank_column: score_rank
+  rank_fraction_column: score_rank_fraction
+  selection_column: selected_top_1pct
+  tie_breaker: visitor_id_ascending
+
+smoke_batch:
+  manifest_path: data/manifests/modeling_v1.json
+  contract_path: configs/feature_contract.yaml
+  source_split: train
+  cutoff_date: 2016-09-05
+  expected_rows: 59752
+  input_path: data/interim/phase4/scoring_input_2016-09-05.parquet
+  input_receipt_path: data/interim/phase4/scoring_input_2016-09-05.json
+
+tracking:
+  experiment_name: purchase-propensity-phase4-pipeline
+  require_clean_git: true
+
+outputs:
+  predictions_path: artifacts/phase4/scoring/smoke_predictions.parquet
+  receipt_path: reports/phase4/batch_scoring_receipt.json
