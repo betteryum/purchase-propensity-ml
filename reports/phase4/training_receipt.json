@@ -1,0 +1,32 @@
+{
+  "config_fingerprint": "e1ac010b2cab1fc74f37a50e8c1aeb414f67a5546b405b3b4425d1c6356cd769",
+  "contract_version": "modeling_v1",
+  "created_at_utc": "2026-11-06T15:35:45.935615+00:00",
+  "evaluation_claim": false,
+  "first_cutoff": "2016-09-05",
+  "fit_positive_rate": 0.0016674622694334922,
+  "fit_positives": 4038,
+  "fit_rows": 2421644,
+  "fit_seconds": 42.139837458729744,
+  "fit_splits": [
+    "train",
+    "validation"
+  ],
+  "git": {
+    "git.branch": "main",
+    "git.commit": "f2121190a5041a17ced427dd7bd4344631f3aa20",
+    "git.dirty": "false"
+  },
+  "issue": 27,
+  "last_cutoff": "2017-06-05",
+  "model_name": "lgbm_r4_stochastic_regularized",
+  "model_path": "artifacts/phase4/lgbm_r4_train_validation.joblib",
+  "model_sha256": "61da89d137f3da118ccbe2f8c17773420570c9ec2a637cc63ee9ed8d1deae918",
+  "phase4_run_id": "36408006d5684d9c88f0db4fd748dfd6",
+  "protocol_version": "phase4-training-v1",
+  "purpose": "deployment_candidate",
+  "raw_feature_count": 24,
+  "source_run_id": "85a0150d05bf4961a892b1379bdc88b0",
+  "test_accessed": false,
+  "transformed_feature_count": 186
+}
