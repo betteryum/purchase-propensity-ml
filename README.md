@@ -16,7 +16,7 @@ resulting scores rank visitors for capacity-constrained marketing outreach.
 | Phase 2 — Leakage-Safe Training Dataset | Complete | Built a point-in-time visitor-cutoff modeling table |
 | Phase 3 — Python Modeling and Controlled Experiments | Complete | Selected and evaluated the final LightGBM model |
 | Phase 3A — Robustness and Uncertainty Audit | Complete | Audited temporal, seed, sampling, and slice stability |
-| Phase 4 — Production-Style Batch Pipeline | Next | Package the frozen model into a testable batch workflow |
+| Phase 4 — Production-Style Batch Pipeline | Complete | Packaged the frozen model into a tested, monitored batch workflow |
 | Phase 5 — Portfolio Release | Planned | Finalize architecture, model card, reproduction guide, and interview materials |
 
 See [ROADMAP.md](ROADMAP.md) for the complete project plan.
@@ -233,8 +233,10 @@ The project includes:
 - an atomic one-time final-test receipt;
 - model and data artifact hashes.
 
-Phase 4 will convert the frozen workflow into a configuration-driven, testable,
-and monitored batch-scoring pipeline.
+Phase 4 converted the frozen workflow into a configuration-driven, testable,
+and monitored batch-scoring pipeline. See
+[the Phase 4 closeout](docs/phases/phase-4-closeout.md) for the evidence,
+incidents, and remaining operational boundaries.
 
 ## Known Limitations
 
@@ -277,15 +279,13 @@ and monitored batch-scoring pipeline.
 
 ## Next Step
 
-Phase 4 builds a production-style weekly batch workflow around the frozen model:
+Phase 5 packages the completed system for independent review:
 
-1. configuration-driven training and reproduction;
-2. a single preprocessing-plus-model artifact;
-3. point-in-time scoring inputs;
-4. batch scoring;
-5. versioned prediction output;
-6. automated tests and CI;
-7. monitoring and clean-environment reproduction.
+1. finalize the README and repository navigation;
+2. publish architecture and results diagrams;
+3. write the model card and reproduction guide;
+4. prepare interview notes and evidence-based resume bullets;
+5. run a portfolio-readiness audit and publish version 1.0.
 
-The project deliberately uses batch scoring instead of a real-time endpoint
-because the business decision is a weekly marketing list.
+Phase 5 is a communication and release phase. It does not reopen model selection,
+access the consumed final test, or create new performance claims.

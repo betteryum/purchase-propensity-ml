@@ -136,25 +136,34 @@ selection, tune model parameters, or access the locked final test.
 
 ## Phase 4 — Production-Style Batch Pipeline
 
+**Status:** Complete — closed 2026-11-07
+**Closeout:** [Phase 4 closeout](docs/phases/phase-4-closeout.md)
+
 ### Goal
 
-Convert the selected workflow into a testable batch scoring pipeline.
+Convert the selected workflow into a testable batch scoring pipeline without
+reopening model selection or accessing the consumed final test.
 
-### Deliverables
+### Delivered
 
-- Configuration-driven training
-- Saved preprocessing and model pipeline
-- Batch scoring script
-- Automated tests
-- GitHub Actions workflow
-- Monitoring proposal
+- Configuration-driven training on the permitted fit splits
+- One hash-verified preprocessing-plus-model artifact
+- Deterministic, label-free batch scoring
+- Versioned and idempotent BigQuery prediction output
+- Feature-logic unit tests and synthetic train-to-score integration tests
+- Read-only GitHub Actions continuous integration
+- Pre-label data, feature, prediction, and lineage monitoring
+- Non-editable wheel reproduction in a clean Python environment
+- Incident records for publishing, quality-gate, and path-resolution failures
 
-### Completion Criteria
+### Completion Evidence
 
-- Training and scoring run from commands
-- Tests pass in CI
-- Scoring output has a documented schema
-- Failure cases and monitoring requirements are documented
+- All Issues #27–#35 passed independent acceptance audits and were closed.
+- The shared Ruff, format, and pytest quality gate passes locally and in CI.
+- Operational receipts record artifact, batch, Git, schema, and MLflow lineage.
+- Scoring and monitoring evidence contain no labels and do not access test.
+- Clean-environment reproduction uses no external services or production data.
+- Limitations and deferred production concerns are explicit in the closeout.
 
 ---
 
