@@ -29,6 +29,10 @@ silently modify reviewed source code.
 ## Workflow controls
 
 - Python 3.11 matches the supported project runtime.
+- Ubuntu 24.04 is pinned explicitly so `ubuntu-latest` migration cannot change
+  the accepted CI environment silently.
+- Node 24-compatible official action versions avoid deprecated runtime
+  compatibility behavior.
 - The project is installed from `pyproject.toml` with development and LightGBM
   dependencies.
 - pip caching reduces repeated dependency-download time.

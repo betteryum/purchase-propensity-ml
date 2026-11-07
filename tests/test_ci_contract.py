@@ -31,10 +31,10 @@ def test_ci_uses_python_311_and_the_shared_quality_gate() -> None:
     job = workflow["jobs"]["quality-gate"]
     steps = job["steps"]
 
-    assert job["runs-on"] == "ubuntu-latest"
+    assert job["runs-on"] == "ubuntu-24.04"
     assert job["timeout-minutes"] == 30
     setup = next(
-        step for step in steps if step.get("uses") == "actions/setup-python@v5"
+        step for step in steps if step.get("uses") == "actions/setup-python@v7"
     )
     assert setup["with"]["python-version"] == "3.11"
     assert setup["with"]["cache"] == "pip"
