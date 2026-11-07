@@ -47,7 +47,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     git_metadata,
 )
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_calibration.yaml"
@@ -84,9 +83,7 @@ def evaluate_scores(metadata: Any, y: Any, probability: np.ndarray) -> dict[str,
 
 def lift_one_percent(result: dict[str, Any]) -> float:
     row = next(
-        item
-        for item in result["ranking"]["fractions"]
-        if item["top_percent"] == 1.0
+        item for item in result["ranking"]["fractions"] if item["top_percent"] == 1.0
     )
     return float(row["micro"]["tie_aware_expected_lift"])
 
@@ -118,7 +115,9 @@ def parse_args() -> argparse.Namespace:
         description="Run train-tail probability calibration for R2 and R4."
     )
     parser.add_argument("--candidate", default="all")
-    parser.add_argument("--method", default="all", choices=["all", "sigmoid", "isotonic"])
+    parser.add_argument(
+        "--method", default="all", choices=["all", "sigmoid", "isotonic"]
+    )
     parser.add_argument("--contract", type=Path, default=DEFAULT_CONTRACT)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--lgbm-config", type=Path, default=DEFAULT_LGBM_CONFIG)
@@ -155,7 +154,10 @@ def main() -> None:
     )
     print("Loading complete train and validation splits ...")
     train = load_local_split(
-        "train", contract, columns=contract.download_columns, manifest_path=args.manifest
+        "train",
+        contract,
+        columns=contract.download_columns,
+        manifest_path=args.manifest,
     )
     validation = load_local_split(
         "validation",
@@ -205,9 +207,7 @@ def main() -> None:
         if len(source_runs) != 1:
             raise ValueError(f"Expected one current source run for {base_name}.")
         source_run = source_runs[0]
-        source_selected_trees = int(
-            source_run.data.metrics["selected_tree_count"]
-        )
+        source_selected_trees = int(source_run.data.metrics["selected_tree_count"])
         full_pipeline = load_model_artifact(client, source_run.info.run_id)
 
         print(f"Selecting leakage-safe calibration tree count for {base_name} ...")
@@ -245,15 +245,11 @@ def main() -> None:
         calibration_probability = temporary_pipeline.predict_proba(
             calibration_inputs.X
         )[:, 1]
-        calibration_margin = lightgbm_margin(
-            temporary_pipeline, calibration_inputs.X
-        )
-        raw_validation_probability = full_pipeline.predict_proba(
-            validation_inputs.X
-        )[:, 1]
-        raw_validation_margin = lightgbm_margin(
-            full_pipeline, validation_inputs.X
-        )
+        calibration_margin = lightgbm_margin(temporary_pipeline, calibration_inputs.X)
+        raw_validation_probability = full_pipeline.predict_proba(validation_inputs.X)[
+            :, 1
+        ]
+        raw_validation_margin = lightgbm_margin(full_pipeline, validation_inputs.X)
         raw_result = evaluate_scores(
             validation_inputs.metadata,
             validation_inputs.y,
@@ -304,7 +300,9 @@ def main() -> None:
                 ),
                 max_results=20,
             )
-            for old in {run.info.run_id: run for run in [*matches, *old_named]}.values():
+            for old in {
+                run.info.run_id: run for run in [*matches, *old_named]
+            }.values():
                 client.set_tag(old.info.run_id, "record_status", "superseded")
                 client.set_tag(old.info.run_id, "selection_eligible", "false")
 
@@ -323,17 +321,13 @@ def main() -> None:
             result = evaluate_scores(
                 validation_inputs.metadata, validation_inputs.y, calibrated
             )
-            reliability = reliability_table(
-                validation_inputs.y, calibrated, bins=bins
-            )
+            reliability = reliability_table(validation_inputs.y, calibrated, bins=bins)
             diagnostics = calibration_diagnostics(reliability)
             metrics = build_run_metrics(result)
             metrics.update(
                 {
                     "raw_validation_log_loss": raw_metrics["validation_log_loss"],
-                    "raw_validation_brier_score": raw_metrics[
-                        "validation_brier_score"
-                    ],
+                    "raw_validation_brier_score": raw_metrics["validation_brier_score"],
                     "raw_validation_average_precision": raw_metrics[
                         "validation_average_precision"
                     ],
@@ -343,9 +337,7 @@ def main() -> None:
                     "raw_weekly_min_expected_lift_at_1pct": raw_metrics[
                         "weekly_min_expected_lift_at_1pct"
                     ],
-                    "validation_mean_predicted_probability": float(
-                        np.mean(calibrated)
-                    ),
+                    "validation_mean_predicted_probability": float(np.mean(calibrated)),
                     "raw_validation_mean_predicted_probability": float(
                         np.mean(raw_validation_probability)
                     ),
@@ -426,9 +418,7 @@ def main() -> None:
                     "calibration/source_model_early_stopping.json",
                 )
                 mlflow.log_artifact(str(args.config), artifact_path="calibration")
-                mlflow.log_artifact(
-                    str(args.lgbm_config), artifact_path="calibration"
-                )
+                mlflow.log_artifact(str(args.lgbm_config), artifact_path="calibration")
                 with tempfile.TemporaryDirectory() as directory:
                     root = Path(directory)
                     calibrator_path = root / f"{model_name}.joblib"
@@ -437,8 +427,12 @@ def main() -> None:
                     joblib.dump(calibrator, calibrator_path)
                     reliability.to_csv(reliability_path, index=False)
                     raw_reliability.to_csv(raw_reliability_path, index=False)
-                    mlflow.log_artifact(str(calibrator_path), artifact_path="calibrator")
-                    mlflow.log_artifact(str(reliability_path), artifact_path="diagnostics")
+                    mlflow.log_artifact(
+                        str(calibrator_path), artifact_path="calibrator"
+                    )
+                    mlflow.log_artifact(
+                        str(reliability_path), artifact_path="diagnostics"
+                    )
                     mlflow.log_artifact(
                         str(raw_reliability_path), artifact_path="diagnostics"
                     )
@@ -471,9 +465,7 @@ def main() -> None:
         previous = json.loads(args.registry_output.read_text(encoding="utf-8"))
         previous_rows = list(previous.get("runs", []))
     replaced = {row["model_name"] for row in registry_rows}
-    merged = [
-        row for row in previous_rows if row.get("model_name") not in replaced
-    ]
+    merged = [row for row in previous_rows if row.get("model_name") not in replaced]
     merged.extend(registry_rows)
     output = {
         "created_at_utc": datetime.now(UTC).isoformat(),

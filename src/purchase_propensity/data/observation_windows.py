@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 import yaml
-
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_observation_windows.yaml"
@@ -39,9 +38,7 @@ def source_table(config: dict[str, Any]) -> str:
 
 def sessions_table(config: dict[str, Any]) -> str:
     source = config["source"]
-    return ".".join(
-        [source["project"], source["dataset"], source["sessions_table"]]
-    )
+    return ".".join([source["project"], source["dataset"], source["sessions_table"]])
 
 
 def download_columns(config: dict[str, Any]) -> list[str]:
@@ -72,9 +69,7 @@ def validate_window_frame(
         raise ValueError("Observation-window frame is empty.")
     if set(frame[config["split_column"]].unique()) != {expected_split}:
         raise ValueError("Unexpected split values in observation-window frame.")
-    if set(frame["observation_window_days"].unique()) != set(
-        config["windows_days"]
-    ):
+    if set(frame["observation_window_days"].unique()) != set(config["windows_days"]):
         raise ValueError("A cutoff does not contain every preregistered window.")
     if expected_cutoff is not None:
         dates = pd.to_datetime(frame["cutoff_date"]).dt.date.astype(str)
@@ -85,7 +80,7 @@ def validate_window_frame(
         raise ValueError("Duplicate visitor-cutoff-window rows detected.")
     if frame[config["target"]].isna().any():
         raise ValueError("Target contains missing values.")
-    if set(frame[config["target"]].unique()) - {0, 1, False, True}:
+    if set(frame[config["target"]].unique()) - {0, 1}:
         raise ValueError("Target contains values outside {0, 1}.")
     if frame[config["numeric_features"]].isna().any().any():
         raise ValueError("Numeric window features contain missing values.")
@@ -195,12 +190,9 @@ def load_window_split(
         frames.append(frame.loc[frame["observation_window_days"] == window_days])
     result = pd.concat(frames, ignore_index=True)
     expected_rows = int(config["expected_split_rows_per_window"][split])
-    expected_positives = int(
-        config["expected_split_positives_per_window"][split]
-    )
+    expected_positives = int(config["expected_split_positives_per_window"][split])
     if len(result) != expected_rows:
         raise ValueError(f"Window {window_days} row total failed validation.")
     if int(result[config["target"]].sum()) != expected_positives:
         raise ValueError(f"Window {window_days} positive total failed validation.")
     return result
-

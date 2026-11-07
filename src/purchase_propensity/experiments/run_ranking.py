@@ -43,7 +43,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     git_metadata,
 )
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_ranking.yaml"
@@ -93,9 +92,7 @@ def query_ordered_inputs(inputs: ModelInputs) -> ModelInputs:
     )
 
 
-def query_group_sizes(
-    metadata: pd.DataFrame, *, max_query_rows: int
-) -> np.ndarray:
+def query_group_sizes(metadata: pd.DataFrame, *, max_query_rows: int) -> np.ndarray:
     """Split each cutoff into deterministic contiguous queries of <= limit."""
 
     if max_query_rows < 1:
@@ -246,12 +243,8 @@ def select_tree_count(
     stop_X = train_inputs.X.iloc[split.early_stopping_indices]
     stop_y = train_inputs.y.iloc[split.early_stopping_indices]
     stop_metadata = train_inputs.metadata.iloc[split.early_stopping_indices]
-    fit_groups = query_group_sizes(
-        fit_metadata, max_query_rows=max_query_rows
-    )
-    stop_groups = query_group_sizes(
-        stop_metadata, max_query_rows=max_query_rows
-    )
+    fit_groups = query_group_sizes(fit_metadata, max_query_rows=max_query_rows)
+    stop_groups = query_group_sizes(stop_metadata, max_query_rows=max_query_rows)
     stop_weekly_cutoff_sizes = group_sizes(stop_metadata)
     preprocessor = build_linear_preprocessor(
         contract, categorical_min_frequency=categorical_min_frequency
@@ -297,12 +290,12 @@ def select_tree_count(
         "fit_cutoffs": split.fit_cutoffs,
         "purge_cutoffs": split.purge_cutoffs,
         "early_stopping_cutoffs": split.early_stopping_cutoffs,
-        "fit_groups": int(len(fit_groups)),
-        "early_stopping_groups": int(len(stop_groups)),
+        "fit_groups": len(fit_groups),
+        "early_stopping_groups": len(stop_groups),
         "max_query_rows": int(max_query_rows),
-        "early_stopping_weekly_cutoffs": int(len(stop_weekly_cutoff_sizes)),
-        "fit_rows": int(len(fit_y)),
-        "early_stopping_rows": int(len(stop_y)),
+        "early_stopping_weekly_cutoffs": len(stop_weekly_cutoff_sizes),
+        "fit_rows": len(fit_y),
+        "early_stopping_rows": len(stop_y),
         "fit_positives": int(fit_y.sum()),
         "early_stopping_positives": int(stop_y.sum()),
         "evaluation_history": history,
@@ -330,9 +323,7 @@ def fit_full_train(
     ranker = ranker_from_spec(
         spec, n_estimators=tree_count, n_jobs=n_jobs, verbosity=verbosity
     )
-    groups = query_group_sizes(
-        train_inputs.metadata, max_query_rows=max_query_rows
-    )
+    groups = query_group_sizes(train_inputs.metadata, max_query_rows=max_query_rows)
     started = time.perf_counter()
     ranker.fit(transformed, train_inputs.y, group=groups)
     elapsed = time.perf_counter() - started
@@ -368,28 +359,22 @@ def evaluate_ordering_scores(
         by_cutoff.append(
             {
                 "cutoff_date": pd.Timestamp(cutoff).date().isoformat(),
-                "rows": int(len(group)),
+                "rows": len(group),
                 "positives": int(group["target"].sum()),
                 "average_precision": float(
                     average_precision_score(group["target"], group["score"])
                 ),
-                "roc_auc": float(
-                    roc_auc_score(group["target"], group["score"])
-                ),
+                "roc_auc": float(roc_auc_score(group["target"], group["score"])),
             }
         )
     quantile_levels = [0.0, 0.5, 0.9, 0.99, 0.999, 1.0]
     quantiles = np.quantile(values, quantile_levels)
-    macro_weekly_ap = float(
-        np.mean([row["average_precision"] for row in by_cutoff])
-    )
-    macro_weekly_roc_auc = float(
-        np.mean([row["roc_auc"] for row in by_cutoff])
-    )
+    macro_weekly_ap = float(np.mean([row["average_precision"] for row in by_cutoff]))
+    macro_weekly_roc_auc = float(np.mean([row["roc_auc"] for row in by_cutoff]))
     return {
         "score_semantics": "ranking_margin_not_probability",
         "probability_metrics_available": False,
-        "validation_rows": int(len(target)),
+        "validation_rows": len(target),
         "validation_positives": int(target.sum()),
         "validation_positive_rate": float(target.mean()),
         "unique_score_count": int(np.unique(values).size),
@@ -437,9 +422,7 @@ def ranking_run_metrics(result: dict[str, Any]) -> dict[str, float]:
         "validation_macro_weekly_average_precision": ordering[
             "macro_weekly_average_precision"
         ],
-        "validation_macro_weekly_roc_auc": ordering[
-            "macro_weekly_roc_auc"
-        ],
+        "validation_macro_weekly_roc_auc": ordering["macro_weekly_roc_auc"],
         "validation_positive_rate": ordering["validation_positive_rate"],
         "validation_rows": ordering["validation_rows"],
         "validation_positives": ordering["validation_positives"],
@@ -451,9 +434,15 @@ def ranking_run_metrics(result: dict[str, Any]) -> dict[str, float]:
         micro, macro = row["micro"], row["macro"]
         metrics.update(
             {
-                f"validation_expected_precision_at_{label}": micro["tie_aware_expected_precision"],
-                f"validation_expected_recall_at_{label}": micro["tie_aware_expected_recall"],
-                f"validation_expected_lift_at_{label}": micro["tie_aware_expected_lift"],
+                f"validation_expected_precision_at_{label}": micro[
+                    "tie_aware_expected_precision"
+                ],
+                f"validation_expected_recall_at_{label}": micro[
+                    "tie_aware_expected_recall"
+                ],
+                f"validation_expected_lift_at_{label}": micro[
+                    "tie_aware_expected_lift"
+                ],
                 f"macro_expected_lift_at_{label}": macro["tie_aware_expected_lift"],
                 f"weekly_min_expected_lift_at_{label}": min(
                     item["tie_aware_expected_lift"] for item in row["by_cutoff"]
@@ -484,17 +473,23 @@ def current_benchmarks(client: Any, experiment_id: str) -> dict[str, dict[str, f
             max_results=10,
         )
         if len(runs) != 1:
-            raise ValueError(f"Expected one current benchmark run for {name}; found {len(runs)}")
+            raise ValueError(
+                f"Expected one current benchmark run for {name}; found {len(runs)}"
+            )
         metrics = runs[0].data.metrics
         found[name] = {
             "average_precision": float(metrics["validation_average_precision"]),
             "expected_lift_at_1pct": float(metrics["validation_expected_lift_at_1pct"]),
-            "weekly_min_lift_at_1pct": float(metrics["weekly_min_expected_lift_at_1pct"]),
+            "weekly_min_lift_at_1pct": float(
+                metrics["weekly_min_expected_lift_at_1pct"]
+            ),
         }
     return found
 
 
-def candidate_fingerprint(spec: dict[str, Any], config: dict[str, Any], contract_version: str) -> str:
+def candidate_fingerprint(
+    spec: dict[str, Any], config: dict[str, Any], contract_version: str
+) -> str:
     stable = {
         "protocol": config["version"],
         "contract_version": contract_version,
@@ -526,25 +521,55 @@ def main() -> None:
     args = parse_args()
     contract = load_feature_contract(args.contract)
     config = load_config(args.config)
-    model_contract = modeling_contract(contract, config["representation"]["drop_features"])
+    model_contract = modeling_contract(
+        contract, config["representation"]["drop_features"]
+    )
     candidates = config["candidates"]
     if args.candidate != "all":
         candidates = [row for row in candidates if row["name"] == args.candidate]
         if not candidates:
             raise ValueError(f"Unknown candidate: {args.candidate}")
-    client, experiment_id = configure_tracking(tracking_uri=args.tracking_uri, experiment_name=args.experiment)
+    client, experiment_id = configure_tracking(
+        tracking_uri=args.tracking_uri, experiment_name=args.experiment
+    )
     benchmarks = current_benchmarks(client, experiment_id)
     leader = benchmarks["lgbm_r4_stochastic_regularized"]
 
     print("Loading, ordering, and grouping complete train and validation splits ...")
-    train = load_local_split("train", contract, columns=contract.download_columns, manifest_path=args.manifest)
-    validation = load_local_split("validation", contract, columns=contract.download_columns, manifest_path=args.manifest)
-    train_inputs = query_ordered_inputs(split_model_inputs(train.loc[:, list(model_contract.download_columns)], model_contract, expected_split="train"))
-    validation_inputs = query_ordered_inputs(split_model_inputs(validation.loc[:, list(model_contract.download_columns)], model_contract, expected_split="validation"))
+    train = load_local_split(
+        "train",
+        contract,
+        columns=contract.download_columns,
+        manifest_path=args.manifest,
+    )
+    validation = load_local_split(
+        "validation",
+        contract,
+        columns=contract.download_columns,
+        manifest_path=args.manifest,
+    )
+    train_inputs = query_ordered_inputs(
+        split_model_inputs(
+            train.loc[:, list(model_contract.download_columns)],
+            model_contract,
+            expected_split="train",
+        )
+    )
+    validation_inputs = query_ordered_inputs(
+        split_model_inputs(
+            validation.loc[:, list(model_contract.download_columns)],
+            model_contract,
+            expected_split="validation",
+        )
+    )
     del train, validation
     gc.collect()
     inner = config["inner_validation"]
-    split = temporal_inner_split(train_inputs.metadata, early_stopping_cutoffs=int(inner["early_stopping_cutoffs"]), purge_cutoffs=int(inner["purge_cutoffs"]))
+    split = temporal_inner_split(
+        train_inputs.metadata,
+        early_stopping_cutoffs=int(inner["early_stopping_cutoffs"]),
+        purge_cutoffs=int(inner["purge_cutoffs"]),
+    )
     git_tags = git_metadata()
     if git_tags["git.dirty"] != "false":
         print("WARNING: final evidence requires a clean Git worktree.")
@@ -552,12 +577,21 @@ def main() -> None:
 
     for spec in candidates:
         fingerprint = candidate_fingerprint(spec, config, contract.version)
-        matches = client.search_runs(experiment_ids=[experiment_id], filter_string=f"tags.experiment_fingerprint = '{fingerprint}'", order_by=["attributes.start_time DESC"], max_results=20)
-        current = [run for run in matches if run.data.tags.get("record_status") == "current"]
+        matches = client.search_runs(
+            experiment_ids=[experiment_id],
+            filter_string=f"tags.experiment_fingerprint = '{fingerprint}'",
+            order_by=["attributes.start_time DESC"],
+            max_results=20,
+        )
+        current = [
+            run for run in matches if run.data.tags.get("record_status") == "current"
+        ]
         if current and not args.force:
             run_id = current[0].info.run_id
             print(f"Keeping existing run {spec['name']}: {run_id}")
-            registry_rows.append({"name": spec["name"], "run_id": run_id, "status": "existing"})
+            registry_rows.append(
+                {"name": spec["name"], "run_id": run_id, "status": "existing"}
+            )
             continue
         for old in matches:
             client.set_tag(old.info.run_id, "record_status", "superseded")
@@ -565,18 +599,31 @@ def main() -> None:
 
         print(f"Selecting tree count for {spec['name']} ...")
         trees, stopping = select_tree_count(
-            spec, train_inputs, split, model_contract,
-            categorical_min_frequency=int(config["representation"]["categorical_min_frequency"]),
+            spec,
+            train_inputs,
+            split,
+            model_contract,
+            categorical_min_frequency=int(
+                config["representation"]["categorical_min_frequency"]
+            ),
             max_query_rows=int(config["query_construction"]["max_query_rows"]),
             stopping_rounds=int(inner["stopping_rounds"]),
-            min_delta=float(inner["min_delta"]), n_jobs=args.n_jobs, verbosity=args.verbosity,
+            min_delta=float(inner["min_delta"]),
+            n_jobs=args.n_jobs,
+            verbosity=args.verbosity,
         )
         print(f"Refitting {spec['name']} on full train with {trees} trees ...")
         pipeline, fit_seconds = fit_full_train(
-            spec, train_inputs, model_contract, tree_count=trees,
-            categorical_min_frequency=int(config["representation"]["categorical_min_frequency"]),
+            spec,
+            train_inputs,
+            model_contract,
+            tree_count=trees,
+            categorical_min_frequency=int(
+                config["representation"]["categorical_min_frequency"]
+            ),
             max_query_rows=int(config["query_construction"]["max_query_rows"]),
-            n_jobs=args.n_jobs, verbosity=args.verbosity,
+            n_jobs=args.n_jobs,
+            verbosity=args.verbosity,
         )
         result = evaluate_pipeline(pipeline, validation_inputs)
         importance = feature_importance_table(pipeline)
@@ -585,28 +632,54 @@ def main() -> None:
         lift = float(metrics["validation_expected_lift_at_1pct"])
         weekly_min = float(metrics["weekly_min_expected_lift_at_1pct"])
         tags = {
-            "project": "purchase-propensity-ml", "phase": "phase-3",
-            "run_stage": "model_candidate", "issue": "52",
-            "model_name": spec["name"], "model_family": "learning_to_rank",
-            "candidate_family": "cutoff_group_ranker", "evaluation_split": "validation",
-            "test_accessed": "false", "selection_eligible": "true",
-            "record_status": "current", "experiment_fingerprint": fingerprint,
+            "project": "purchase-propensity-ml",
+            "phase": "phase-3",
+            "run_stage": "model_candidate",
+            "issue": "52",
+            "model_name": spec["name"],
+            "model_family": "learning_to_rank",
+            "candidate_family": "cutoff_group_ranker",
+            "evaluation_split": "validation",
+            "test_accessed": "false",
+            "selection_eligible": "true",
+            "record_status": "current",
+            "experiment_fingerprint": fingerprint,
             "data_contract_version": contract.version,
             "evaluation_protocol": "weekly-topk-ranking-v1",
             "score_semantics": "ranking_margin_not_probability",
-            "probability_metrics_available": "false", **git_tags,
+            "probability_metrics_available": "false",
+            **git_tags,
         }
         parameters = {
-            **{key: value for key, value in spec.items() if key not in {"name", "hypothesis"}},
-            "hypothesis": spec["hypothesis"], "selected_tree_count": trees,
+            **{
+                key: value
+                for key, value in spec.items()
+                if key not in {"name", "hypothesis"}
+            },
+            "hypothesis": spec["hypothesis"],
+            "selected_tree_count": trees,
             "raw_feature_count": len(model_contract.model_features),
-            "transformed_feature_count": len(pipeline.named_steps["preprocessor"].get_feature_names_out()),
+            "transformed_feature_count": len(
+                pipeline.named_steps["preprocessor"].get_feature_names_out()
+            ),
             "group_column": config["business_target"]["group_column"],
             "top_fraction": config["business_target"]["top_fraction"],
             "original_train_cutoff_count": len(group_sizes(train_inputs.metadata)),
-            "original_validation_cutoff_count": len(group_sizes(validation_inputs.metadata)),
-            "train_group_count": len(query_group_sizes(train_inputs.metadata, max_query_rows=int(config["query_construction"]["max_query_rows"]))),
-            "validation_group_count": len(query_group_sizes(validation_inputs.metadata, max_query_rows=int(config["query_construction"]["max_query_rows"]))),
+            "original_validation_cutoff_count": len(
+                group_sizes(validation_inputs.metadata)
+            ),
+            "train_group_count": len(
+                query_group_sizes(
+                    train_inputs.metadata,
+                    max_query_rows=int(config["query_construction"]["max_query_rows"]),
+                )
+            ),
+            "validation_group_count": len(
+                query_group_sizes(
+                    validation_inputs.metadata,
+                    max_query_rows=int(config["query_construction"]["max_query_rows"]),
+                )
+            ),
             "max_query_rows": int(config["query_construction"]["max_query_rows"]),
             "query_strategy": config["query_construction"]["strategy"],
             "query_uses_target": config["query_construction"]["uses_target"],
@@ -615,10 +688,12 @@ def main() -> None:
         }
         metrics.update(
             {
-                "fit_seconds": fit_seconds, "selected_tree_count": float(trees),
+                "fit_seconds": fit_seconds,
+                "selected_tree_count": float(trees),
                 "ap_change_vs_lgbm_r4": ap - leader["average_precision"],
                 "lift_1pct_change_vs_lgbm_r4": lift - leader["expected_lift_at_1pct"],
-                "weekly_min_lift_change_vs_lgbm_r4": weekly_min - leader["weekly_min_lift_at_1pct"],
+                "weekly_min_lift_change_vs_lgbm_r4": weekly_min
+                - leader["weekly_min_lift_at_1pct"],
             }
         )
         with mlflow.start_run(run_name=spec["name"], tags=tags) as run:
@@ -638,8 +713,20 @@ def main() -> None:
                 mlflow.log_artifact(str(model_path), artifact_path="model")
                 mlflow.log_artifact(str(importance_path), artifact_path="diagnostics")
             run_id = run.info.run_id
-        print(f"{spec['name']}: trees={trees}, AP={ap:.6f}, Lift@1%={lift:.3f}, weekly_min={weekly_min:.3f}, delta_Lift_vs_R4={lift-leader['expected_lift_at_1pct']:+.3f}")
-        registry_rows.append({"name": spec["name"], "run_id": run_id, "status": "created", "selected_tree_count": trees, "average_precision": ap, "expected_lift_at_1pct": lift, "weekly_min_lift_at_1pct": weekly_min})
+        print(
+            f"{spec['name']}: trees={trees}, AP={ap:.6f}, Lift@1%={lift:.3f}, weekly_min={weekly_min:.3f}, delta_Lift_vs_R4={lift - leader['expected_lift_at_1pct']:+.3f}"
+        )
+        registry_rows.append(
+            {
+                "name": spec["name"],
+                "run_id": run_id,
+                "status": "created",
+                "selected_tree_count": trees,
+                "average_precision": ap,
+                "expected_lift_at_1pct": lift,
+                "weekly_min_lift_at_1pct": weekly_min,
+            }
+        )
         del pipeline, importance
         gc.collect()
 
@@ -647,16 +734,24 @@ def main() -> None:
     if args.registry_output.exists():
         previous_rows = json.loads(args.registry_output.read_text())["runs"]
     replaced = {row["name"] for row in registry_rows}
-    merged = [row for row in previous_rows if row.get("name") not in replaced] + registry_rows
+    merged = [
+        row for row in previous_rows if row.get("name") not in replaced
+    ] + registry_rows
     output = {
-        "created_at_utc": datetime.now(UTC).isoformat(), "experiment": args.experiment,
-        "issue": 52, "protocol_version": config["version"],
-        "contract_version": contract.version, "test_accessed": False,
+        "created_at_utc": datetime.now(UTC).isoformat(),
+        "experiment": args.experiment,
+        "issue": 52,
+        "protocol_version": config["version"],
+        "contract_version": contract.version,
+        "test_accessed": False,
         "score_semantics": "ranking_margin_not_probability",
-        "benchmarks": benchmarks, "runs": sorted(merged, key=lambda row: row["name"]),
+        "benchmarks": benchmarks,
+        "runs": sorted(merged, key=lambda row: row["name"]),
     }
     args.registry_output.parent.mkdir(parents=True, exist_ok=True)
-    args.registry_output.write_text(json.dumps(output, indent=2, sort_keys=True), encoding="utf-8")
+    args.registry_output.write_text(
+        json.dumps(output, indent=2, sort_keys=True), encoding="utf-8"
+    )
     print(f"Registry: {args.registry_output}")
 
 

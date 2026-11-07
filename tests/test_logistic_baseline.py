@@ -13,7 +13,6 @@ from purchase_propensity.models.train_logistic import (
     evaluate_scores,
 )
 
-
 CONTRACT_PATH = Path("configs/feature_contract.yaml")
 
 
@@ -24,8 +23,7 @@ def make_frame(rows: int = 40) -> pd.DataFrame:
     data: dict[str, object] = {
         "visitor_id": [f"visitor-{i}" for i in range(rows)],
         "cutoff_date": pd.to_datetime(
-            ["2017-05-15"] * (rows // 2)
-            + ["2017-05-22"] * (rows - rows // 2)
+            ["2017-05-15"] * (rows // 2) + ["2017-05-22"] * (rows - rows // 2)
         ),
         "data_split": ["train"] * rows,
         "future_purchase_14d": target,

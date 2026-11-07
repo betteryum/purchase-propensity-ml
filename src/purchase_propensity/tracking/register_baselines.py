@@ -27,7 +27,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     validate_scorecard,
 )
 
-
 DEFAULT_SCORECARD = ROOT / "reports" / "metrics" / "model_scorecard.json"
 DEFAULT_SUMMARY = ROOT / "reports" / "metrics" / "model_scorecard.csv"
 DEFAULT_WEEKLY = ROOT / "reports" / "metrics" / "model_weekly_topk.csv"
@@ -195,9 +194,7 @@ def main() -> None:
             run_id = run.info.run_id
 
         print(f"Registered {model_name}: {run_id}")
-        registry.append(
-            {"model": model_name, "run_id": run_id, "status": "created"}
-        )
+        registry.append({"model": model_name, "run_id": run_id, "status": "created"})
 
     output = {
         "created_at_utc": datetime.now(UTC).isoformat(),

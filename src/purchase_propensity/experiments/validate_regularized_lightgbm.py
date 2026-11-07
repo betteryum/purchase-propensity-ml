@@ -13,7 +13,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     configure_tracking,
 )
 
-
 REQUIRED_METRICS = {
     "validation_average_precision",
     "validation_roc_auc",
@@ -66,8 +65,7 @@ def validate_run(
         f"Raw feature count mismatch: {name}.",
     )
     _require(
-        int(params["transformed_feature_count"])
-        == expected_transformed_features,
+        int(params["transformed_feature_count"]) == expected_transformed_features,
         f"Transformed feature count mismatch: {name}.",
     )
     missing = REQUIRED_METRICS - set(metrics)
@@ -90,12 +88,8 @@ def validate_run(
         "roc_auc": metrics["validation_roc_auc"],
         "log_loss": metrics["validation_log_loss"],
         "brier_score": metrics["validation_brier_score"],
-        "expected_lift_at_1pct": metrics[
-            "validation_expected_lift_at_1pct"
-        ],
-        "weekly_min_lift_at_1pct": metrics[
-            "weekly_min_expected_lift_at_1pct"
-        ],
+        "expected_lift_at_1pct": metrics["validation_expected_lift_at_1pct"],
+        "weekly_min_lift_at_1pct": metrics["weekly_min_expected_lift_at_1pct"],
         "ap_change_vs_logistic": metrics["ap_change_vs_logistic"],
         "git_dirty": tags["git.dirty"],
         "test_accessed": tags["test_accessed"],
@@ -120,9 +114,7 @@ def main() -> None:
     )
     current = client.search_runs(
         experiment_ids=[experiment_id],
-        filter_string=(
-            "tags.issue = '50' AND tags.record_status = 'current'"
-        ),
+        filter_string=("tags.issue = '50' AND tags.record_status = 'current'"),
         order_by=["attributes.start_time DESC"],
         max_results=100,
     )

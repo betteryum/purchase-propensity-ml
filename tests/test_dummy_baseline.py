@@ -36,9 +36,7 @@ def test_dummy_metrics_have_expected_no_information_values() -> None:
     model = fit_dummy_prior(y_train)
     validation = pd.DataFrame(
         {
-            "cutoff_date": pd.to_datetime(
-                ["2017-01-02"] * 4 + ["2017-01-09"] * 4
-            ),
+            "cutoff_date": pd.to_datetime(["2017-01-02"] * 4 + ["2017-01-09"] * 4),
             "future_purchase_14d": [0, 0, 0, 1, 0, 0, 1, 1],
         }
     )
@@ -51,9 +49,7 @@ def test_dummy_metrics_have_expected_no_information_values() -> None:
 
     assert metrics["unique_score_count"] == 1
     assert metrics["predicted_positive_probability"] == 0.25
-    assert metrics["average_precision"] == validation[
-        "future_purchase_14d"
-    ].mean()
+    assert metrics["average_precision"] == validation["future_purchase_14d"].mean()
     assert metrics["roc_auc"] == 0.5
     assert metrics["confusion_matrix_at_0_5"] == {
         "true_negative": 5,

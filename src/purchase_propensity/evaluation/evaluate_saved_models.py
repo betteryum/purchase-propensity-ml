@@ -21,7 +21,6 @@ from purchase_propensity.features.contract import load_feature_contract
 from purchase_propensity.features.preprocessing import split_model_inputs
 from purchase_propensity.models.train_dummy import positive_probabilities
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_DUMMY_MODEL = ROOT / "artifacts" / "models" / "dummy_prior.joblib"
@@ -67,9 +66,7 @@ def flatten_summary(model_name: str, result: dict[str, Any]) -> dict[str, Any]:
         row[f"precision_at_{label}"] = micro["deterministic_precision"]
         row[f"recall_at_{label}"] = micro["deterministic_recall"]
         row[f"lift_at_{label}"] = micro["deterministic_lift"]
-        row[f"expected_precision_at_{label}"] = micro[
-            "tie_aware_expected_precision"
-        ]
+        row[f"expected_precision_at_{label}"] = micro["tie_aware_expected_precision"]
         row[f"expected_recall_at_{label}"] = micro["tie_aware_expected_recall"]
         row[f"expected_lift_at_{label}"] = micro["tie_aware_expected_lift"]
     return row
@@ -182,4 +179,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

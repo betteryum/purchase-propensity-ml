@@ -5,7 +5,6 @@ import csv
 import hashlib
 import json
 import statistics
-import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -18,7 +17,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     configure_tracking,
     git_metadata,
 )
-
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_final_selection.yaml"
@@ -66,9 +64,13 @@ def one_current_run(
         filter_string=" AND ".join(filters),
         max_results=20,
     )
-    require(len(runs) == 1, f"Expected one current run for {model_name}; found {len(runs)}.")
+    require(
+        len(runs) == 1, f"Expected one current run for {model_name}; found {len(runs)}."
+    )
     run = runs[0]
-    require(run.data.tags.get("test_accessed") == "false", f"Test accessed: {model_name}.")
+    require(
+        run.data.tags.get("test_accessed") == "false", f"Test accessed: {model_name}."
+    )
     require(run.data.tags.get("git.dirty") == "false", f"Dirty Git run: {model_name}.")
     return run
 
@@ -84,18 +86,28 @@ def row_from_run(run: Any, *, role: str, eligible: bool) -> dict[str, Any]:
     }
     for output, source in METRICS.items():
         row[output] = metrics.get(source)
-    require(int(metrics["validation_rows"]) == 205112, f"Wrong validation rows: {row['model_name']}.")
-    require(int(metrics["validation_positives"]) == 403, f"Wrong validation positives: {row['model_name']}.")
+    require(
+        int(metrics["validation_rows"]) == 205112,
+        f"Wrong validation rows: {row['model_name']}.",
+    )
+    require(
+        int(metrics["validation_positives"]) == 403,
+        f"Wrong validation positives: {row['model_name']}.",
+    )
     return row
 
 
-def select_shortlist(rows: list[dict[str, Any]], logistic: dict[str, Any], rule: dict[str, Any]) -> tuple[dict[str, Any], dict[str, float]]:
+def select_shortlist(
+    rows: list[dict[str, Any]], logistic: dict[str, Any], rule: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, float]]:
     require(len(rows) >= 2, "Final shortlist must contain at least two candidates.")
     best_lift = max(float(row["lift_at_1pct"]) for row in rows)
     best_weekly = max(float(row["weekly_min_lift"]) for row in rows)
     thresholds = {
-        "minimum_lift_at_1pct": best_lift * float(rule["minimum_fraction_of_best_lift_at_1pct"]),
-        "minimum_weekly_min_lift": best_weekly * float(rule["minimum_fraction_of_best_weekly_min_lift"]),
+        "minimum_lift_at_1pct": best_lift
+        * float(rule["minimum_fraction_of_best_lift_at_1pct"]),
+        "minimum_weekly_min_lift": best_weekly
+        * float(rule["minimum_fraction_of_best_weekly_min_lift"]),
         "maximum_log_loss": float(logistic["log_loss"]),
         "maximum_brier": float(logistic["brier"]),
     }
@@ -103,7 +115,8 @@ def select_shortlist(rows: list[dict[str, Any]], logistic: dict[str, Any], rule:
     for row in rows:
         checks = {
             "lift": float(row["lift_at_1pct"]) >= thresholds["minimum_lift_at_1pct"],
-            "weekly_stability": float(row["weekly_min_lift"]) >= thresholds["minimum_weekly_min_lift"],
+            "weekly_stability": float(row["weekly_min_lift"])
+            >= thresholds["minimum_weekly_min_lift"],
             "log_loss": float(row["log_loss"]) <= thresholds["maximum_log_loss"],
             "brier": float(row["brier"]) <= thresholds["maximum_brier"],
         }
@@ -148,18 +161,30 @@ def ft_summary(client: Any, experiment_id: str) -> dict[str, Any]:
     require(len(later) == 2, "Expected two additional FT reference seeds.")
     runs = [seed42, *later]
     for run in runs:
-        require(run.data.tags.get("test_accessed") == "false", "FT test access detected.")
+        require(
+            run.data.tags.get("test_accessed") == "false", "FT test access detected."
+        )
         require(run.data.tags.get("git.dirty") == "false", "Dirty FT evidence.")
     return {
         "model_name": "ft_reference_three_seed_mean",
         "role": "context_only_not_promoted",
         "selection_eligible": False,
         "source_run_ids": sorted(run.info.run_id for run in runs),
-        "average_precision": statistics.mean(run.data.metrics["validation_average_precision"] for run in runs),
-        "log_loss": statistics.mean(run.data.metrics["validation_log_loss"] for run in runs),
-        "brier": statistics.mean(run.data.metrics["validation_brier_score"] for run in runs),
-        "lift_at_1pct": statistics.mean(run.data.metrics["validation_expected_lift_at_1pct"] for run in runs),
-        "weekly_min_lift": statistics.mean(run.data.metrics["weekly_min_expected_lift_at_1pct"] for run in runs),
+        "average_precision": statistics.mean(
+            run.data.metrics["validation_average_precision"] for run in runs
+        ),
+        "log_loss": statistics.mean(
+            run.data.metrics["validation_log_loss"] for run in runs
+        ),
+        "brier": statistics.mean(
+            run.data.metrics["validation_brier_score"] for run in runs
+        ),
+        "lift_at_1pct": statistics.mean(
+            run.data.metrics["validation_expected_lift_at_1pct"] for run in runs
+        ),
+        "weekly_min_lift": statistics.mean(
+            run.data.metrics["weekly_min_expected_lift_at_1pct"] for run in runs
+        ),
         "test_accessed": False,
     }
 
@@ -176,12 +201,16 @@ def fingerprint(config: dict[str, Any], rows: list[dict[str, Any]]) -> str:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Freeze the Issue #25 final validation decision.")
+    parser = argparse.ArgumentParser(
+        description="Freeze the Issue #25 final validation decision."
+    )
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--experiment", default=DEFAULT_EXPERIMENT)
     parser.add_argument("--tracking-uri", default=None)
     parser.add_argument("--scorecard-output", type=Path, default=DEFAULT_SCORECARD)
-    parser.add_argument("--scorecard-csv-output", type=Path, default=DEFAULT_SCORECARD_CSV)
+    parser.add_argument(
+        "--scorecard-csv-output", type=Path, default=DEFAULT_SCORECARD_CSV
+    )
     parser.add_argument("--manifest-output", type=Path, default=DEFAULT_MANIFEST)
     return parser.parse_args()
 
@@ -191,14 +220,26 @@ def main() -> None:
     config = load_config(args.config)
     require(config["test_policy"] == "locked", "Issue #25 requires locked test.")
     git = git_metadata()
-    require(git["git.dirty"] == "false", "Commit and clean the worktree before final selection.")
-    client, experiment_id = configure_tracking(tracking_uri=args.tracking_uri, experiment_name=args.experiment)
+    require(
+        git["git.dirty"] == "false",
+        "Commit and clean the worktree before final selection.",
+    )
+    client, experiment_id = configure_tracking(
+        tracking_uri=args.tracking_uri, experiment_name=args.experiment
+    )
 
-    logistic_run = one_current_run(client, experiment_id, model_name="logistic_baseline")
+    logistic_run = one_current_run(
+        client, experiment_id, model_name="logistic_baseline"
+    )
     logistic = row_from_run(logistic_run, role="benchmark", eligible=False)
     shortlist = []
     for spec in config["shortlist"]:
-        run = one_current_run(client, experiment_id, model_name=spec["model_name"], issue=int(spec["issue"]))
+        run = one_current_run(
+            client,
+            experiment_id,
+            model_name=spec["model_name"],
+            issue=int(spec["issue"]),
+        )
         shortlist.append(row_from_run(run, role="final_shortlist", eligible=True))
 
     context_specs = [
@@ -212,9 +253,13 @@ def main() -> None:
         context.append(row_from_run(run, role=role, eligible=False))
     context.append(ft_summary(client, experiment_id))
 
-    selected, thresholds = select_shortlist(shortlist, logistic, config["selection_rule"])
+    selected, thresholds = select_shortlist(
+        shortlist, logistic, config["selection_rule"]
+    )
     artifact_files = client.list_artifacts(selected["run_id"], path="model")
-    require(len(artifact_files) == 1, "Selected model artifact is missing or ambiguous.")
+    require(
+        len(artifact_files) == 1, "Selected model artifact is missing or ambiguous."
+    )
     all_rows = [logistic, *shortlist, *context]
     key = fingerprint(config, all_rows)
     scorecard = {
@@ -242,7 +287,10 @@ def main() -> None:
         "test_policy": "locked_until_issue_26",
         "git": git,
     }
-    for path, payload in [(args.scorecard_output, scorecard), (args.manifest_output, manifest)]:
+    for path, payload in [
+        (args.scorecard_output, scorecard),
+        (args.manifest_output, manifest),
+    ]:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
     args.scorecard_csv_output.parent.mkdir(parents=True, exist_ok=True)
@@ -287,29 +335,47 @@ def main() -> None:
             "test_accessed": "false",
             **git,
         }
-        with mlflow.start_run(run_name="final_validation_model_selection", tags=tags) as run:
+        with mlflow.start_run(
+            run_name="final_validation_model_selection", tags=tags
+        ) as run:
             run_id = run.info.run_id
             manifest["selection_decision_run_id"] = run_id
             args.manifest_output.write_text(
                 json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8"
             )
-            mlflow.log_params({
-                "selected_model_name": selected["model_name"],
-                "selected_source_run_id": selected["run_id"],
-                "selected_model_uri": manifest["selected_model_uri"],
-                "feature_windows": config["selected_representation_contract"]["feature_windows"],
-                "probability_representation": config["selected_representation_contract"]["probability_representation"],
-            })
-            mlflow.log_metrics({f"selected_{name}": float(selected[name]) for name in METRICS if selected.get(name) is not None})
+            mlflow.log_params(
+                {
+                    "selected_model_name": selected["model_name"],
+                    "selected_source_run_id": selected["run_id"],
+                    "selected_model_uri": manifest["selected_model_uri"],
+                    "feature_windows": config["selected_representation_contract"][
+                        "feature_windows"
+                    ],
+                    "probability_representation": config[
+                        "selected_representation_contract"
+                    ]["probability_representation"],
+                }
+            )
+            mlflow.log_metrics(
+                {
+                    f"selected_{name}": float(selected[name])
+                    for name in METRICS
+                    if selected.get(name) is not None
+                }
+            )
             mlflow.log_artifact(str(args.config), artifact_path="decision")
             mlflow.log_artifact(str(args.scorecard_output), artifact_path="decision")
-            mlflow.log_artifact(str(args.scorecard_csv_output), artifact_path="decision")
+            mlflow.log_artifact(
+                str(args.scorecard_csv_output), artifact_path="decision"
+            )
             mlflow.log_artifact(str(args.manifest_output), artifact_path="decision")
     print("Issue #25 final validation selection completed")
     print(f"Selected model: {selected['model_name']}")
     print(f"Source run: {selected['run_id']}")
     print(f"Model URI: {manifest['selected_model_uri']}")
-    print(f"AP={selected['average_precision']:.6f} Lift@1%={selected['lift_at_1pct']:.3f} weekly-min={selected['weekly_min_lift']:.3f}")
+    print(
+        f"AP={selected['average_precision']:.6f} Lift@1%={selected['lift_at_1pct']:.3f} weekly-min={selected['weekly_min_lift']:.3f}"
+    )
     print(f"Manifest: {args.manifest_output}")
 
 

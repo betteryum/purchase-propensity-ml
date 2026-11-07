@@ -7,7 +7,6 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
 from google.cloud import bigquery
 
 from purchase_propensity.data.observation_windows import (
@@ -18,7 +17,6 @@ from purchase_propensity.data.observation_windows import (
     source_table,
     validate_window_frame,
 )
-
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_SQL = ROOT / "sql" / "10_select_observation_window_input.sql"
@@ -48,9 +46,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def list_cutoffs(
-    client: bigquery.Client, table: str, split: str
-) -> list[date]:
+def list_cutoffs(client: bigquery.Client, table: str, split: str) -> list[date]:
     query = f"""
     SELECT DISTINCT cutoff_date
     FROM `{table}`
@@ -60,7 +56,9 @@ def list_cutoffs(
     job_config = bigquery.QueryJobConfig(
         query_parameters=[bigquery.ScalarQueryParameter("data_split", "STRING", split)]
     )
-    return [row.cutoff_date for row in client.query(query, job_config=job_config).result()]
+    return [
+        row.cutoff_date for row in client.query(query, job_config=job_config).result()
+    ]
 
 
 def download_one(
@@ -105,7 +103,7 @@ def download_one(
     temporary.replace(destination)
     by_window = {
         str(int(window)): {
-            "rows": int(len(group)),
+            "rows": len(group),
             "positives": int(group[config["target"]].sum()),
         }
         for window, group in frame.groupby("observation_window_days", observed=True)
@@ -113,7 +111,7 @@ def download_one(
     return {
         "split": split,
         "cutoff_date": cutoff.isoformat(),
-        "rows": int(len(frame)),
+        "rows": len(frame),
         "positives": int(frame[config["target"]].sum()),
         "by_window": by_window,
         "columns": len(frame.columns),
@@ -148,13 +146,11 @@ def write_manifest(
                 "only after explicitly starting a new dataset version."
             )
         existing_records = list(existing["files"])
-    merged = {
-        (item["split"], item["cutoff_date"]): item for item in existing_records
-    }
-    merged.update(
-        {(item["split"], item["cutoff_date"]): item for item in new_records}
+    merged = {(item["split"], item["cutoff_date"]): item for item in existing_records}
+    merged.update({(item["split"], item["cutoff_date"]): item for item in new_records})
+    records = sorted(
+        merged.values(), key=lambda item: (item["split"], item["cutoff_date"])
     )
-    records = sorted(merged.values(), key=lambda item: (item["split"], item["cutoff_date"]))
     payload = {
         "protocol_version": config["version"],
         "created_at_utc": datetime.now(UTC).isoformat(),

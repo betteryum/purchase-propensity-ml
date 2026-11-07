@@ -11,15 +11,12 @@ from purchase_propensity.data.observation_windows import (
     load_window_split,
 )
 
-
 CONFIG = Path("configs/phase3_observation_windows.yaml")
 R4_CONFIG = Path("configs/phase3_regularized_lightgbm.yaml")
 BUILD_SQL = Path("sql/08_build_observation_window_dataset.sql")
 VALIDATE_SQL = Path("sql/09_validate_observation_window_dataset.sql")
 DOWNLOAD_SQL = Path("sql/10_select_observation_window_input.sql")
-DOWNLOADER = Path(
-    "src/purchase_propensity/data/download_observation_windows.py"
-)
+DOWNLOADER = Path("src/purchase_propensity/data/download_observation_windows.py")
 
 
 def test_protocol_has_three_symmetric_preregistered_windows() -> None:

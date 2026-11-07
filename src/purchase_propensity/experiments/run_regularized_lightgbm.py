@@ -41,14 +41,11 @@ from purchase_propensity.tracking.mlflow_utils import (
     git_metadata,
 )
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_regularized_lightgbm.yaml"
 DEFAULT_SCORECARD = ROOT / "reports" / "metrics" / "model_scorecard.json"
-DEFAULT_REGISTRY = (
-    ROOT / "reports" / "metrics" / "regularized_lightgbm_registry.json"
-)
+DEFAULT_REGISTRY = ROOT / "reports" / "metrics" / "regularized_lightgbm_registry.json"
 
 
 @dataclass(frozen=True)
@@ -115,8 +112,10 @@ def temporal_inner_split(
         raise ValueError("Temporal inner split masks overlap.")
     if not fit_mask.any() or not stop_mask.any():
         raise ValueError("Temporal inner fit or early-stopping partition is empty.")
+
     def format_dates(values: tuple[pd.Timestamp, ...]) -> tuple[str, ...]:
         return tuple(value.date().isoformat() for value in values)
+
     return TemporalInnerSplit(
         fit_indices=np.flatnonzero(fit_mask),
         purge_indices=np.flatnonzero(purge_mask),
@@ -243,9 +242,9 @@ def select_tree_count(
         "fit_cutoffs": split.fit_cutoffs,
         "purge_cutoffs": split.purge_cutoffs,
         "early_stopping_cutoffs": split.early_stopping_cutoffs,
-        "fit_rows": int(len(split.fit_indices)),
-        "purged_rows": int(len(split.purge_indices)),
-        "early_stopping_rows": int(len(split.early_stopping_indices)),
+        "fit_rows": len(split.fit_indices),
+        "purged_rows": len(split.purge_indices),
+        "early_stopping_rows": len(split.early_stopping_indices),
         "fit_positives": int(fit_y.sum()),
         "early_stopping_positives": int(stop_y.sum()),
         "evaluation_history": history,
@@ -267,9 +266,7 @@ def fit_full_train(
         categorical_min_frequency=categorical_min_frequency,
     )
     transformed = preprocessor.fit_transform(train_inputs.X, train_inputs.y)
-    weight = resolve_scale_pos_weight(
-        spec["scale_pos_weight"], train_inputs.y
-    )
+    weight = resolve_scale_pos_weight(spec["scale_pos_weight"], train_inputs.y)
     classifier = classifier_from_spec(
         spec,
         n_estimators=selected_tree_count,
@@ -280,15 +277,15 @@ def fit_full_train(
     started = time.perf_counter()
     classifier.fit(transformed, train_inputs.y)
     fit_seconds = time.perf_counter() - started
-    pipeline = Pipeline(
-        [("preprocessor", preprocessor), ("classifier", classifier)]
-    )
+    pipeline = Pipeline([("preprocessor", preprocessor), ("classifier", classifier)])
     del transformed
     gc.collect()
     return pipeline, float(fit_seconds)
 
 
-def evaluate_pipeline(pipeline: Pipeline, validation_inputs: ModelInputs) -> dict[str, Any]:
+def evaluate_pipeline(
+    pipeline: Pipeline, validation_inputs: ModelInputs
+) -> dict[str, Any]:
     started = time.perf_counter()
     scores = pipeline.predict_proba(validation_inputs.X)[:, 1]
     scoring_seconds = time.perf_counter() - started
@@ -308,9 +305,7 @@ def evaluate_pipeline(pipeline: Pipeline, validation_inputs: ModelInputs) -> dic
 
 def lift_at_one_percent(result: dict[str, Any]) -> float:
     row = next(
-        item
-        for item in result["ranking"]["fractions"]
-        if item["top_percent"] == 1.0
+        item for item in result["ranking"]["fractions"] if item["top_percent"] == 1.0
     )
     return float(row["micro"]["tie_aware_expected_lift"])
 
@@ -373,7 +368,10 @@ def main() -> None:
 
     print("Loading complete train and validation splits ...")
     train = load_local_split(
-        "train", contract, columns=contract.download_columns, manifest_path=args.manifest
+        "train",
+        contract,
+        columns=contract.download_columns,
+        manifest_path=args.manifest,
     )
     validation = load_local_split(
         "validation",
@@ -444,10 +442,7 @@ def main() -> None:
             n_jobs=args.n_jobs,
             verbosity=args.verbosity,
         )
-        print(
-            f"Refitting {spec['name']} on full train with "
-            f"{selected_trees} trees ..."
-        )
+        print(f"Refitting {spec['name']} on full train with {selected_trees} trees ...")
         pipeline, fit_seconds = fit_full_train(
             spec,
             train_inputs,
@@ -466,9 +461,7 @@ def main() -> None:
         transformed_count = len(
             pipeline.named_steps["preprocessor"].get_feature_names_out()
         )
-        resolved_weight = float(
-            pipeline.named_steps["classifier"].scale_pos_weight
-        )
+        resolved_weight = float(pipeline.named_steps["classifier"].scale_pos_weight)
         tags = {
             "project": "purchase-propensity-ml",
             "phase": "phase-3",
@@ -500,14 +493,10 @@ def main() -> None:
             "categorical_min_frequency": config["representation"][
                 "categorical_min_frequency"
             ],
-            "dropped_features": json.dumps(
-                config["representation"]["drop_features"]
-            ),
+            "dropped_features": json.dumps(config["representation"]["drop_features"]),
             "inner_fit_last_cutoff": split.fit_cutoffs[-1],
             "inner_purge_cutoffs": json.dumps(split.purge_cutoffs),
-            "inner_early_stopping_cutoffs": json.dumps(
-                split.early_stopping_cutoffs
-            ),
+            "inner_early_stopping_cutoffs": json.dumps(split.early_stopping_cutoffs),
         }
         metrics = {
             **build_run_metrics(result),
@@ -532,14 +521,12 @@ def main() -> None:
                 joblib.dump(pipeline, model_path)
                 importance.to_csv(importance_path, index=False)
                 mlflow.log_artifact(str(model_path), artifact_path="model")
-                mlflow.log_artifact(
-                    str(importance_path), artifact_path="diagnostics"
-                )
+                mlflow.log_artifact(str(importance_path), artifact_path="diagnostics")
             run_id = run.info.run_id
         print(
             f"{spec['name']}: trees={selected_trees}, AP={ap:.6f} "
-            f"({ap-logistic_ap:+.6f} vs Logistic), "
-            f"Lift@1%={lift:.3f} ({lift-logistic_lift:+.3f})"
+            f"({ap - logistic_ap:+.6f} vs Logistic), "
+            f"Lift@1%={lift:.3f} ({lift - logistic_lift:+.3f})"
         )
         registry_rows.append(
             {

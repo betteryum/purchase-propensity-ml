@@ -2,7 +2,6 @@ from pathlib import Path
 
 from purchase_propensity.features.contract import load_feature_contract
 
-
 CONTRACT_PATH = Path("configs/feature_contract.yaml")
 
 
@@ -49,4 +48,3 @@ def test_test_and_purged_splits_are_locked() -> None:
     contract = load_feature_contract(CONTRACT_PATH)
     assert set(contract.allowed_download_splits) == {"train", "validation"}
     assert set(contract.locked_splits) == {"test", "purged"}
-

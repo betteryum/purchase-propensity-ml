@@ -89,7 +89,9 @@ class FeatureContract:
 
         split_overlap = set(self.allowed_download_splits) & set(self.locked_splits)
         if split_overlap:
-            raise ValueError(f"Splits cannot be both allowed and locked: {split_overlap}")
+            raise ValueError(
+                f"Splits cannot be both allowed and locked: {split_overlap}"
+            )
 
         if len(self.source_columns) != self.source["expected_columns"]:
             raise ValueError(
@@ -120,4 +122,3 @@ def load_feature_contract(path: str | Path) -> FeatureContract:
     )
     contract.validate()
     return contract
-

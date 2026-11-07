@@ -6,9 +6,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from purchase_propensity.data.observation_windows import DEFAULT_CONFIG, load_window_config
-from purchase_propensity.tracking.mlflow_utils import DEFAULT_EXPERIMENT, configure_tracking
-
+from purchase_propensity.data.observation_windows import (
+    DEFAULT_CONFIG,
+    load_window_config,
+)
+from purchase_propensity.tracking.mlflow_utils import (
+    DEFAULT_EXPERIMENT,
+    configure_tracking,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DECISION = ROOT / "reports" / "metrics" / "observation_window_decision.json"
@@ -115,9 +120,7 @@ def main() -> None:
         "run_id": benchmark_runs[0].info.run_id,
         "ap": benchmark_metrics["validation_average_precision"],
         "lift_1pct": benchmark_metrics["validation_expected_lift_at_1pct"],
-        "weekly_min_lift": benchmark_metrics[
-            "weekly_min_expected_lift_at_1pct"
-        ],
+        "weekly_min_lift": benchmark_metrics["weekly_min_expected_lift_at_1pct"],
     }
     configured = config["mixed_window_r4_benchmark"]
     require(
@@ -143,13 +146,11 @@ def main() -> None:
     best = min(near_best, key=lambda row: row["window_days"])
     rule = config["adoption_rule"]
     passes = (
-        best["ap"]
-        >= benchmark["ap"] + float(rule["minimum_ap_improvement"])
+        best["ap"] >= benchmark["ap"] + float(rule["minimum_ap_improvement"])
         and best["lift_1pct"]
         >= benchmark["lift_1pct"] - float(rule["maximum_lift_at_1pct_drop"])
         and best["weekly_min_lift"]
-        >= benchmark["weekly_min_lift"]
-        - float(rule["maximum_weekly_min_lift_drop"])
+        >= benchmark["weekly_min_lift"] - float(rule["maximum_weekly_min_lift_drop"])
     )
     decision = {
         "created_at_utc": datetime.now(UTC).isoformat(),
@@ -202,4 +203,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

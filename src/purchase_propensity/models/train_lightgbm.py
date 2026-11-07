@@ -20,6 +20,9 @@ from purchase_propensity.data.local_snapshot import (
     DEFAULT_MANIFEST,
     load_local_split,
 )
+from purchase_propensity.evaluation.classification import (
+    evaluate_probability_scores,
+)
 from purchase_propensity.features.contract import (
     FeatureContract,
     load_feature_contract,
@@ -28,22 +31,14 @@ from purchase_propensity.features.preprocessing import (
     build_linear_preprocessor,
     split_model_inputs,
 )
-from purchase_propensity.evaluation.classification import (
-    evaluate_probability_scores,
-)
-
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
-DEFAULT_DUMMY_METRICS = (
-    ROOT / "reports" / "metrics" / "dummy_prior_validation.json"
-)
+DEFAULT_DUMMY_METRICS = ROOT / "reports" / "metrics" / "dummy_prior_validation.json"
 DEFAULT_LOGISTIC_METRICS = (
     ROOT / "reports" / "metrics" / "logistic_baseline_validation.json"
 )
-DEFAULT_METRICS = (
-    ROOT / "reports" / "metrics" / "lightgbm_baseline_validation.json"
-)
+DEFAULT_METRICS = ROOT / "reports" / "metrics" / "lightgbm_baseline_validation.json"
 DEFAULT_IMPORTANCE = (
     ROOT / "reports" / "model_diagnostics" / "lightgbm_feature_importance.csv"
 )
@@ -124,9 +119,7 @@ def compare_metrics(
         "average_precision_ratio": float(
             candidate["average_precision"] / reference["average_precision"]
         ),
-        "roc_auc_absolute_change": float(
-            candidate["roc_auc"] - reference["roc_auc"]
-        ),
+        "roc_auc_absolute_change": float(candidate["roc_auc"] - reference["roc_auc"]),
         "log_loss_absolute_change": float(
             candidate["log_loss"] - reference["log_loss"]
         ),
@@ -299,9 +292,7 @@ def main() -> None:
         "fit_seconds": float(fit_seconds),
         "validation_predict_seconds": float(predict_seconds),
         "raw_feature_count": len(contract.model_features),
-        "transformed_feature_count": int(
-            len(preprocessor.get_feature_names_out())
-        ),
+        "transformed_feature_count": len(preprocessor.get_feature_names_out()),
         "fitted_tree_count": int(classifier.n_estimators_),
         **metrics,
         "comparison_to_dummy": compare_metrics(metrics, dummy),

@@ -11,13 +11,10 @@ import pandas as pd
 from purchase_propensity.data.local_snapshot import DEFAULT_MANIFEST, load_local_split
 from purchase_propensity.features.contract import FeatureContract, load_feature_contract
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_TABLE = ROOT / "reports" / "data_quality" / "feature_quality_train.csv"
-DEFAULT_TIME_AUDIT = (
-    ROOT / "reports" / "data_quality" / "time_on_site_audit_train.json"
-)
+DEFAULT_TIME_AUDIT = ROOT / "reports" / "data_quality" / "time_on_site_audit_train.json"
 
 
 def _json_number(value: Any) -> float | int | None:
@@ -49,7 +46,7 @@ def feature_quality_table(
         record: dict[str, Any] = {
             "feature": feature,
             "feature_type": "numeric" if feature in numeric else "categorical",
-            "rows": int(len(values)),
+            "rows": len(values),
             "missing_count": int(values.isna().sum()),
             "missing_rate": float(values.isna().mean()),
             "unique_non_null": int(non_missing.nunique()),
@@ -82,7 +79,7 @@ def feature_quality_table(
             rare = counts[counts < rare_threshold]
             record.update(
                 {
-                    "rare_level_count": int(len(rare)),
+                    "rare_level_count": len(rare),
                     "rows_in_rare_levels": int(rare.sum()),
                     "rare_row_rate": float(rare.sum() / len(values)),
                 }
@@ -99,7 +96,7 @@ def time_on_site_audit(frame: pd.DataFrame, target: str) -> dict[str, Any]:
     def describe(series: pd.Series) -> dict[str, Any]:
         quantiles = series.quantile(quantile_levels)
         return {
-            "rows": int(len(series)),
+            "rows": len(series),
             "zero_count": int(series.eq(0).sum()),
             "zero_rate": float(series.eq(0).mean()),
             "negative_count": int(series.lt(0).sum()),
@@ -107,14 +104,13 @@ def time_on_site_audit(frame: pd.DataFrame, target: str) -> dict[str, Any]:
             "mean": float(series.mean()),
             "maximum": float(series.max()),
             "quantiles": {
-                str(level): float(quantiles.loc[level])
-                for level in quantile_levels
+                str(level): float(quantiles.loc[level]) for level in quantile_levels
             },
         }
 
-    correlations = frame[
-        [feature, "hits_30d", "pageviews_30d", "sessions_30d"]
-    ].corr(method="spearman")[feature]
+    correlations = frame[[feature, "hits_30d", "pageviews_30d", "sessions_30d"]].corr(
+        method="spearman"
+    )[feature]
     return {
         "feature": feature,
         "source_definition": "sum of session totals.timeOnSite over 30 days",
@@ -150,9 +146,7 @@ def main() -> None:
         columns=contract.download_columns,
         manifest_path=args.manifest,
     )
-    quality = feature_quality_table(
-        train, contract, rare_threshold=args.rare_threshold
-    )
+    quality = feature_quality_table(train, contract, rare_threshold=args.rare_threshold)
     time_audit = time_on_site_audit(train, contract.target)
     args.table_output.parent.mkdir(parents=True, exist_ok=True)
     quality.to_csv(args.table_output, index=False)
@@ -164,10 +158,7 @@ def main() -> None:
     print("Feature-quality audit completed")
     print(f"Train rows: {len(train):,}")
     print(f"Zero-variance features: {constants}")
-    print(
-        "time_on_site zero rate: "
-        f"{time_audit['all_train']['zero_rate']:.6f}"
-    )
+    print(f"time_on_site zero rate: {time_audit['all_train']['zero_rate']:.6f}")
     print(f"Feature table: {args.table_output}")
     print(f"Time-on-site audit: {args.time_output}")
 

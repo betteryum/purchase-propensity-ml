@@ -17,7 +17,6 @@ from purchase_propensity.features.contract import load_feature_contract
 from purchase_propensity.gpu.prepare_kaggle import modeling_contract, sha256, write_json
 from purchase_propensity.tracking.mlflow_utils import git_metadata
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_deep_sensitivity.yaml"
@@ -100,7 +99,7 @@ def main() -> None:
         frame.to_parquet(output, index=False, compression="zstd")
         files[split] = {
             "path": output.name,
-            "rows": int(len(frame)),
+            "rows": len(frame),
             "positives": int(frame[model_contract.target].sum()),
             "bytes": output.stat().st_size,
             "sha256": sha256(output),

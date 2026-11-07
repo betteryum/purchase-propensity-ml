@@ -39,7 +39,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     git_metadata,
 )
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_catboost.yaml"
@@ -92,10 +91,7 @@ class CatBoostInputAdapter(BaseEstimator, TransformerMixin):
         ).astype("float64")
         for column in self.categorical_features:
             output[column] = (
-                output[column]
-                .astype("string")
-                .fillna(self.missing_token)
-                .astype(str)
+                output[column].astype("string").fillna(self.missing_token).astype(str)
             )
         return output
 
@@ -130,8 +126,7 @@ def sorted_inputs(inputs: ModelInputs) -> ModelInputs:
             _visitor=inputs.metadata["visitor_id"].astype(str),
             _position=np.arange(len(inputs.metadata)),
         )
-        .sort_values(["_cutoff", "_visitor", "_position"], kind="stable")
-        ["_position"]
+        .sort_values(["_cutoff", "_visitor", "_position"], kind="stable")["_position"]
         .to_numpy()
     )
     return ModelInputs(
@@ -227,9 +222,9 @@ def select_iteration_count(
         "fit_cutoffs": split.fit_cutoffs,
         "purge_cutoffs": split.purge_cutoffs,
         "early_stopping_cutoffs": split.early_stopping_cutoffs,
-        "fit_rows": int(len(split.fit_indices)),
-        "purged_rows": int(len(split.purge_indices)),
-        "early_stopping_rows": int(len(split.early_stopping_indices)),
+        "fit_rows": len(split.fit_indices),
+        "purged_rows": len(split.purge_indices),
+        "early_stopping_rows": len(split.early_stopping_indices),
         "fit_positives": int(fit_y.sum()),
         "early_stopping_positives": int(stop_y.sum()),
         "best_score": classifier.get_best_score(),
@@ -351,7 +346,9 @@ def issue50_benchmarks(client: Any, experiment_id: str) -> dict[str, Benchmark]:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run native-categorical CatBoost candidates.")
+    parser = argparse.ArgumentParser(
+        description="Run native-categorical CatBoost candidates."
+    )
     parser.add_argument("--candidate", default="all")
     parser.add_argument("--contract", type=Path, default=DEFAULT_CONTRACT)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
@@ -397,7 +394,10 @@ def main() -> None:
 
     print("Loading and time-ordering complete train and validation splits ...")
     train = load_local_split(
-        "train", contract, columns=contract.download_columns, manifest_path=args.manifest
+        "train",
+        contract,
+        columns=contract.download_columns,
+        manifest_path=args.manifest,
     )
     validation = load_local_split(
         "validation",
@@ -445,7 +445,9 @@ def main() -> None:
         if current and not args.force:
             run_id = current[0].info.run_id
             print(f"Keeping existing run {spec['name']}: {run_id}")
-            registry_rows.append({"name": spec["name"], "run_id": run_id, "status": "existing"})
+            registry_rows.append(
+                {"name": spec["name"], "run_id": run_id, "status": "existing"}
+            )
             continue
         for old in matches:
             client.set_tag(old.info.run_id, "record_status", "superseded")
@@ -462,7 +464,9 @@ def main() -> None:
             thread_count=args.thread_count,
             verbose=args.verbose,
         )
-        print(f"Refitting {spec['name']} on full train with {iterations} iterations ...")
+        print(
+            f"Refitting {spec['name']} on full train with {iterations} iterations ..."
+        )
         pipeline, fit_seconds = fit_full_train(
             spec,
             train_inputs,
@@ -494,7 +498,11 @@ def main() -> None:
             **git_tags,
         }
         parameters = {
-            **{key: value for key, value in spec.items() if key not in {"name", "hypothesis"}},
+            **{
+                key: value
+                for key, value in spec.items()
+                if key not in {"name", "hypothesis"}
+            },
             "hypothesis": spec["hypothesis"],
             "selected_iteration_count": iterations,
             "raw_feature_count": len(model_contract.model_features),
@@ -514,7 +522,8 @@ def main() -> None:
             "selected_iteration_count": float(iterations),
             "ap_change_vs_logistic": ap - logistic_benchmark.average_precision,
             "ap_change_vs_lgbm_r4": ap - leader.average_precision,
-            "lift_1pct_change_vs_logistic": lift - logistic_benchmark.expected_lift_at_1pct,
+            "lift_1pct_change_vs_logistic": lift
+            - logistic_benchmark.expected_lift_at_1pct,
             "lift_1pct_change_vs_lgbm_r4": lift - leader.expected_lift_at_1pct,
         }
         with mlflow.start_run(run_name=spec["name"], tags=tags) as run:
@@ -536,8 +545,8 @@ def main() -> None:
             run_id = run.info.run_id
         print(
             f"{spec['name']}: iterations={iterations}, AP={ap:.6f} "
-            f"({ap-logistic_benchmark.average_precision:+.6f} vs Logistic, "
-            f"{ap-leader.average_precision:+.6f} vs LGBM R4), "
+            f"({ap - logistic_benchmark.average_precision:+.6f} vs Logistic, "
+            f"{ap - leader.average_precision:+.6f} vs LGBM R4), "
             f"Lift@1%={lift:.3f}"
         )
         registry_rows.append(
@@ -560,7 +569,9 @@ def main() -> None:
         previous = json.loads(args.registry_output.read_text(encoding="utf-8"))
         previous_rows = list(previous.get("runs", []))
     replaced = {row["name"] for row in registry_rows}
-    merged = [row for row in previous_rows if row.get("name") not in replaced] + registry_rows
+    merged = [
+        row for row in previous_rows if row.get("name") not in replaced
+    ] + registry_rows
     output = {
         "created_at_utc": datetime.now(UTC).isoformat(),
         "experiment": args.experiment,
@@ -575,7 +586,9 @@ def main() -> None:
         "runs": sorted(merged, key=lambda row: row["name"]),
     }
     args.registry_output.parent.mkdir(parents=True, exist_ok=True)
-    args.registry_output.write_text(json.dumps(output, indent=2, sort_keys=True), encoding="utf-8")
+    args.registry_output.write_text(
+        json.dumps(output, indent=2, sort_keys=True), encoding="utf-8"
+    )
     print(f"Registry: {args.registry_output}")
 
 

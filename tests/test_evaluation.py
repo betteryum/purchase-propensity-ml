@@ -23,9 +23,7 @@ def make_metadata(rows: int = 100) -> pd.DataFrame:
 
 def test_model_path_inside_repository_is_portable() -> None:
     model_path = ROOT / "artifacts" / "models" / "example.joblib"
-    assert portable_model_path(model_path) == (
-        "artifacts/models/example.joblib"
-    )
+    assert portable_model_path(model_path) == ("artifacts/models/example.joblib")
 
 
 def test_model_path_outside_repository_does_not_expose_parent_path(
@@ -54,9 +52,9 @@ def test_perfect_top_ten_percent_ranking() -> None:
     metadata = make_metadata(100)
     target = pd.Series([1] * 10 + [0] * 90, dtype="int8")
     scores = np.array([1.0] * 10 + list(np.linspace(0.8, 0.0, 90)))
-    result = evaluate_ranking_scores(
-        metadata, target, scores, top_fractions=[0.10]
-    )["fractions"][0]["micro"]
+    result = evaluate_ranking_scores(metadata, target, scores, top_fractions=[0.10])[
+        "fractions"
+    ][0]["micro"]
     assert result["selected_count"] == 10
     assert result["deterministic_precision"] == 1.0
     assert result["deterministic_recall"] == 1.0
@@ -105,9 +103,7 @@ def test_deterministic_ties_do_not_depend_on_input_order() -> None:
     metadata = make_metadata(100)
     target = pd.Series([1] * 10 + [0] * 90, dtype="int8")
     scores = np.full(100, 0.1)
-    first = evaluate_ranking_scores(
-        metadata, target, scores, top_fractions=[0.10]
-    )
+    first = evaluate_ranking_scores(metadata, target, scores, top_fractions=[0.10])
     order = np.random.default_rng(42).permutation(100)
     second = evaluate_ranking_scores(
         metadata.iloc[order].reset_index(drop=True),
@@ -115,9 +111,10 @@ def test_deterministic_ties_do_not_depend_on_input_order() -> None:
         scores[order],
         top_fractions=[0.10],
     )
-    assert first["fractions"][0]["micro"][
-        "deterministic_true_positives"
-    ] == second["fractions"][0]["micro"]["deterministic_true_positives"]
+    assert (
+        first["fractions"][0]["micro"]["deterministic_true_positives"]
+        == second["fractions"][0]["micro"]["deterministic_true_positives"]
+    )
 
 
 def test_cutoffs_rank_independently_and_use_ceiling_capacity() -> None:
@@ -128,10 +125,7 @@ def test_cutoffs_rank_independently_and_use_ceiling_capacity() -> None:
     metadata.loc[11:, "visitor_id"] = [f"second-{i}" for i in range(13)]
     target = pd.Series([1] + [0] * 10 + [1] + [0] * 12, dtype="int8")
     scores = np.array([1.0] + [0.0] * 10 + [1.0] + [0.0] * 12)
-    ranking = evaluate_ranking_scores(
-        metadata, target, scores, top_fractions=[0.10]
-    )
+    ranking = evaluate_ranking_scores(metadata, target, scores, top_fractions=[0.10])
     weekly = ranking["fractions"][0]["by_cutoff"]
     assert [row["selected_count"] for row in weekly] == [2, 2]
     assert ranking["fractions"][0]["micro"]["selected_count"] == 4
-

@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -19,9 +19,13 @@ import numpy as np
 import pandas as pd
 import torch
 import yaml
-from sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score
+from sklearn.metrics import (
+    average_precision_score,
+    brier_score_loss,
+    log_loss,
+    roc_auc_score,
+)
 from torch.utils.data import DataLoader, TensorDataset
-
 
 INPUT_ROOT = Path("/kaggle/input")
 WORK_ROOT = Path("/kaggle/working")
@@ -67,7 +71,7 @@ class TabularPreprocessor:
         self.numeric = numeric
         self.categorical = categorical
 
-    def fit(self, frame: pd.DataFrame) -> "TabularPreprocessor":
+    def fit(self, frame: pd.DataFrame) -> TabularPreprocessor:
         numeric = frame[self.numeric].apply(pd.to_numeric, errors="coerce")
         self.medians = numeric.median().astype(float)
         filled = numeric.fillna(self.medians)
@@ -96,9 +100,7 @@ class TabularPreprocessor:
         for index, column in enumerate(self.categorical):
             values = frame[column].astype("string").fillna("__MISSING__").astype(str)
             x_cat[:, index] = (
-                values.map(self.vocabularies[column])
-                .fillna(0)
-                .to_numpy(dtype="int64")
+                values.map(self.vocabularies[column]).fillna(0).to_numpy(dtype="int64")
             )
         return x_num, x_cat
 
@@ -127,7 +129,9 @@ def install_model_package() -> str:
 
 
 class TabularResNet(torch.nn.Module):
-    def __init__(self, spec: dict[str, Any], cardinalities: list[int], n_num: int) -> None:
+    def __init__(
+        self, spec: dict[str, Any], cardinalities: list[int], n_num: int
+    ) -> None:
         super().__init__()
         from rtdl_revisiting_models import ResNet
 
@@ -357,7 +361,7 @@ def weekly_top_one_percent(frame: pd.DataFrame) -> dict[str, Any]:
         rows.append(
             {
                 "cutoff_date": pd.Timestamp(cutoff).date().isoformat(),
-                "rows": int(len(work)),
+                "rows": len(work),
                 "positives": positives,
                 "selected_count": selected_count,
                 "precision": precision,
@@ -386,7 +390,9 @@ def run_candidate(
     set_seed(seed)
     fit_num, fit_cat, fit_y = arrays["inner_fit"]
     stop_num, stop_cat, stop_y = arrays["inner_stop"]
-    model = build_model(spec, preprocessor_inner.cardinalities, fit_num.shape[1]).to(device)
+    model = build_model(spec, preprocessor_inner.cardinalities, fit_num.shape[1]).to(
+        device
+    )
     selection_history, selected_epochs = train_epochs(
         model,
         fit_num,
@@ -444,7 +450,7 @@ def run_candidate(
         "variant": spec["variant"],
         "seed": seed,
         "selected_epochs": int(selected_epochs),
-        "validation_rows": int(len(validation_y)),
+        "validation_rows": len(validation_y),
         "validation_positives": int(validation_y.sum()),
         "probability": probability_metrics(validation_y, scores),
         "top_one_percent": weekly_top_one_percent(predictions),
@@ -485,7 +491,9 @@ def main() -> None:
         raise RuntimeError("Kernel source was not rendered with the committed config.")
     config = json.loads(EMBEDDED_CONFIG_JSON)
     if canonical_object_sha256(config) != manifest["experiment_config_sha256"]:
-        raise RuntimeError("Embedded experiment config does not match the input manifest.")
+        raise RuntimeError(
+            "Embedded experiment config does not match the input manifest."
+        )
     if manifest["test_included"] or set(manifest["files"]) != {"train", "validation"}:
         raise RuntimeError("Refusing an input package containing locked splits.")
     for split, evidence in manifest["files"].items():
@@ -493,9 +501,7 @@ def main() -> None:
             raise RuntimeError(f"Input hash mismatch: {split}")
 
     train = pd.read_parquet(input_root / manifest["files"]["train"]["path"])
-    validation = pd.read_parquet(
-        input_root / manifest["files"]["validation"]["path"]
-    )
+    validation = pd.read_parquet(input_root / manifest["files"]["validation"]["path"])
     if set(train["data_split"].unique()) != {"train"}:
         raise RuntimeError("Unexpected train split values.")
     if set(validation["data_split"].unique()) != {"validation"}:
@@ -548,7 +554,9 @@ def main() -> None:
     temporal_metadata = {
         "fit_first_cutoff": pd.Timestamp(fit_cutoffs[0]).date().isoformat(),
         "fit_last_cutoff": pd.Timestamp(fit_cutoffs[-1]).date().isoformat(),
-        "purged_cutoffs": [pd.Timestamp(value).date().isoformat() for value in purge_cutoffs],
+        "purged_cutoffs": [
+            pd.Timestamp(value).date().isoformat() for value in purge_cutoffs
+        ],
         "early_stopping_cutoffs": [
             pd.Timestamp(value).date().isoformat() for value in stop_cutoffs
         ],
@@ -585,7 +593,7 @@ def main() -> None:
         if path.is_file()
     }
     run_manifest = {
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "created_at_utc": datetime.now(UTC).isoformat(),
         "issue": 54,
         "protocol_version": config["version"],
         "git_commit": manifest["git_commit"],

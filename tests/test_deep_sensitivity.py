@@ -4,7 +4,6 @@ from pathlib import Path
 
 import yaml
 
-
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs" / "phase3_deep_sensitivity.yaml"
 
@@ -25,7 +24,8 @@ def test_screening_candidate_set_is_preregistered() -> None:
 
 def test_reference_ft_changes_only_seed() -> None:
     candidates = {
-        candidate["candidate_id"]: candidate for candidate in load_config()["candidates"]
+        candidate["candidate_id"]: candidate
+        for candidate in load_config()["candidates"]
     }
     first = candidates["ft_reference_seed_628"].copy()
     second = candidates["ft_reference_seed_2026"].copy()
@@ -38,14 +38,23 @@ def test_reference_ft_changes_only_seed() -> None:
 
 def test_regularized_ft_is_smaller_and_more_regularized() -> None:
     candidates = {
-        candidate["candidate_id"]: candidate for candidate in load_config()["candidates"]
+        candidate["candidate_id"]: candidate
+        for candidate in load_config()["candidates"]
     }
     reference = candidates["ft_reference_seed_628"]
     challenger = candidates["ft_small_regularized_seed_42"]
-    assert challenger["architecture"]["n_blocks"] < reference["architecture"]["n_blocks"]
+    assert (
+        challenger["architecture"]["n_blocks"] < reference["architecture"]["n_blocks"]
+    )
     assert challenger["architecture"]["d_block"] < reference["architecture"]["d_block"]
-    assert challenger["architecture"]["attention_dropout"] > reference["architecture"]["attention_dropout"]
-    assert challenger["architecture"]["ffn_dropout"] > reference["architecture"]["ffn_dropout"]
+    assert (
+        challenger["architecture"]["attention_dropout"]
+        > reference["architecture"]["attention_dropout"]
+    )
+    assert (
+        challenger["architecture"]["ffn_dropout"]
+        > reference["architecture"]["ffn_dropout"]
+    )
     assert challenger["weight_decay"] > reference["weight_decay"]
 
 
@@ -68,9 +77,9 @@ def test_budget_and_test_lock_are_explicit() -> None:
 
 
 def test_kaggle_script_never_packages_raw_inputs_as_evidence() -> None:
-    script = (ROOT / "kaggle" / "deep_sensitivity" / "deep_sensitivity_gpu.py").read_text(
-        encoding="utf-8"
-    )
+    script = (
+        ROOT / "kaggle" / "deep_sensitivity" / "deep_sensitivity_gpu.py"
+    ).read_text(encoding="utf-8")
     assert 'set(manifest["files"]) != {"train", "validation"}' in script
     assert '"test_accessed": False' in script
     assert "make_archive" in script
@@ -78,9 +87,9 @@ def test_kaggle_script_never_packages_raw_inputs_as_evidence() -> None:
 
 
 def test_kaggle_config_is_embedded_and_hash_checked() -> None:
-    kernel = (ROOT / "kaggle" / "deep_sensitivity" / "deep_sensitivity_gpu.py").read_text(
-        encoding="utf-8"
-    )
+    kernel = (
+        ROOT / "kaggle" / "deep_sensitivity" / "deep_sensitivity_gpu.py"
+    ).read_text(encoding="utf-8")
     preparation = (
         ROOT / "src" / "purchase_propensity" / "gpu" / "prepare_kaggle_sensitivity.py"
     ).read_text(encoding="utf-8")
@@ -89,4 +98,3 @@ def test_kaggle_config_is_embedded_and_hash_checked() -> None:
     assert "CONFIG_PLACEHOLDER" in preparation
     assert "experiment_config_sha256" in preparation
     assert "rendered_kernel" in preparation
-

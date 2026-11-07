@@ -7,22 +7,20 @@ import pandas as pd
 import pytest
 from scipy import sparse
 
-
 pytest.importorskip("lightgbm")
 
 from purchase_propensity.experiments.run_ranking import (
     evaluate_ordering_scores,
     group_sizes,
     load_config,
-    mean_weekly_ndcg_at_1pct,
     make_weekly_ndcg_metric,
+    mean_weekly_ndcg_at_1pct,
     ndcg_at_fraction,
-    ranker_from_spec,
     query_group_sizes,
     query_ordered_inputs,
+    ranker_from_spec,
 )
 from purchase_propensity.features.preprocessing import ModelInputs
-
 
 CONFIG = Path("configs/phase3_ranking.yaml")
 
@@ -53,7 +51,9 @@ def test_large_cutoff_is_split_without_using_labels() -> None:
         }
     )
     assert query_group_sizes(metadata, max_query_rows=10000).tolist() == [
-        10000, 10000, 5001
+        10000,
+        10000,
+        5001,
     ]
 
 
@@ -71,7 +71,9 @@ def test_query_order_is_deterministic_and_label_independent() -> None:
     second = query_ordered_inputs(
         ModelInputs(pd.DataFrame({"x": [3, 1, 2]}), pd.Series([1, 0, 1]), metadata)
     )
-    assert first.metadata["visitor_id"].tolist() == second.metadata["visitor_id"].tolist()
+    assert (
+        first.metadata["visitor_id"].tolist() == second.metadata["visitor_id"].tolist()
+    )
 
 
 def test_weekly_fractional_ndcg_rewards_correct_top_order() -> None:
@@ -79,8 +81,12 @@ def test_weekly_fractional_ndcg_rewards_correct_top_order() -> None:
     groups = np.array([4, 4], dtype=np.int32)
     perfect = np.array([4, 3, 2, 1, 4, 3, 2, 1], dtype=float)
     reverse = -perfect
-    assert ndcg_at_fraction(labels, perfect, groups, top_fraction=0.25) == pytest.approx(1.0)
-    assert ndcg_at_fraction(labels, reverse, groups, top_fraction=0.25) == pytest.approx(0.0)
+    assert ndcg_at_fraction(
+        labels, perfect, groups, top_fraction=0.25
+    ) == pytest.approx(1.0)
+    assert ndcg_at_fraction(
+        labels, reverse, groups, top_fraction=0.25
+    ) == pytest.approx(0.0)
     name, value, maximize = mean_weekly_ndcg_at_1pct(labels, perfect, None, groups)
     assert name == "mean_weekly_ndcg_at_1pct"
     assert 0 <= value <= 1
@@ -114,7 +120,8 @@ def test_candidate_chain_uses_business_group_and_r4_capacity_controls() -> None:
     assert config["query_construction"]["max_query_rows"] == 10000
     assert config["query_construction"]["uses_target"] is False
     assert [row["objective"] for row in config["candidates"]] == [
-        "lambdarank", "rank_xendcg"
+        "lambdarank",
+        "rank_xendcg",
     ]
     for row in config["candidates"]:
         assert row["num_leaves"] == 15
@@ -141,8 +148,14 @@ def test_ranker_accepts_one_sparse_validation_matrix() -> None:
     X = sparse.csr_matrix(
         np.array(
             [
-                [1.0, 0.0], [0.9, 0.1], [0.2, 0.8], [0.0, 1.0],
-                [1.0, 0.0], [0.8, 0.2], [0.1, 0.9], [0.0, 1.0],
+                [1.0, 0.0],
+                [0.9, 0.1],
+                [0.2, 0.8],
+                [0.0, 1.0],
+                [1.0, 0.0],
+                [0.8, 0.2],
+                [0.1, 0.9],
+                [0.0, 1.0],
             ]
         )
     )

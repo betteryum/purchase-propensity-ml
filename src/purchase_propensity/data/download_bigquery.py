@@ -12,7 +12,6 @@ from google.cloud import bigquery
 
 from purchase_propensity.features.contract import FeatureContract, load_feature_contract
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_SQL = ROOT / "sql" / "06_select_model_input.sql"
@@ -40,9 +39,7 @@ def list_cutoffs(
     ORDER BY cutoff_date
     """
     config = bigquery.QueryJobConfig(
-        query_parameters=[
-            bigquery.ScalarQueryParameter("data_split", "STRING", split)
-        ]
+        query_parameters=[bigquery.ScalarQueryParameter("data_split", "STRING", split)]
     )
     rows = client.query(sql, job_config=config).result()
     return [row.cutoff_date for row in rows]
@@ -115,7 +112,7 @@ def download_cutoff(
     return {
         "split": split,
         "cutoff_date": cutoff.isoformat(),
-        "rows": int(len(frame)),
+        "rows": len(frame),
         "positives": int(frame[contract.target].sum()),
         "positive_rate": float(frame[contract.target].mean()),
         "columns": len(frame.columns),
@@ -148,9 +145,7 @@ def write_manifest(
             )
         existing_files = existing.get("files", [])
 
-    merged = {
-        (item["split"], item["cutoff_date"]): item for item in existing_files
-    }
+    merged = {(item["split"], item["cutoff_date"]): item for item in existing_files}
     merged.update({(item["split"], item["cutoff_date"]): item for item in files})
     all_files = sorted(
         merged.values(), key=lambda item: (item["split"], item["cutoff_date"])
@@ -165,9 +160,7 @@ def write_manifest(
         "source_bytes": table.num_bytes,
         "downloaded_splits": sorted({item["split"] for item in all_files}),
         "total_downloaded_rows": sum(item["rows"] for item in all_files),
-        "total_downloaded_positives": sum(
-            item["positives"] for item in all_files
-        ),
+        "total_downloaded_positives": sum(item["positives"] for item in all_files),
         "files": all_files,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -206,13 +199,14 @@ def main() -> None:
     args = parse_args()
     contract = load_feature_contract(args.contract)
 
-    if args.split in contract.locked_splits:
-        if args.split != "test" or not args.allow_test:
-            raise ValueError(
-                f"Split {args.split!r} is locked by the feature contract. "
-                "Test requires --allow-test after model selection; purged data "
-                "must never be downloaded for modeling."
-            )
+    if args.split in contract.locked_splits and (
+        args.split != "test" or not args.allow_test
+    ):
+        raise ValueError(
+            f"Split {args.split!r} is locked by the feature contract. "
+            "Test requires --allow-test after model selection; purged data "
+            "must never be downloaded for modeling."
+        )
 
     client = bigquery.Client(project=contract.source["project"])
     table = client.get_table(contract.full_table_name)
@@ -260,4 +254,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

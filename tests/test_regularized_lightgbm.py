@@ -6,7 +6,6 @@ import numpy as np
 import pandas as pd
 import pytest
 
-
 pytest.importorskip("lightgbm")
 
 from purchase_propensity.experiments.run_regularized_lightgbm import (
@@ -18,7 +17,6 @@ from purchase_propensity.experiments.run_regularized_lightgbm import (
 )
 from purchase_propensity.features.contract import load_feature_contract
 
-
 CONTRACT = Path("configs/feature_contract.yaml")
 CONFIG = Path("configs/phase3_regularized_lightgbm.yaml")
 
@@ -26,9 +24,7 @@ CONFIG = Path("configs/phase3_regularized_lightgbm.yaml")
 def test_representation_drops_constant_and_uses_rare_threshold() -> None:
     contract = load_feature_contract(CONTRACT)
     config = load_config(CONFIG)
-    variant = modeling_contract(
-        contract, config["representation"]["drop_features"]
-    )
+    variant = modeling_contract(contract, config["representation"]["drop_features"])
     assert "distinct_device_categories_30d" not in variant.model_features
     assert len(variant.model_features) == 24
     assert config["representation"]["categorical_min_frequency"] == 500
@@ -42,9 +38,7 @@ def test_temporal_inner_split_has_fit_purge_and_future_holdout() -> None:
             "cutoff_date": np.repeat(cutoffs, 2),
         }
     )
-    split = temporal_inner_split(
-        metadata, early_stopping_cutoffs=4, purge_cutoffs=1
-    )
+    split = temporal_inner_split(metadata, early_stopping_cutoffs=4, purge_cutoffs=1)
     assert len(split.fit_cutoffs) == 5
     assert len(split.purge_cutoffs) == 1
     assert len(split.early_stopping_cutoffs) == 4
@@ -93,6 +87,4 @@ def test_classifier_applies_reproducible_regularized_parameters() -> None:
 
 def test_sqrt_imbalance_weight_is_derived_from_train_labels() -> None:
     y = pd.Series([0] * 99 + [1])
-    assert resolve_scale_pos_weight("sqrt_imbalance", y) == pytest.approx(
-        np.sqrt(99)
-    )
+    assert resolve_scale_pos_weight("sqrt_imbalance", y) == pytest.approx(np.sqrt(99))

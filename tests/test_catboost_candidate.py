@@ -6,7 +6,6 @@ import numpy as np
 import pandas as pd
 import pytest
 
-
 pytest.importorskip("catboost")
 
 from purchase_propensity.experiments.run_catboost import (
@@ -16,7 +15,6 @@ from purchase_propensity.experiments.run_catboost import (
     sorted_inputs,
 )
 from purchase_propensity.features.preprocessing import ModelInputs
-
 
 CONFIG = Path("configs/phase3_catboost.yaml")
 

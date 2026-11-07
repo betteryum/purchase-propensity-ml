@@ -5,7 +5,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pytest
 import yaml
 
 from purchase_propensity.experiments.calibration import (
@@ -17,7 +16,6 @@ from purchase_propensity.experiments.calibration import (
 )
 from purchase_propensity.experiments.run_calibration import main as run_main
 from purchase_propensity.experiments.validate_calibration import passes_adoption
-
 
 CONFIG = Path("configs/phase3_calibration.yaml")
 
@@ -44,9 +42,7 @@ def test_temporal_calibration_split_is_ordered_disjoint_and_purged() -> None:
             "cutoff_date": np.repeat(cutoffs, 2),
         }
     )
-    split = temporal_calibration_split(
-        metadata, calibration_cutoffs=4, purge_cutoffs=1
-    )
+    split = temporal_calibration_split(metadata, calibration_cutoffs=4, purge_cutoffs=1)
     assert len(split.fit_cutoffs) == 5
     assert len(split.purge_cutoffs) == 1
     assert len(split.calibration_cutoffs) == 4
@@ -67,9 +63,7 @@ def test_sigmoid_calibrator_is_finite_bounded_and_monotone() -> None:
 def test_isotonic_calibrator_is_finite_bounded_and_monotone() -> None:
     probability = np.linspace(0.001, 0.999, 200)
     target = (probability + 0.08 * np.sin(probability * 20) > 0.55).astype("int8")
-    calibrated = (
-        IsotonicCalibrator().fit(probability, target).predict(probability)
-    )
+    calibrated = IsotonicCalibrator().fit(probability, target).predict(probability)
     assert np.isfinite(calibrated).all()
     assert ((0.0 <= calibrated) & (calibrated <= 1.0)).all()
     assert np.all(np.diff(calibrated) >= 0.0)

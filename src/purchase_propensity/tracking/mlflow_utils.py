@@ -10,7 +10,6 @@ from typing import Any
 import mlflow
 from mlflow import MlflowClient
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_EXPERIMENT = "purchase-propensity-phase3-validation"
 DEFAULT_MLFLOW_DIR = ROOT / ".mlflow"
@@ -133,15 +132,15 @@ def validate_scorecard(payload: dict[str, Any]) -> None:
             "Scorecard model set does not match the three approved baselines."
         )
     row_counts = {
-        result["probability"]["validation_rows"]
-        for result in models.values()
+        result["probability"]["validation_rows"] for result in models.values()
     }
     positive_counts = {
-        result["probability"]["validation_positives"]
-        for result in models.values()
+        result["probability"]["validation_positives"] for result in models.values()
     }
     if row_counts != {205112} or positive_counts != {403}:
-        raise ValueError("Baseline runs are not aligned to the approved validation set.")
+        raise ValueError(
+            "Baseline runs are not aligned to the approved validation set."
+        )
 
 
 def _fraction_label(top_percent: float) -> str:
@@ -187,15 +186,9 @@ def build_run_metrics(result: dict[str, Any]) -> dict[str, float]:
         macro = fraction["macro"]
         metrics.update(
             {
-                f"validation_precision_at_{label}": micro[
-                    "deterministic_precision"
-                ],
-                f"validation_recall_at_{label}": micro[
-                    "deterministic_recall"
-                ],
-                f"validation_lift_at_{label}": micro[
-                    "deterministic_lift"
-                ],
+                f"validation_precision_at_{label}": micro["deterministic_precision"],
+                f"validation_recall_at_{label}": micro["deterministic_recall"],
+                f"validation_lift_at_{label}": micro["deterministic_lift"],
                 f"validation_expected_precision_at_{label}": micro[
                     "tie_aware_expected_precision"
                 ],
@@ -205,12 +198,8 @@ def build_run_metrics(result: dict[str, Any]) -> dict[str, float]:
                 f"validation_expected_lift_at_{label}": micro[
                     "tie_aware_expected_lift"
                 ],
-                f"validation_selected_count_at_{label}": micro[
-                    "selected_count"
-                ],
-                f"macro_expected_lift_at_{label}": macro[
-                    "tie_aware_expected_lift"
-                ],
+                f"validation_selected_count_at_{label}": micro["selected_count"],
+                f"macro_expected_lift_at_{label}": macro["tie_aware_expected_lift"],
             }
         )
         weekly_lifts = [

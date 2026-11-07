@@ -14,7 +14,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     configure_tracking,
 )
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DECISION = ROOT / "reports" / "metrics" / "calibration_decision.json"
 
@@ -66,8 +65,7 @@ def passes_adoption(
         <= raw["log_loss"]
         * (1.0 - float(rule["minimum_relative_log_loss_improvement"])),
         "ece": calibrated["ece"]
-        <= raw["ece"]
-        * (1.0 - float(rule["minimum_relative_ece_improvement"])),
+        <= raw["ece"] * (1.0 - float(rule["minimum_relative_ece_improvement"])),
         "brier": calibrated["brier"]
         <= raw["brier"] + float(rule["maximum_brier_increase"]),
         "average_precision": calibrated["average_precision"]
@@ -75,8 +73,7 @@ def passes_adoption(
         "lift_at_1pct": calibrated["lift_at_1pct"]
         >= raw["lift_at_1pct"] - float(rule["maximum_lift_at_1pct_drop"]),
         "weekly_min_lift": calibrated["weekly_min_lift"]
-        >= raw["weekly_min_lift"]
-        - float(rule["maximum_weekly_min_lift_drop"]),
+        >= raw["weekly_min_lift"] - float(rule["maximum_weekly_min_lift_drop"]),
     }
     return all(checks.values()), checks
 
@@ -168,8 +165,13 @@ def main() -> None:
                 f"Stale source model link: {name}.",
             )
             _require(int(metrics["validation_rows"]) == 205112, f"Wrong rows: {name}.")
-            _require(int(metrics["validation_positives"]) == 403, f"Wrong positives: {name}.")
-            _require(metrics["calibration_positives"] >= 100, f"Too few calibration positives: {name}.")
+            _require(
+                int(metrics["validation_positives"]) == 403, f"Wrong positives: {name}."
+            )
+            _require(
+                metrics["calibration_positives"] >= 100,
+                f"Too few calibration positives: {name}.",
+            )
             calibrator_artifacts = client.list_artifacts(
                 run.info.run_id, path="calibrator"
             )
@@ -203,9 +205,7 @@ def main() -> None:
                 )
 
             calibrated, raw = run_values(run)
-            adopted, checks = passes_adoption(
-                calibrated, raw, config["adoption_rule"]
-            )
+            adopted, checks = passes_adoption(calibrated, raw, config["adoption_rule"])
             row = {
                 "model_name": name,
                 "base_model_name": base,

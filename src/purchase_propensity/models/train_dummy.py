@@ -21,7 +21,6 @@ from purchase_propensity.evaluation.classification import (
 )
 from purchase_propensity.features.contract import load_feature_contract
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_METRICS = ROOT / "reports" / "metrics" / "dummy_prior_validation.json"
@@ -116,7 +115,7 @@ def main() -> None:
         "fit_split": "train",
         "evaluation_split": "validation",
         "test_accessed": False,
-        "train_rows": int(len(train)),
+        "train_rows": len(train),
         "train_positives": int(train[contract.target].sum()),
         "train_positive_rate": float(train[contract.target].mean()),
         **metrics,

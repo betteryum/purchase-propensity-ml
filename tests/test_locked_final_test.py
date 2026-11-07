@@ -7,8 +7,11 @@ from pathlib import Path
 import pytest
 import yaml
 
-from purchase_propensity.evaluation.run_locked_final_test import claim_once, degradation, main
-
+from purchase_propensity.evaluation.run_locked_final_test import (
+    claim_once,
+    degradation,
+    main,
+)
 
 CONFIG = Path("configs/phase3_final_test.yaml")
 
@@ -19,9 +22,17 @@ def config() -> dict:
 
 def test_protocol_freezes_exact_model_and_disallows_refit() -> None:
     protocol = config()
-    assert protocol["frozen_model"]["source_run_id"] == "85a0150d05bf4961a892b1379bdc88b0"
-    assert protocol["frozen_model"]["selection_decision_run_id"] == "6975f1898cd94aeaae9b142b3defc623"
-    assert protocol["frozen_model"]["evaluation_mode"] == "frozen_train_only_artifact_no_refit"
+    assert (
+        protocol["frozen_model"]["source_run_id"] == "85a0150d05bf4961a892b1379bdc88b0"
+    )
+    assert (
+        protocol["frozen_model"]["selection_decision_run_id"]
+        == "6975f1898cd94aeaae9b142b3defc623"
+    )
+    assert (
+        protocol["frozen_model"]["evaluation_mode"]
+        == "frozen_train_only_artifact_no_refit"
+    )
     assert protocol["reporting"]["post_test_tuning_allowed"] is False
 
 
@@ -61,7 +72,7 @@ def test_runner_never_refits_or_loads_train_validation() -> None:
     assert 'expected_split="test"' in source
     assert 'expected_split="train"' not in source
     assert 'expected_split="validation"' not in source
-    assert 'mlflow.log_artifact(str(args.receipt)' in source
+    assert "mlflow.log_artifact(str(args.receipt)" in source
 
 
 def test_expected_test_contract_is_frozen() -> None:

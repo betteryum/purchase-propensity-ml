@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import math
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 import numpy as np
 import pandas as pd
-
 
 DEFAULT_TOP_FRACTIONS = (0.001, 0.005, 0.01, 0.05, 0.10)
 
@@ -57,16 +57,12 @@ def evaluate_cutoff_at_fraction(
     above = work[work["score"] > boundary_score]
     tied = work[work["score"] == boundary_score]
     slots_from_tie = selected_count - len(above)
-    expected_tp = float(
-        above["target"].sum() + slots_from_tie * tied["target"].mean()
-    )
+    expected_tp = float(above["target"].sum() + slots_from_tie * tied["target"].mean())
 
     deterministic_precision = deterministic_tp / selected_count
     expected_precision = expected_tp / selected_count
     return {
-        "cutoff_date": pd.Timestamp(work["cutoff_date"].iloc[0])
-        .date()
-        .isoformat(),
+        "cutoff_date": pd.Timestamp(work["cutoff_date"].iloc[0]).date().isoformat(),
         "rows": int(rows),
         "positives": positives,
         "prevalence": float(prevalence),
@@ -74,14 +70,12 @@ def evaluate_cutoff_at_fraction(
         "top_percent": float(top_fraction * 100),
         "selected_count": int(selected_count),
         "boundary_score": boundary_score,
-        "boundary_tie_count": int(len(tied)),
+        "boundary_tie_count": len(tied),
         "selected_from_boundary_tie": int(slots_from_tie),
         "deterministic_true_positives": deterministic_tp,
         "deterministic_precision": float(deterministic_precision),
         "deterministic_recall": _safe_ratio(deterministic_tp, positives),
-        "deterministic_lift": _safe_ratio(
-            deterministic_precision, prevalence
-        ),
+        "deterministic_lift": _safe_ratio(deterministic_precision, prevalence),
         "tie_aware_expected_true_positives": expected_tp,
         "tie_aware_expected_precision": expected_precision,
         "tie_aware_expected_recall": _safe_ratio(expected_tp, positives),
@@ -133,18 +127,11 @@ def evaluate_ranking_scores(
         total_rows = int(weekly_frame["rows"].sum())
         total_positives = int(weekly_frame["positives"].sum())
         total_selected = int(weekly_frame["selected_count"].sum())
-        deterministic_tp = int(
-            weekly_frame["deterministic_true_positives"].sum()
-        )
-        expected_tp = float(
-            weekly_frame["tie_aware_expected_true_positives"].sum()
-        )
+        deterministic_tp = int(weekly_frame["deterministic_true_positives"].sum())
+        expected_tp = float(weekly_frame["tie_aware_expected_true_positives"].sum())
         prevalence = total_positives / total_rows
         random_baseline_tp = float(
-            (
-                weekly_frame["selected_count"]
-                * weekly_frame["prevalence"]
-            ).sum()
+            (weekly_frame["selected_count"] * weekly_frame["prevalence"]).sum()
         )
         selection_weighted_prevalence = random_baseline_tp / total_selected
         deterministic_precision = deterministic_tp / total_selected
@@ -159,12 +146,8 @@ def evaluate_ranking_scores(
                     "positives": total_positives,
                     "selected_count": total_selected,
                     "prevalence": prevalence,
-                    "selection_weighted_prevalence": (
-                        selection_weighted_prevalence
-                    ),
-                    "random_baseline_expected_true_positives": (
-                        random_baseline_tp
-                    ),
+                    "selection_weighted_prevalence": (selection_weighted_prevalence),
+                    "random_baseline_expected_true_positives": (random_baseline_tp),
                     "deterministic_true_positives": deterministic_tp,
                     "deterministic_precision": deterministic_precision,
                     "deterministic_recall": _safe_ratio(
@@ -207,4 +190,3 @@ def evaluate_ranking_scores(
         ),
         "fractions": results,
     }
-

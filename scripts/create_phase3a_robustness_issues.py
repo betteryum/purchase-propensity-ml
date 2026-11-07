@@ -4,7 +4,6 @@ import json
 import subprocess
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 MILESTONE = "Phase 3A — Robustness & Uncertainty Audit"
 DESCRIPTION = (
@@ -47,9 +46,7 @@ def api_json(endpoint: str, *arguments: str) -> object:
 
 
 def ensure_milestone(repository: str) -> int:
-    milestones = api_json(
-        f"repos/{repository}/milestones?state=all&per_page=100"
-    )
+    milestones = api_json(f"repos/{repository}/milestones?state=all&per_page=100")
     matches = [row for row in milestones if row["title"] == MILESTONE]
     if len(matches) > 1:
         raise RuntimeError(f"Multiple milestones named {MILESTONE!r}.")

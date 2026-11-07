@@ -6,7 +6,6 @@ import numpy as np
 import pandas as pd
 import pytest
 
-
 pytest.importorskip("lightgbm")
 
 from purchase_propensity.features.contract import load_feature_contract
@@ -15,7 +14,6 @@ from purchase_propensity.models.train_lightgbm import (
     build_lightgbm_pipeline,
     feature_importance_table,
 )
-
 
 CONTRACT_PATH = Path("configs/feature_contract.yaml")
 
@@ -27,8 +25,7 @@ def make_frame(rows: int = 200) -> pd.DataFrame:
     data: dict[str, object] = {
         "visitor_id": [f"visitor-{i}" for i in range(rows)],
         "cutoff_date": pd.to_datetime(
-            ["2017-05-15"] * (rows // 2)
-            + ["2017-05-22"] * (rows - rows // 2)
+            ["2017-05-15"] * (rows // 2) + ["2017-05-22"] * (rows - rows // 2)
         ),
         "data_split": ["train"] * rows,
         "future_purchase_14d": target,

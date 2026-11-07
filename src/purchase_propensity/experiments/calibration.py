@@ -69,9 +69,7 @@ def subset_inputs(inputs: ModelInputs, indices: np.ndarray) -> ModelInputs:
 
 def lightgbm_margin(pipeline: object, X: pd.DataFrame) -> np.ndarray:
     transformed = pipeline.named_steps["preprocessor"].transform(X)
-    margin = pipeline.named_steps["classifier"].predict(
-        transformed, raw_score=True
-    )
+    margin = pipeline.named_steps["classifier"].predict(transformed, raw_score=True)
     return np.asarray(margin, dtype="float64")
 
 
@@ -79,7 +77,7 @@ def lightgbm_margin(pipeline: object, X: pd.DataFrame) -> np.ndarray:
 class SigmoidCalibrator:
     model: LogisticRegression | None = None
 
-    def fit(self, margin: np.ndarray, y: pd.Series | np.ndarray) -> "SigmoidCalibrator":
+    def fit(self, margin: np.ndarray, y: pd.Series | np.ndarray) -> SigmoidCalibrator:
         self.model = LogisticRegression(
             solver="lbfgs",
             C=np.inf,
@@ -101,7 +99,7 @@ class IsotonicCalibrator:
 
     def fit(
         self, probability: np.ndarray, y: pd.Series | np.ndarray
-    ) -> "IsotonicCalibrator":
+    ) -> IsotonicCalibrator:
         self.model = IsotonicRegression(
             y_min=0.0,
             y_max=1.0,
@@ -157,8 +155,5 @@ def calibration_diagnostics(table: pd.DataFrame) -> dict[str, float]:
         "expected_calibration_error": float(
             (table["rows"] * table["absolute_calibration_error"]).sum() / total
         ),
-        "maximum_calibration_error": float(
-            table["absolute_calibration_error"].max()
-        ),
+        "maximum_calibration_error": float(table["absolute_calibration_error"].max()),
     }
-

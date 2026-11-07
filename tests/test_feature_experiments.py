@@ -87,9 +87,7 @@ def test_specs_keep_zero_variance_drop_in_every_variant() -> None:
         "rare_category_min_frequency": 500,
         "feature_groups": {"activity": ["hits_30d"]},
     }
-    specs = experiment_specs(
-        stage="all", zero_variance=["constant"], config=config
-    )
+    specs = experiment_specs(stage="all", zero_variance=["constant"], config=config)
     assert specs
     assert all("constant" in spec.dropped_features for spec in specs)
     rare = next(spec for spec in specs if spec.family == "rare_category")

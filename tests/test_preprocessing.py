@@ -14,7 +14,6 @@ from purchase_propensity.features.preprocessing import (
     split_model_inputs,
 )
 
-
 CONTRACT_PATH = Path("configs/feature_contract.yaml")
 
 

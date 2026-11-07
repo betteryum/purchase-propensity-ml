@@ -11,13 +11,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
 import yaml
 
 from purchase_propensity.data.local_snapshot import DEFAULT_MANIFEST, load_local_split
 from purchase_propensity.features.contract import FeatureContract, load_feature_contract
 from purchase_propensity.tracking.mlflow_utils import git_metadata
-
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
@@ -39,9 +37,7 @@ def modeling_contract(
     return replace(
         contract,
         numeric_features=tuple(
-            feature
-            for feature in contract.numeric_features
-            if feature not in dropped
+            feature for feature in contract.numeric_features if feature not in dropped
         ),
         categorical_features=tuple(
             feature
@@ -66,8 +62,12 @@ def write_json(path: Path, value: Any) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Prepare private Kaggle GPU assets.")
     parser.add_argument("--kaggle-username", required=True)
-    parser.add_argument("--dataset-slug", default="purchase-propensity-ft-transformer-v1")
-    parser.add_argument("--kernel-slug", default="purchase-propensity-ft-transformer-gpu")
+    parser.add_argument(
+        "--dataset-slug", default="purchase-propensity-ft-transformer-v1"
+    )
+    parser.add_argument(
+        "--kernel-slug", default="purchase-propensity-ft-transformer-gpu"
+    )
     parser.add_argument("--contract", type=Path, default=DEFAULT_CONTRACT)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
@@ -81,13 +81,18 @@ def main() -> None:
     args = parse_args()
     git = git_metadata()
     if git["git.dirty"] != "false":
-        raise RuntimeError("Commit and clean the Git worktree before packaging Kaggle assets.")
+        raise RuntimeError(
+            "Commit and clean the Git worktree before packaging Kaggle assets."
+        )
     contract = load_feature_contract(args.contract)
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     model_contract = modeling_contract(
         contract, list(config["representation"]["drop_features"])
     )
-    if len(model_contract.numeric_features) != 18 or len(model_contract.categorical_features) != 6:
+    if (
+        len(model_contract.numeric_features) != 18
+        or len(model_contract.categorical_features) != 6
+    ):
         raise ValueError("Unexpected FT-Transformer feature counts.")
     args.data_root.mkdir(parents=True, exist_ok=True)
     args.kernel_root.mkdir(parents=True, exist_ok=True)
@@ -104,7 +109,7 @@ def main() -> None:
         frame.to_parquet(output, index=False, compression="zstd")
         files[split] = {
             "path": output.name,
-            "rows": int(len(frame)),
+            "rows": len(frame),
             "positives": int(frame[model_contract.target].sum()),
             "bytes": output.stat().st_size,
             "sha256": sha256(output),
@@ -149,7 +154,9 @@ def main() -> None:
         )
     wheels = list(args.data_root.glob("rtdl_revisiting_models-0.0.2-*.whl"))
     if len(wheels) != 1:
-        raise RuntimeError("Expected exactly one pinned RTDL wheel in the data package.")
+        raise RuntimeError(
+            "Expected exactly one pinned RTDL wheel in the data package."
+        )
     dataset_ref = f"{args.kaggle_username}/{args.dataset_slug}"
     kernel_ref = f"{args.kaggle_username}/{args.kernel_slug}"
     dataset_metadata = {

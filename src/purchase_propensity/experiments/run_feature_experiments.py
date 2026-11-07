@@ -6,10 +6,11 @@ import hashlib
 import json
 import tempfile
 import time
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 import joblib
 import mlflow
@@ -35,7 +36,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     configure_tracking,
     git_metadata,
 )
-
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
@@ -105,9 +105,7 @@ def experiment_specs(
             ExperimentSpec(
                 name="logistic_without_time_on_site",
                 family="time_on_site",
-                dropped_features=tuple(
-                    sorted({*zero, "time_on_site_seconds_30d"})
-                ),
+                dropped_features=tuple(sorted({*zero, "time_on_site_seconds_30d"})),
             )
         )
     if stage in {"all", "rare-category"}:
@@ -116,9 +114,7 @@ def experiment_specs(
                 name="logistic_rare_categories",
                 family="rare_category",
                 dropped_features=zero,
-                categorical_min_frequency=int(
-                    config["rare_category_min_frequency"]
-                ),
+                categorical_min_frequency=int(config["rare_category_min_frequency"]),
             )
         )
     if stage in {"all", "feature-ablation"}:
@@ -192,9 +188,7 @@ def positive_scores(pipeline: Pipeline, X: Any) -> np.ndarray:
     return pipeline.predict_proba(X)[:, positive_index]
 
 
-def evaluate(
-    pipeline: Pipeline, validation_inputs: Any
-) -> dict[str, Any]:
+def evaluate(pipeline: Pipeline, validation_inputs: Any) -> dict[str, Any]:
     started = time.perf_counter()
     scores = positive_scores(pipeline, validation_inputs.X)
     scoring_seconds = time.perf_counter() - started
@@ -214,9 +208,7 @@ def evaluate(
 
 def lift_at_one_percent(result: dict[str, Any]) -> float:
     row = next(
-        item
-        for item in result["ranking"]["fractions"]
-        if item["top_percent"] == 1.0
+        item for item in result["ranking"]["fractions"] if item["top_percent"] == 1.0
     )
     return float(row["micro"]["tie_aware_expected_lift"])
 
@@ -277,7 +269,10 @@ def main() -> None:
 
     print("Loading complete train and validation splits ...")
     train = load_local_split(
-        "train", contract, columns=contract.download_columns, manifest_path=args.manifest
+        "train",
+        contract,
+        columns=contract.download_columns,
+        manifest_path=args.manifest,
     )
     validation = load_local_split(
         "validation",
@@ -410,8 +405,8 @@ def main() -> None:
                 mlflow.log_artifact(str(model_path), artifact_path="model")
             run_id = run.info.run_id
         print(
-            f"{spec.name}: AP={ap:.6f} ({ap-baseline_ap:+.6f}), "
-            f"Lift@1%={lift:.3f} ({lift-baseline_lift:+.3f})"
+            f"{spec.name}: AP={ap:.6f} ({ap - baseline_ap:+.6f}), "
+            f"Lift@1%={lift:.3f} ({lift - baseline_lift:+.3f})"
         )
         registry.append(
             {

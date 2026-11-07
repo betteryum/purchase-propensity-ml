@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 import pandas as pd
 
 from purchase_propensity.features.contract import FeatureContract
-
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_MANIFEST = ROOT / "data" / "manifests" / "modeling_v1.json"
@@ -47,11 +47,7 @@ def records_for_split(
         raise ValueError(f"Split is not approved for local modeling: {split}")
 
     records = sorted(
-        (
-            item
-            for item in manifest.get("files", [])
-            if item.get("split") == split
-        ),
+        (item for item in manifest.get("files", []) if item.get("split") == split),
         key=lambda item: item["cutoff_date"],
     )
     if not records:

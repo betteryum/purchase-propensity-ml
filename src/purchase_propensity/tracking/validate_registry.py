@@ -8,7 +8,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     configure_tracking,
 )
 
-
 EXPECTED_MODELS = {
     "dummy_prior",
     "logistic_baseline",
@@ -109,8 +108,7 @@ def main() -> None:
         missing_parameters = REQUIRED_PARAMETERS - set(run.data.params)
         if missing_parameters:
             raise AssertionError(
-                f"{model_name} is missing parameters: "
-                f"{sorted(missing_parameters)}"
+                f"{model_name} is missing parameters: {sorted(missing_parameters)}"
             )
         for metric_name, expected in EXPECTED_RESULTS[model_name].items():
             actual = run.data.metrics[metric_name]
@@ -136,12 +134,14 @@ def main() -> None:
             )
         print(
             model_name,
-            "run_id=", run.info.run_id,
-            "AP=", round(run.data.metrics["validation_average_precision"], 6),
-            "Lift@1%=", round(
-                run.data.metrics["validation_expected_lift_at_1pct"], 3
-            ),
-            "git.dirty=", run.data.tags.get("git.dirty"),
+            "run_id=",
+            run.info.run_id,
+            "AP=",
+            round(run.data.metrics["validation_average_precision"], 6),
+            "Lift@1%=",
+            round(run.data.metrics["validation_expected_lift_at_1pct"], 3),
+            "git.dirty=",
+            run.data.tags.get("git.dirty"),
         )
 
     print("MLflow baseline registry acceptance checks passed")

@@ -33,15 +33,10 @@ from purchase_propensity.features.preprocessing import (
     split_model_inputs,
 )
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
-DEFAULT_DUMMY_METRICS = (
-    ROOT / "reports" / "metrics" / "dummy_prior_validation.json"
-)
-DEFAULT_METRICS = (
-    ROOT / "reports" / "metrics" / "logistic_baseline_validation.json"
-)
+DEFAULT_DUMMY_METRICS = ROOT / "reports" / "metrics" / "dummy_prior_validation.json"
+DEFAULT_METRICS = ROOT / "reports" / "metrics" / "logistic_baseline_validation.json"
 DEFAULT_COEFFICIENTS = (
     ROOT / "reports" / "model_diagnostics" / "logistic_baseline_coefficients.csv"
 )
@@ -222,12 +217,8 @@ def main() -> None:
         "average_precision_ratio": float(
             metrics["average_precision"] / dummy["average_precision"]
         ),
-        "roc_auc_absolute_change": float(
-            metrics["roc_auc"] - dummy["roc_auc"]
-        ),
-        "log_loss_absolute_change": float(
-            metrics["log_loss"] - dummy["log_loss"]
-        ),
+        "roc_auc_absolute_change": float(metrics["roc_auc"] - dummy["roc_auc"]),
+        "log_loss_absolute_change": float(metrics["log_loss"] - dummy["log_loss"]),
         "brier_score_absolute_change": float(
             metrics["brier_score"] - dummy["brier_score"]
         ),
@@ -259,9 +250,7 @@ def main() -> None:
         "fit_seconds": float(fit_seconds),
         "validation_predict_seconds": float(predict_seconds),
         "raw_feature_count": len(contract.model_features),
-        "transformed_feature_count": int(
-            len(preprocessor.get_feature_names_out())
-        ),
+        "transformed_feature_count": len(preprocessor.get_feature_names_out()),
         "intercept": float(classifier.intercept_[0]),
         "coefficient_count": int(classifier.coef_.size),
         "nonzero_coefficient_count": int(np.count_nonzero(classifier.coef_)),
@@ -298,10 +287,7 @@ def main() -> None:
     print(f"ROC AUC: {metrics['roc_auc']:.10f}")
     print(f"Log loss: {metrics['log_loss']:.10f}")
     print(f"Brier score: {metrics['brier_score']:.10f}")
-    print(
-        "AP ratio vs Dummy: "
-        f"{comparison['average_precision_ratio']:.4f}x"
-    )
+    print(f"AP ratio vs Dummy: {comparison['average_precision_ratio']:.4f}x")
     print(f"Metrics: {args.metrics_output}")
     print(f"Coefficients: {args.coefficients_output}")
     print(f"Model pipeline: {args.model_output}")

@@ -14,7 +14,10 @@ import pandas as pd
 import yaml
 
 from purchase_propensity.evaluation.classification import evaluate_probability_scores
-from purchase_propensity.evaluation.ranking import DEFAULT_TOP_FRACTIONS, evaluate_ranking_scores
+from purchase_propensity.evaluation.ranking import (
+    DEFAULT_TOP_FRACTIONS,
+    evaluate_ranking_scores,
+)
 from purchase_propensity.gpu.register_kaggle_run import extract_evidence, require
 from purchase_propensity.tracking.mlflow_utils import (
     DEFAULT_EXPERIMENT,
@@ -23,7 +26,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     file_sha256,
     git_metadata,
 )
-
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_REGISTRY = ROOT / "reports" / "metrics" / "deep_sensitivity_registry.json"
@@ -51,7 +53,9 @@ def verify_bundle(
         "remote_refs.json",
     }
     actual = {path.name for path in root.iterdir() if path.is_file()}
-    require(required <= actual, f"Evidence bundle is missing: {sorted(required - actual)}")
+    require(
+        required <= actual, f"Evidence bundle is missing: {sorted(required - actual)}"
+    )
     run_manifest = json.loads((root / "run_manifest.json").read_text())
     input_manifest = json.loads((root / "input_manifest.json").read_text())
     config = yaml.safe_load((root / "phase3_deep_sensitivity.yaml").read_text())
@@ -60,8 +64,13 @@ def verify_bundle(
     require(run_manifest["execution_platform"] == "kaggle", "Wrong platform.")
     require(run_manifest["gpu_available"] is True, "Remote run did not use GPU.")
     require(input_manifest["test_included"] is False, "Kaggle input included test.")
-    require(set(input_manifest["files"]) == {"train", "validation"}, "Unexpected splits.")
-    require(set(run_manifest["candidate_ids"]) == EXPECTED_CANDIDATES, "Candidate set mismatch.")
+    require(
+        set(input_manifest["files"]) == {"train", "validation"}, "Unexpected splits."
+    )
+    require(
+        set(run_manifest["candidate_ids"]) == EXPECTED_CANDIDATES,
+        "Candidate set mismatch.",
+    )
     require(
         {item["candidate_id"] for item in config["candidates"]} == EXPECTED_CANDIDATES,
         "Config candidate set mismatch.",
@@ -81,18 +90,33 @@ def verify_bundle(
             "model_state.pt",
             "validation_predictions.parquet",
         ]:
-            require((candidate_root / filename).is_file(), f"Missing {candidate_id}/{filename}")
+            require(
+                (candidate_root / filename).is_file(),
+                f"Missing {candidate_id}/{filename}",
+            )
         remote_metrics = json.loads((candidate_root / "metrics.json").read_text())
         predictions = pd.read_parquet(candidate_root / "validation_predictions.parquet")
-        require(set(predictions["data_split"].unique()) == {"validation"}, "Not validation-only.")
+        require(
+            set(predictions["data_split"].unique()) == {"validation"},
+            "Not validation-only.",
+        )
         require(len(predictions) == 205112, f"Row mismatch: {candidate_id}")
-        require(int(predictions["target"].sum()) == 403, f"Positive mismatch: {candidate_id}")
+        require(
+            int(predictions["target"].sum()) == 403,
+            f"Positive mismatch: {candidate_id}",
+        )
         require(
             not predictions.duplicated(["visitor_id", "cutoff_date"]).any(),
             f"Duplicate visitor-cutoffs: {candidate_id}",
         )
-        require(np.isfinite(predictions["score"]).all(), f"Non-finite scores: {candidate_id}")
-        require(predictions["score"].between(0, 1).all(), f"Invalid probabilities: {candidate_id}")
+        require(
+            np.isfinite(predictions["score"]).all(),
+            f"Non-finite scores: {candidate_id}",
+        )
+        require(
+            predictions["score"].between(0, 1).all(),
+            f"Invalid probabilities: {candidate_id}",
+        )
 
         metadata = predictions[["visitor_id", "cutoff_date", "data_split"]]
         target = predictions["target"].astype("int8")
@@ -147,7 +171,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         extract_evidence(args.evidence, root)
-        run_manifest, config, candidates = verify_bundle(root)
+        run_manifest, _config, candidates = verify_bundle(root)
         require(
             git["git.commit"] == run_manifest["git_commit"],
             "Local HEAD does not match the Kaggle source commit.",
@@ -211,7 +235,11 @@ def main() -> None:
                 run_id = current[0].info.run_id
                 print(f"Keeping existing run {candidate_id}: {run_id}")
                 registry_rows.append(
-                    {"candidate_id": candidate_id, "run_id": run_id, "status": "existing"}
+                    {
+                        "candidate_id": candidate_id,
+                        "run_id": run_id,
+                        "status": "existing",
+                    }
                 )
                 continue
 
@@ -271,9 +299,7 @@ def main() -> None:
             with mlflow.start_run(run_name=candidate_id, tags=tags) as run:
                 mlflow.log_params(parameters)
                 mlflow.log_metrics(metrics)
-                mlflow.log_dict(
-                    result["probability"], "evaluation/probability.json"
-                )
+                mlflow.log_dict(result["probability"], "evaluation/probability.json")
                 mlflow.log_dict(result["ranking"], "evaluation/ranking.json")
                 mlflow.log_dict(spec, "training/candidate_spec.json")
                 mlflow.log_artifact(

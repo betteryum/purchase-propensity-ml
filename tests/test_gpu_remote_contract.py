@@ -13,8 +13,11 @@ def test_remote_bundle_rejects_test_split(tmp_path: Path) -> None:
     root = tmp_path / "bundle"
     root.mkdir()
     for name in [
-        "phase3_ft_transformer.yaml", "preprocessor.json", "training_history.csv",
-        "model_state.pt", "remote_refs.json",
+        "phase3_ft_transformer.yaml",
+        "preprocessor.json",
+        "training_history.csv",
+        "model_state.pt",
+        "remote_refs.json",
     ]:
         (root / name).write_text("placeholder")
     (root / "validation_predictions.parquet").write_text("blocked before read")
@@ -25,8 +28,10 @@ def test_remote_bundle_rejects_test_split(tmp_path: Path) -> None:
     (root / "run_manifest.json").write_text(
         json.dumps(
             {
-                "test_accessed": False, "execution_platform": "kaggle",
-                "gpu_available": True, "artifact_sha256": {},
+                "test_accessed": False,
+                "execution_platform": "kaggle",
+                "gpu_available": True,
+                "artifact_sha256": {},
             }
         )
     )
@@ -34,7 +39,9 @@ def test_remote_bundle_rejects_test_split(tmp_path: Path) -> None:
         verify_bundle(root)
 
 
-def test_evidence_zip_never_contains_raw_train_or_validation_files(tmp_path: Path) -> None:
+def test_evidence_zip_never_contains_raw_train_or_validation_files(
+    tmp_path: Path,
+) -> None:
     archive = tmp_path / "evidence.zip"
     with zipfile.ZipFile(archive, "w") as output:
         output.writestr("validation_predictions.parquet", b"evidence")

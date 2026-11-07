@@ -46,16 +46,12 @@ def validate_downloaded_frame(
     if frame[list(contract.identifier_columns)].isna().any().any():
         raise ValueError("Identifier columns contain missing values.")
 
-    duplicate_count = int(
-        frame.duplicated(list(contract.identifier_columns)).sum()
-    )
+    duplicate_count = int(frame.duplicated(list(contract.identifier_columns)).sum())
     if duplicate_count:
-        raise ValueError(
-            f"Found {duplicate_count} duplicate visitor-cutoff rows."
-        )
+        raise ValueError(f"Found {duplicate_count} duplicate visitor-cutoff rows.")
 
     target_values = set(frame[contract.target].dropna().unique().tolist())
-    if not target_values <= {0, 1, False, True}:
+    if not target_values <= {0, 1}:
         raise ValueError(f"Target is not binary: {sorted(target_values)}")
     if frame[contract.target].isna().any():
         raise ValueError("Target contains missing values.")
@@ -104,7 +100,7 @@ def split_model_inputs(
 def build_linear_preprocessor(
     contract: FeatureContract,
     *,
-    categorical_min_frequency: int | float | None = None,
+    categorical_min_frequency: float | None = None,
 ) -> ColumnTransformer:
     """Build the fixed preprocessing baseline for linear estimators.
 

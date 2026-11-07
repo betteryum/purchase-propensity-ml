@@ -60,22 +60,18 @@ def evaluate_probability_scores(
         by_cutoff.append(
             {
                 "cutoff_date": pd.Timestamp(cutoff).date().isoformat(),
-                "rows": int(len(group)),
+                "rows": len(group),
                 "positives": int(group["target"].sum()),
                 "positive_rate": float(group["target"].mean()),
                 "average_precision": float(
                     average_precision_score(group["target"], group["score"])
                 ),
-                "roc_auc": float(
-                    roc_auc_score(group["target"], group["score"])
-                ),
+                "roc_auc": float(roc_auc_score(group["target"], group["score"])),
                 "log_loss": float(
                     log_loss(group["target"], group["score"], labels=[0, 1])
                 ),
                 "brier_score": float(
-                    brier_score_loss(
-                        group["target"], group["score"], pos_label=1
-                    )
+                    brier_score_loss(group["target"], group["score"], pos_label=1)
                 ),
             }
         )
@@ -83,7 +79,7 @@ def evaluate_probability_scores(
     quantile_levels = [0.0, 0.5, 0.9, 0.99, 0.999, 1.0]
     quantiles = np.quantile(scores, quantile_levels)
     result = {
-        "validation_rows": int(len(target)),
+        "validation_rows": len(target),
         "validation_positives": int(target.sum()),
         "validation_positive_rate": float(target.mean()),
         "unique_score_count": int(np.unique(scores).size),
@@ -111,8 +107,5 @@ def evaluate_probability_scores(
         result["predicted_positive_rate_at_0_5"] = result[
             "predicted_positive_rate_at_threshold"
         ]
-        result["confusion_matrix_at_0_5"] = result[
-            "confusion_matrix_at_threshold"
-        ]
+        result["confusion_matrix_at_0_5"] = result["confusion_matrix_at_threshold"]
     return result
-

@@ -21,23 +21,21 @@ from purchase_propensity.data.observation_windows import (
     sessions_table,
     source_table,
 )
-from purchase_propensity.features.contract import FeatureContract, load_feature_contract
-from purchase_propensity.features.preprocessing import split_model_inputs
-from purchase_propensity.models.train_lightgbm import feature_importance_table
 from purchase_propensity.experiments.run_regularized_lightgbm import (
     evaluate_pipeline,
     fit_full_train,
-    lift_at_one_percent,
     select_tree_count,
     temporal_inner_split,
 )
+from purchase_propensity.features.contract import FeatureContract, load_feature_contract
+from purchase_propensity.features.preprocessing import split_model_inputs
+from purchase_propensity.models.train_lightgbm import feature_importance_table
 from purchase_propensity.tracking.mlflow_utils import (
     DEFAULT_EXPERIMENT,
     build_run_metrics,
     configure_tracking,
     git_metadata,
 )
-
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
@@ -116,9 +114,7 @@ def main() -> None:
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     base = load_feature_contract(args.base_contract)
     windows = (
-        list(config["windows_days"])
-        if args.window == "all"
-        else [int(args.window)]
+        list(config["windows_days"]) if args.window == "all" else [int(args.window)]
     )
     git = git_metadata()
     if git["git.dirty"] != "false":
@@ -155,7 +151,9 @@ def main() -> None:
             run for run in current if run.data.tags.get("record_status") == "current"
         ]
         if len(eligible) > 1:
-            raise ValueError(f"Multiple current runs share fingerprint for {model_name}.")
+            raise ValueError(
+                f"Multiple current runs share fingerprint for {model_name}."
+            )
         if eligible and not args.force:
             run_id = eligible[0].info.run_id
             print(f"Keeping existing {model_name}: {run_id}")
@@ -312,9 +310,7 @@ def main() -> None:
                 joblib.dump(pipeline, model_path)
                 importance.to_csv(importance_path, index=False)
                 mlflow.log_artifact(str(model_path), artifact_path="model")
-                mlflow.log_artifact(
-                    str(importance_path), artifact_path="diagnostics"
-                )
+                mlflow.log_artifact(str(importance_path), artifact_path="diagnostics")
             run_id = run.info.run_id
         print(
             f"{model_name}: trees={selected_trees}, "
@@ -330,9 +326,7 @@ def main() -> None:
                 "status": "created",
                 "selected_tree_count": selected_trees,
                 "average_precision": metrics["validation_average_precision"],
-                "expected_lift_at_1pct": metrics[
-                    "validation_expected_lift_at_1pct"
-                ],
+                "expected_lift_at_1pct": metrics["validation_expected_lift_at_1pct"],
                 "weekly_min_expected_lift_at_1pct": metrics[
                     "weekly_min_expected_lift_at_1pct"
                 ],
@@ -365,4 +359,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

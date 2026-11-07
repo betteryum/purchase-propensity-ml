@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +25,6 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 from torch.utils.data import DataLoader, TensorDataset
-
 
 INPUT_ROOT = Path("/kaggle/input")
 WORK_ROOT = Path("/kaggle/working")
@@ -65,7 +64,7 @@ class TabularPreprocessor:
         self.numeric = numeric
         self.categorical = categorical
 
-    def fit(self, frame: pd.DataFrame) -> "TabularPreprocessor":
+    def fit(self, frame: pd.DataFrame) -> TabularPreprocessor:
         numeric = frame[self.numeric].apply(pd.to_numeric, errors="coerce")
         self.medians = numeric.median().astype(float)
         filled = numeric.fillna(self.medians)
@@ -93,7 +92,9 @@ class TabularPreprocessor:
         categorical = np.empty((len(frame), len(self.categorical)), dtype="int64")
         for index, column in enumerate(self.categorical):
             values = frame[column].astype("string").fillna("__MISSING__").astype(str)
-            categorical[:, index] = values.map(self.vocabularies[column]).fillna(0).to_numpy(dtype="int64")
+            categorical[:, index] = (
+                values.map(self.vocabularies[column]).fillna(0).to_numpy(dtype="int64")
+            )
         return numeric, categorical
 
     def to_dict(self) -> dict[str, Any]:
@@ -120,7 +121,9 @@ def install_model_package() -> str:
     return version("rtdl_revisiting_models")
 
 
-def build_model(config: dict[str, Any], preprocessor: TabularPreprocessor) -> torch.nn.Module:
+def build_model(
+    config: dict[str, Any], preprocessor: TabularPreprocessor
+) -> torch.nn.Module:
     from rtdl_revisiting_models import FTTransformer
 
     architecture = config["architecture"]
@@ -149,7 +152,9 @@ def tensor_loader(
     num_workers: int,
 ) -> DataLoader:
     dataset = TensorDataset(
-        torch.from_numpy(x_num), torch.from_numpy(x_cat), torch.from_numpy(y.astype("float32"))
+        torch.from_numpy(x_num),
+        torch.from_numpy(x_cat),
+        torch.from_numpy(y.astype("float32")),
     )
     generator = torch.Generator().manual_seed(42)
     return DataLoader(
@@ -174,8 +179,12 @@ def predict_scores(
     device: torch.device,
 ) -> np.ndarray:
     loader = tensor_loader(
-        x_num, x_cat, np.zeros(len(x_num), dtype="float32"),
-        batch_size=batch_size, shuffle=False, num_workers=num_workers,
+        x_num,
+        x_cat,
+        np.zeros(len(x_num), dtype="float32"),
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
     )
     model.eval()
     output = []
@@ -202,8 +211,11 @@ def train_epochs(
     training = config["training"]
     inner = config["inner_validation"]
     loader = tensor_loader(
-        x_num, x_cat, y,
-        batch_size=int(training["batch_size"]), shuffle=True,
+        x_num,
+        x_cat,
+        y,
+        batch_size=int(training["batch_size"]),
+        shuffle=True,
         num_workers=int(training["num_workers"]),
     )
     optimizer = torch.optim.AdamW(
@@ -242,15 +254,21 @@ def train_epochs(
         if validation is not None:
             val_num, val_cat, val_y = validation
             scores = predict_scores(
-                model, val_num, val_cat,
+                model,
+                val_num,
+                val_cat,
                 batch_size=int(training["inference_batch_size"]),
-                num_workers=int(training["num_workers"]), device=device,
+                num_workers=int(training["num_workers"]),
+                device=device,
             )
             ap = float(average_precision_score(val_y, scores))
             row["inner_validation_average_precision"] = ap
             if ap > best_ap + float(inner["min_delta"]):
                 best_ap, best_epoch, stale = ap, epoch, 0
-                best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+                best_state = {
+                    key: value.detach().cpu().clone()
+                    for key, value in model.state_dict().items()
+                }
             else:
                 stale += 1
         history.append(row)
@@ -277,7 +295,9 @@ def weekly_top_one_percent(frame: pd.DataFrame) -> dict[str, Any]:
     rows = []
     for cutoff, group in frame.groupby("cutoff_date", sort=True):
         work = group.assign(
-            tie=pd.util.hash_pandas_object(group["visitor_id"].astype("string"), index=False).to_numpy()
+            tie=pd.util.hash_pandas_object(
+                group["visitor_id"].astype("string"), index=False
+            ).to_numpy()
         ).sort_values(["score", "tie"], ascending=[False, True], kind="stable")
         selected_count = max(1, math.ceil(len(work) * 0.01))
         selected = work.iloc[:selected_count]
@@ -287,7 +307,8 @@ def weekly_top_one_percent(frame: pd.DataFrame) -> dict[str, Any]:
         rows.append(
             {
                 "cutoff_date": pd.Timestamp(cutoff).date().isoformat(),
-                "rows": int(len(work)), "positives": positives,
+                "rows": len(work),
+                "positives": positives,
                 "selected_count": selected_count,
                 "precision": precision,
                 "recall": float(selected["target"].sum() / positives),
@@ -318,7 +339,9 @@ def main() -> None:
             raise RuntimeError(f"Input hash mismatch: {split}")
     train = pd.read_parquet(input_root / manifest["files"]["train"]["path"])
     validation = pd.read_parquet(input_root / manifest["files"]["validation"]["path"])
-    if set(train["data_split"].unique()) != {"train"} or set(validation["data_split"].unique()) != {"validation"}:
+    if set(train["data_split"].unique()) != {"train"} or set(
+        validation["data_split"].unique()
+    ) != {"validation"}:
         raise RuntimeError("Unexpected split values in Kaggle inputs.")
     numeric = manifest["numeric_features"]
     categorical = manifest["categorical_features"]
@@ -328,9 +351,9 @@ def main() -> None:
     device = torch.device("cuda")
     cutoffs = sorted(pd.to_datetime(train["cutoff_date"]).dt.normalize().unique())
     inner = config["inner_validation"]
-    stop_cutoffs = cutoffs[-int(inner["early_stopping_cutoffs"]):]
+    stop_cutoffs = cutoffs[-int(inner["early_stopping_cutoffs"]) :]
     purge_index = -(int(inner["early_stopping_cutoffs"]) + int(inner["purge_cutoffs"]))
-    purge_cutoffs = cutoffs[purge_index:-int(inner["early_stopping_cutoffs"])]
+    purge_cutoffs = cutoffs[purge_index : -int(inner["early_stopping_cutoffs"])]
     fit_cutoffs = cutoffs[:purge_index]
     train_dates = pd.to_datetime(train["cutoff_date"]).dt.normalize()
     fit_frame = train[train_dates.isin(fit_cutoffs)].reset_index(drop=True)
@@ -342,8 +365,13 @@ def main() -> None:
     stop_y = stop_frame[target].to_numpy(dtype="float32")
     model = build_model(config, inner_preprocessor).to(device)
     selection_history, selected_epochs = train_epochs(
-        model, fit_num, fit_cat, fit_y,
-        epochs=int(inner["max_epochs"]), config=config, device=device,
+        model,
+        fit_num,
+        fit_cat,
+        fit_y,
+        epochs=int(inner["max_epochs"]),
+        config=config,
+        device=device,
         validation=(stop_num, stop_cat, stop_y),
     )
     del model, fit_num, fit_cat, stop_num, stop_cat, fit_frame, stop_frame
@@ -356,13 +384,22 @@ def main() -> None:
     set_seed(seed)
     final_model = build_model(config, full_preprocessor).to(device)
     refit_history, _ = train_epochs(
-        final_model, train_num, train_cat, train_y,
-        epochs=selected_epochs, config=config, device=device, validation=None,
+        final_model,
+        train_num,
+        train_cat,
+        train_y,
+        epochs=selected_epochs,
+        config=config,
+        device=device,
+        validation=None,
     )
     scores = predict_scores(
-        final_model, validation_num, validation_cat,
+        final_model,
+        validation_num,
+        validation_cat,
         batch_size=int(config["training"]["inference_batch_size"]),
-        num_workers=int(config["training"]["num_workers"]), device=device,
+        num_workers=int(config["training"]["num_workers"]),
+        device=device,
     )
     predictions = validation[["visitor_id", "cutoff_date", "data_split", target]].copy()
     predictions = predictions.rename(columns={target: "target"})
@@ -370,7 +407,7 @@ def main() -> None:
     prediction_path = EVIDENCE_ROOT / "validation_predictions.parquet"
     predictions.to_parquet(prediction_path, index=False, compression="zstd")
     metrics = {
-        "validation_rows": int(len(validation_y)),
+        "validation_rows": len(validation_y),
         "validation_positives": int(validation_y.sum()),
         "selected_epochs": int(selected_epochs),
         "temporal_selection": {
@@ -382,12 +419,14 @@ def main() -> None:
             "early_stopping_cutoffs": [
                 pd.Timestamp(value).date().isoformat() for value in stop_cutoffs
             ],
-            "outer_validation_first_cutoff": pd.to_datetime(
-                validation["cutoff_date"]
-            ).min().date().isoformat(),
-            "outer_validation_last_cutoff": pd.to_datetime(
-                validation["cutoff_date"]
-            ).max().date().isoformat(),
+            "outer_validation_first_cutoff": pd.to_datetime(validation["cutoff_date"])
+            .min()
+            .date()
+            .isoformat(),
+            "outer_validation_last_cutoff": pd.to_datetime(validation["cutoff_date"])
+            .max()
+            .date()
+            .isoformat(),
         },
         "probability": probability_metrics(validation_y, scores),
         "top_one_percent": weekly_top_one_percent(predictions),
@@ -401,7 +440,10 @@ def main() -> None:
     model_path = EVIDENCE_ROOT / "model_state.pt"
     torch.save(
         {
-            "state_dict": {key: value.detach().cpu() for key, value in final_model.state_dict().items()},
+            "state_dict": {
+                key: value.detach().cpu()
+                for key, value in final_model.state_dict().items()
+            },
             "architecture": config["architecture"],
             "cardinalities": full_preprocessor.cardinalities,
             "numeric_feature_count": len(numeric),
@@ -409,15 +451,16 @@ def main() -> None:
         model_path,
     )
     shutil.copy2(manifest_path, EVIDENCE_ROOT / "input_manifest.json")
-    shutil.copy2(input_root / "phase3_ft_transformer.yaml", EVIDENCE_ROOT / "phase3_ft_transformer.yaml")
+    shutil.copy2(
+        input_root / "phase3_ft_transformer.yaml",
+        EVIDENCE_ROOT / "phase3_ft_transformer.yaml",
+    )
     shutil.copy2(input_root / "remote_refs.json", EVIDENCE_ROOT / "remote_refs.json")
     artifact_hashes = {
-        path.name: sha256(path)
-        for path in EVIDENCE_ROOT.iterdir()
-        if path.is_file()
+        path.name: sha256(path) for path in EVIDENCE_ROOT.iterdir() if path.is_file()
     }
     run_manifest = {
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "created_at_utc": datetime.now(UTC).isoformat(),
         "model_name": config["model_name"],
         "protocol_version": config["version"],
         "git_commit": manifest["git_commit"],
@@ -434,7 +477,9 @@ def main() -> None:
         "remote_refs": json.loads((input_root / "remote_refs.json").read_text()),
     }
     write_json(EVIDENCE_ROOT / "run_manifest.json", run_manifest)
-    archive = shutil.make_archive(str(WORK_ROOT / "issue53_evidence"), "zip", EVIDENCE_ROOT)
+    archive = shutil.make_archive(
+        str(WORK_ROOT / "issue53_evidence"), "zip", EVIDENCE_ROOT
+    )
     print("Issue #53 Kaggle training completed")
     print(json.dumps(metrics, indent=2))
     print(f"Evidence bundle: {archive}")

@@ -9,8 +9,10 @@ from typing import Any
 
 import yaml
 
-from purchase_propensity.tracking.mlflow_utils import DEFAULT_EXPERIMENT, configure_tracking
-
+from purchase_propensity.tracking.mlflow_utils import (
+    DEFAULT_EXPERIMENT,
+    configure_tracking,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_deep_sensitivity.yaml"
@@ -56,12 +58,17 @@ def row_from_run(run: Any, candidate_id: str) -> dict[str, Any]:
     require(tags.get("test_accessed") == "false", f"Test accessed: {candidate_id}")
     require(tags.get("git.dirty") == "false", f"Dirty Git run: {candidate_id}")
     require(tags.get("gpu_used") == "true", f"GPU missing: {candidate_id}")
-    require(tags.get("execution_platform") == "kaggle", f"Wrong platform: {candidate_id}")
+    require(
+        tags.get("execution_platform") == "kaggle", f"Wrong platform: {candidate_id}"
+    )
     require(int(params["seed"]) in {42, 628, 2026}, f"Unexpected seed: {candidate_id}")
     missing = REQUIRED_METRICS - set(metrics)
     require(not missing, f"Missing metrics for {candidate_id}: {sorted(missing)}")
     require(int(metrics["validation_rows"]) == 205112, f"Row mismatch: {candidate_id}")
-    require(int(metrics["validation_positives"]) == 403, f"Positive mismatch: {candidate_id}")
+    require(
+        int(metrics["validation_positives"]) == 403,
+        f"Positive mismatch: {candidate_id}",
+    )
     return {
         "candidate_id": candidate_id,
         "family": tags["model_family"],
@@ -103,10 +110,15 @@ def main() -> None:
     by_name: dict[str, list[Any]] = {}
     for run in current:
         by_name.setdefault(run.data.tags.get("model_name", ""), []).append(run)
-    require(set(by_name) == EXPECTED_CANDIDATES, "Current Issue #54 candidate set is incomplete.")
+    require(
+        set(by_name) == EXPECTED_CANDIDATES,
+        "Current Issue #54 candidate set is incomplete.",
+    )
     rows = []
     for candidate_id in sorted(EXPECTED_CANDIDATES):
-        require(len(by_name[candidate_id]) == 1, f"Expected one current run: {candidate_id}")
+        require(
+            len(by_name[candidate_id]) == 1, f"Expected one current run: {candidate_id}"
+        )
         rows.append(row_from_run(by_name[candidate_id][0], candidate_id))
 
     issue53 = client.search_runs(
@@ -131,9 +143,14 @@ def main() -> None:
         "run_id": issue53[0].info.run_id,
     }
     reference_rows = [seed42] + [
-        row for row in rows if row["variant"] == "reference" and row["family"] == "ft_transformer"
+        row
+        for row in rows
+        if row["variant"] == "reference" and row["family"] == "ft_transformer"
     ]
-    require({row["seed"] for row in reference_rows} == {42, 628, 2026}, "FT seeds incomplete.")
+    require(
+        {row["seed"] for row in reference_rows} == {42, 628, 2026},
+        "FT seeds incomplete.",
+    )
     gate = config["screening_gate"]
     r4_ap = float(gate["r4_ap"])
     r4_lift = float(gate["r4_lift_at_1pct"])
