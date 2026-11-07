@@ -111,9 +111,7 @@ def test_build_upload_frame_adds_lineage_columns() -> None:
     assert list(result.columns) == PUBLISHED_COLUMNS
     assert len(result) == 3
     assert set(result["scoring_run_id"]) == {"scoring-run"}
-    assert set(result["output_schema_version"]) == {
-        OUTPUT_SCHEMA_VERSION
-    }
+    assert set(result["output_schema_version"]) == {OUTPUT_SCHEMA_VERSION}
     assert isinstance(result["scored_at_utc"].dtype, pd.DatetimeTZDtype)
 
 

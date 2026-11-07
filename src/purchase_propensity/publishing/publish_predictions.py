@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +28,7 @@ from purchase_propensity.tracking.mlflow_utils import (
     configure_tracking,
     git_metadata,
 )
+
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_prediction_table.yaml"
@@ -109,10 +110,21 @@ def query_batch_summary(
     client: bigquery.Client,
     *,
     table_id: str,
+    scored_at_utc: str,
     cutoff_date: str,
     batch_id: str,
     location: str,
 ) -> BatchSummary | None:
+    scored_at = datetime.fromisoformat(scored_at_utc)
+    if scored_at.tzinfo is None:
+        raise ValueError("Scoring timestamp must include a timezone.")
+    scored_start = scored_at.astimezone(UTC).replace(
+        hour=0,
+        minute=0,
+        second=0,
+        microsecond=0,
+    )
+    scored_end = scored_start + timedelta(days=1)
     query = f"""
     SELECT
       COUNT(*) AS row_count,
@@ -130,11 +142,15 @@ def query_batch_summary(
       ARRAY_AGG(DISTINCT output_schema_version ORDER BY output_schema_version)
         AS schema_versions
     FROM `{table_id}`
-    WHERE cutoff_date = @cutoff_date
+    WHERE scored_at_utc >= @scored_start
+      AND scored_at_utc < @scored_end
+      AND cutoff_date = @cutoff_date
       AND batch_id = @batch_id
     """
     job_config = bigquery.QueryJobConfig(
         query_parameters=[
+            bigquery.ScalarQueryParameter("scored_start", "TIMESTAMP", scored_start),
+            bigquery.ScalarQueryParameter("scored_end", "TIMESTAMP", scored_end),
             bigquery.ScalarQueryParameter(
                 "cutoff_date", "DATE", date.fromisoformat(cutoff_date)
             ),
@@ -235,6 +251,7 @@ def main() -> None:
     summary = query_batch_summary(
         client,
         table_id=table_id,
+        scored_at_utc=scoring_receipt["created_at_utc"],
         cutoff_date=scoring_receipt["cutoff_date"],
         batch_id=scoring_receipt["batch_id"],
         location=destination["location"],
@@ -253,7 +270,7 @@ def main() -> None:
 
     load_job_id: str | None = None
     if action == "append":
-        load_job_id = f"phase4_predictions_{scoring_receipt['batch_id']}"
+        load_job_id = f"phase4_predictions_v2_{scoring_receipt['batch_id']}"
         load_config = bigquery.LoadJobConfig(
             schema=prediction_table_schema(),
             write_disposition=bigquery.WriteDisposition.WRITE_APPEND,
@@ -277,6 +294,7 @@ def main() -> None:
     final_summary = query_batch_summary(
         client,
         table_id=table_id,
+        scored_at_utc=scoring_receipt["created_at_utc"],
         cutoff_date=scoring_receipt["cutoff_date"],
         batch_id=scoring_receipt["batch_id"],
         location=destination["location"],
@@ -329,6 +347,7 @@ def main() -> None:
             "publishing_run_id": run.info.run_id,
             "scoring_run_id": scoring_receipt["scoring_run_id"],
             "batch_id": scoring_receipt["batch_id"],
+            "scored_at_utc": scoring_receipt["created_at_utc"],
             "cutoff_date": scoring_receipt["cutoff_date"],
             "table_id": table_id,
             "table_location": destination["location"],

@@ -21,6 +21,7 @@ from purchase_propensity.publishing.publish_predictions import (
 )
 from purchase_propensity.tracking.mlflow_utils import sqlite_tracking_uri
 
+
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_prediction_table.yaml"
 DEFAULT_RECEIPT = ROOT / "reports" / "phase4" / "prediction_table_receipt.json"
@@ -36,9 +37,14 @@ def validate_receipt(receipt: dict[str, Any], config: dict[str, Any]) -> None:
         "cutoff_date": "2016-09-05",
         "table_id": full_table_id(config),
         "table_location": "US",
-        "partition_field": "cutoff_date",
+        "partition_field": "scored_at_utc",
         "require_partition_filter": True,
-        "clustering_fields": ["model_name", "batch_id", "visitor_id"],
+        "clustering_fields": [
+            "cutoff_date",
+            "model_name",
+            "batch_id",
+            "visitor_id",
+        ],
         "published_rows": 59_752,
         "distinct_visitor_cutoffs": 59_752,
         "selected_top_1pct_rows": 598,
@@ -89,6 +95,7 @@ def main() -> None:
     summary = query_batch_summary(
         client,
         table_id=receipt["table_id"],
+        scored_at_utc=receipt["scored_at_utc"],
         cutoff_date=receipt["cutoff_date"],
         batch_id=receipt["batch_id"],
         location=receipt["table_location"],

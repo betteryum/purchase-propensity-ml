@@ -22,8 +22,9 @@ CREATE TABLE IF NOT EXISTS
     output_schema_version STRING NOT NULL
   )
 PARTITION BY
-  cutoff_date
+  DATE(scored_at_utc)
 CLUSTER BY
+  cutoff_date,
   model_name,
   batch_id,
   visitor_id

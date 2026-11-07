@@ -14,9 +14,10 @@ destination:
   table: predictions_v1
   location: US
   schema_version: prediction-output-v1
-  partition_field: cutoff_date
+  partition_field: scored_at_utc
   require_partition_filter: true
   clustering_fields:
+    - cutoff_date
     - model_name
     - batch_id
     - visitor_id

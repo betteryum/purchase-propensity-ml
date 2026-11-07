@@ -16,14 +16,22 @@ It contains no outcomes or future labels.
 The table is:
 
 - explicitly versioned as `predictions_v1`;
-- partitioned by `cutoff_date`;
+- partitioned by `scored_at_utc`;
 - configured to require a partition filter;
 - clustered by `model_name`, `batch_id`, and `visitor_id`;
 - created with an explicit all-required schema;
 - appended through an atomic BigQuery load job.
 
-Partitioning supports time-scoped operations and prevents accidental full-table
-queries. Clustering supports common model, batch, and visitor filters.
+Partitioning supports time-scoped publishing operations and prevents accidental
+full-table queries. `cutoff_date` is the first clustering field, followed by
+model, batch, and visitor identifiers.
+
+The publishing-time partition is intentional for this portfolio environment.
+BigQuery Sandbox enforces a 60-day partition expiration. Partitioning historical
+replay data by the 2016 business cutoff would therefore expire the partition
+immediately. Production data would normally have recent cutoff dates, but using
+`scored_at_utc` keeps the replay contract valid without weakening Sandbox's
+retention policy.
 
 ## Lineage
 
@@ -42,8 +50,8 @@ and MLflow publishing run.
 
 ## Retry behavior
 
-Before loading, the publisher queries the destination by both partition cutoff
-and deterministic batch ID.
+Before loading, the publisher queries the destination by publishing-time
+partition, business cutoff, and deterministic batch ID.
 
 - Missing batch: append through a deterministic load-job ID.
 - Complete matching batch: no-op (`already_present`).
