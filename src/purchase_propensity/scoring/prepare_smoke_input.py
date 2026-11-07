@@ -20,13 +20,14 @@ from purchase_propensity.deployment.artifact import (
     load_unified_artifact,
 )
 from purchase_propensity.features.contract import load_feature_contract
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.scoring.contracts import (
     SMOKE_INPUT_PROTOCOL,
     read_json,
     read_scoring_config,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_scoring.yaml"
 
 

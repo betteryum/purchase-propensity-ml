@@ -14,6 +14,7 @@ from google.api_core.exceptions import Conflict, NotFound
 from google.cloud import bigquery
 
 from purchase_propensity.deployment.artifact import file_sha256
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.publishing.prediction_table import (
     OUTPUT_SCHEMA_VERSION,
     PUBLISHING_PROTOCOL,
@@ -29,7 +30,7 @@ from purchase_propensity.tracking.mlflow_utils import (
     git_metadata,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_prediction_table.yaml"
 
 

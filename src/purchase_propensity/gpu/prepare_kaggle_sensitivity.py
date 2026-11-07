@@ -15,9 +15,10 @@ import yaml
 from purchase_propensity.data.local_snapshot import DEFAULT_MANIFEST, load_local_split
 from purchase_propensity.features.contract import load_feature_contract
 from purchase_propensity.gpu.prepare_kaggle import modeling_contract, sha256, write_json
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import git_metadata
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_deep_sensitivity.yaml"
 DEFAULT_DATA_ROOT = ROOT / "kaggle_upload" / "datasets" / "phase3-ft-transformer-v1"

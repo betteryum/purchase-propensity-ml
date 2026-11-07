@@ -13,9 +13,10 @@ from purchase_propensity.deployment.artifact import (
     ARTIFACT_FORMAT,
     load_unified_artifact,
 )
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import sqlite_tracking_uri
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_RECEIPT = ROOT / "reports" / "phase4" / "artifact_receipt.json"
 
 

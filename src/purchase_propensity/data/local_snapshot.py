@@ -8,8 +8,9 @@ from typing import Any
 import pandas as pd
 
 from purchase_propensity.features.contract import FeatureContract
+from purchase_propensity.project_paths import project_root
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_MANIFEST = ROOT / "data" / "manifests" / "modeling_v1.json"
 
 

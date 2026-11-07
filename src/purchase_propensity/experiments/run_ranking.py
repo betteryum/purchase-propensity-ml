@@ -37,13 +37,14 @@ from purchase_propensity.features.preprocessing import (
     split_model_inputs,
 )
 from purchase_propensity.models.train_lightgbm import feature_importance_table
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import (
     DEFAULT_EXPERIMENT,
     configure_tracking,
     git_metadata,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_ranking.yaml"
 DEFAULT_REGISTRY = ROOT / "reports" / "metrics" / "ranking_registry.json"

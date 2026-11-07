@@ -16,9 +16,10 @@ import mlflow
 import yaml
 
 from purchase_propensity.deployment.artifact import file_sha256
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import configure_tracking, git_metadata
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_reproduction.yaml"
 PROTOCOL = "phase4-clean-environment-v1"
 

@@ -9,6 +9,7 @@ from typing import Any
 from mlflow import MlflowClient
 
 from purchase_propensity.deployment.artifact import file_sha256
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.reproducibility.clean_environment import (
     DEFAULT_CONFIG,
     PROTOCOL,
@@ -16,7 +17,7 @@ from purchase_propensity.reproducibility.clean_environment import (
 )
 from purchase_propensity.tracking.mlflow_utils import sqlite_tracking_uri
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 
 
 def read_json(path: Path) -> dict[str, Any]:

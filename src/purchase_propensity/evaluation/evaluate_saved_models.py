@@ -20,8 +20,9 @@ from purchase_propensity.evaluation.ranking import (
 from purchase_propensity.features.contract import load_feature_contract
 from purchase_propensity.features.preprocessing import split_model_inputs
 from purchase_propensity.models.train_dummy import positive_probabilities
+from purchase_propensity.project_paths import project_root
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_DUMMY_MODEL = ROOT / "artifacts" / "models" / "dummy_prior.joblib"
 DEFAULT_LOGISTIC_MODEL = ROOT / "artifacts" / "models" / "logistic_baseline.joblib"

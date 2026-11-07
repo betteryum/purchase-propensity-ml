@@ -24,6 +24,7 @@ from purchase_propensity.evaluation.ranking import evaluate_ranking_scores
 from purchase_propensity.experiments.run_regularized_lightgbm import modeling_contract
 from purchase_propensity.features.contract import load_feature_contract
 from purchase_propensity.features.preprocessing import split_model_inputs
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import (
     DEFAULT_EXPERIMENT,
     build_run_metrics,
@@ -31,7 +32,7 @@ from purchase_propensity.tracking.mlflow_utils import (
     git_metadata,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_final_test.yaml"
 DEFAULT_SELECTION_MANIFEST = ROOT / "reports" / "metrics" / "final_model_manifest.json"

@@ -31,8 +31,9 @@ from purchase_propensity.features.preprocessing import (
     build_linear_preprocessor,
     split_model_inputs,
 )
+from purchase_propensity.project_paths import project_root
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_DUMMY_METRICS = ROOT / "reports" / "metrics" / "dummy_prior_validation.json"
 DEFAULT_LOGISTIC_METRICS = (

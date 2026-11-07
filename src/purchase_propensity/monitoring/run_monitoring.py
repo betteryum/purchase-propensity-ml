@@ -19,9 +19,10 @@ from purchase_propensity.monitoring.checks import (
     evaluate_monitoring_batch,
     validate_batch_contract,
 )
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import configure_tracking, git_metadata
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_monitoring.yaml"
 
 

@@ -48,6 +48,15 @@ The temporary clone is deleted after evidence is collected.
   committed freeze evidence. This is repeatable evidence, not a claim of
   bit-for-bit cross-platform builds.
 
+
+## Portability finding
+
+The first clean run detected that repository assets were resolved relative to
+the installed module location. Editable installs had masked this behavior.
+Incident 0003 records the failure and remediation. The accepted reproduction
+must run only after the shared project-root resolver and non-editable CI
+installation pass.
+
 ## Evidence
 
 The clean run produces:

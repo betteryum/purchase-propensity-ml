@@ -8,6 +8,7 @@ from typing import Any
 from google.cloud import bigquery
 from mlflow import MlflowClient
 
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.publishing.prediction_table import (
     OUTPUT_SCHEMA_VERSION,
     PUBLISHING_PROTOCOL,
@@ -21,7 +22,7 @@ from purchase_propensity.publishing.publish_predictions import (
 )
 from purchase_propensity.tracking.mlflow_utils import sqlite_tracking_uri
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_prediction_table.yaml"
 DEFAULT_RECEIPT = ROOT / "reports" / "phase4" / "prediction_table_receipt.json"
 

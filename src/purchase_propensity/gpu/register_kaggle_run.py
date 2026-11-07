@@ -18,6 +18,7 @@ from purchase_propensity.evaluation.ranking import (
     DEFAULT_TOP_FRACTIONS,
     evaluate_ranking_scores,
 )
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import (
     DEFAULT_EXPERIMENT,
     build_run_metrics,
@@ -26,7 +27,7 @@ from purchase_propensity.tracking.mlflow_utils import (
     git_metadata,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_REGISTRY = ROOT / "reports" / "metrics" / "ft_transformer_registry.json"
 
 

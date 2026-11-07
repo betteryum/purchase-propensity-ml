@@ -7,10 +7,11 @@ from typing import Any
 
 from mlflow import MlflowClient
 
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import file_sha256, sqlite_tracking_uri
 from purchase_propensity.training.config import load_phase4_training_config
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_training.yaml"
 
 

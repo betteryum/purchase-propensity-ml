@@ -28,6 +28,7 @@ from purchase_propensity.deployment.artifact import (
     validate_fitted_pipeline,
 )
 from purchase_propensity.features.contract import load_feature_contract
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import (
     configure_tracking,
     git_metadata,
@@ -35,7 +36,7 @@ from purchase_propensity.tracking.mlflow_utils import (
 from purchase_propensity.training.config import load_phase4_training_config
 from purchase_propensity.training.train import modeling_contract
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_artifact.yaml"
 
 

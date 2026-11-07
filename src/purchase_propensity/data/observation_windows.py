@@ -8,7 +8,9 @@ from typing import Any
 import pandas as pd
 import yaml
 
-ROOT = Path(__file__).resolve().parents[3]
+from purchase_propensity.project_paths import project_root
+
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_observation_windows.yaml"
 DEFAULT_MANIFEST = ROOT / "data" / "manifests" / "observation_windows_v1.json"
 

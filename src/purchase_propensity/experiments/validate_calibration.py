@@ -9,12 +9,13 @@ from typing import Any
 import yaml
 
 from purchase_propensity.experiments.run_calibration import DEFAULT_CONFIG
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import (
     DEFAULT_EXPERIMENT,
     configure_tracking,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_DECISION = ROOT / "reports" / "metrics" / "calibration_decision.json"
 
 REQUIRED_METRICS = {

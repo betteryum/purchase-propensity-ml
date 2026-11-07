@@ -10,12 +10,13 @@ from purchase_propensity.data.observation_windows import (
     DEFAULT_CONFIG,
     load_window_config,
 )
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import (
     DEFAULT_EXPERIMENT,
     configure_tracking,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_DECISION = ROOT / "reports" / "metrics" / "observation_window_decision.json"
 REQUIRED = {
     "validation_average_precision",

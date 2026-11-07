@@ -10,8 +10,9 @@ import pandas as pd
 
 from purchase_propensity.data.local_snapshot import DEFAULT_MANIFEST, load_local_split
 from purchase_propensity.features.contract import FeatureContract, load_feature_contract
+from purchase_propensity.project_paths import project_root
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_TABLE = ROOT / "reports" / "data_quality" / "feature_quality_train.csv"
 DEFAULT_TIME_AUDIT = ROOT / "reports" / "data_quality" / "time_on_site_audit_train.json"

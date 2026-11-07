@@ -17,8 +17,9 @@ from purchase_propensity.data.observation_windows import (
     source_table,
     validate_window_frame,
 )
+from purchase_propensity.project_paths import project_root
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_SQL = ROOT / "sql" / "10_select_observation_window_input.sql"
 DEFAULT_OUTPUT = ROOT / "data" / "processed" / "observation_windows_v1"
 DEFAULT_MANIFEST = ROOT / "data" / "manifests" / "observation_windows_v1.json"

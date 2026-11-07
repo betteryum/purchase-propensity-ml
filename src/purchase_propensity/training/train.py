@@ -27,6 +27,7 @@ from purchase_propensity.features.preprocessing import (
     build_linear_preprocessor,
     split_model_inputs,
 )
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import (
     configure_tracking,
     file_sha256,
@@ -37,7 +38,7 @@ from purchase_propensity.training.config import (
     load_phase4_training_config,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_training.yaml"
 
 

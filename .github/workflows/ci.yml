@@ -34,7 +34,7 @@ jobs:
       - name: Install project and test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev,tree-lightgbm]"
+          python -m pip install ".[dev,tree-lightgbm]"
 
       - name: Run repository quality gate
         run: bash scripts/quality_gate.sh

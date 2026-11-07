@@ -20,8 +20,9 @@ from purchase_propensity.evaluation.classification import (
     evaluate_probability_scores,
 )
 from purchase_propensity.features.contract import load_feature_contract
+from purchase_propensity.project_paths import project_root
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_METRICS = ROOT / "reports" / "metrics" / "dummy_prior_validation.json"
 DEFAULT_MODEL = ROOT / "artifacts" / "models" / "dummy_prior.joblib"

@@ -11,8 +11,9 @@ import pandas as pd
 from google.cloud import bigquery
 
 from purchase_propensity.features.contract import FeatureContract, load_feature_contract
+from purchase_propensity.project_paths import project_root
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONTRACT = ROOT / "configs" / "feature_contract.yaml"
 DEFAULT_SQL = ROOT / "sql" / "06_select_model_input.sql"
 DEFAULT_OUTPUT = ROOT / "data" / "processed" / "modeling_v1"

@@ -10,7 +10,9 @@ from typing import Any
 import mlflow
 from mlflow import MlflowClient
 
-ROOT = Path(__file__).resolve().parents[3]
+from purchase_propensity.project_paths import project_root
+
+ROOT = project_root()
 DEFAULT_EXPERIMENT = "purchase-propensity-phase3-validation"
 DEFAULT_MLFLOW_DIR = ROOT / ".mlflow"
 DEFAULT_DB = DEFAULT_MLFLOW_DIR / "mlflow.db"

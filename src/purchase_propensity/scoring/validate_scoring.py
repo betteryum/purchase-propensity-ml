@@ -11,10 +11,11 @@ import pandas as pd
 from mlflow import MlflowClient
 
 from purchase_propensity.deployment.artifact import file_sha256
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.scoring.contracts import SCORING_PROTOCOL
 from purchase_propensity.tracking.mlflow_utils import sqlite_tracking_uri
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_RECEIPT = ROOT / "reports" / "phase4" / "batch_scoring_receipt.json"
 EXPECTED_OUTPUT_COLUMNS = [
     "visitor_id",

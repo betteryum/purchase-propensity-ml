@@ -9,12 +9,13 @@ from typing import Any
 
 import yaml
 
+from purchase_propensity.project_paths import project_root
 from purchase_propensity.tracking.mlflow_utils import (
     DEFAULT_EXPERIMENT,
     configure_tracking,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = project_root()
 DEFAULT_CONFIG = ROOT / "configs" / "phase3_deep_sensitivity.yaml"
 DEFAULT_DECISION = (
     ROOT / "reports" / "metrics" / "deep_sensitivity_screening_decision.json"
