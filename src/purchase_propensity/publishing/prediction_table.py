@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from google.cloud import bigquery
 
+
 PUBLISHING_PROTOCOL = "phase4-prediction-table-v1"
 OUTPUT_SCHEMA_VERSION = "prediction-output-v1"
 LOCAL_PREDICTION_COLUMNS = [
@@ -35,19 +36,37 @@ def prediction_table_schema() -> list[bigquery.SchemaField]:
     return [
         bigquery.SchemaField("visitor_id", "STRING", mode="REQUIRED"),
         bigquery.SchemaField("cutoff_date", "DATE", mode="REQUIRED"),
-        bigquery.SchemaField("purchase_probability", "FLOAT64", mode="REQUIRED"),
-        bigquery.SchemaField("score_rank", "INT64", mode="REQUIRED"),
-        bigquery.SchemaField("score_rank_fraction", "FLOAT64", mode="REQUIRED"),
-        bigquery.SchemaField("selected_top_1pct", "BOOL", mode="REQUIRED"),
+        bigquery.SchemaField(
+            "purchase_probability", "FLOAT", mode="REQUIRED"
+        ),
+        bigquery.SchemaField("score_rank", "INTEGER", mode="REQUIRED"),
+        bigquery.SchemaField(
+            "score_rank_fraction", "FLOAT", mode="REQUIRED"
+        ),
+        bigquery.SchemaField(
+            "selected_top_1pct", "BOOLEAN", mode="REQUIRED"
+        ),
         bigquery.SchemaField("model_name", "STRING", mode="REQUIRED"),
-        bigquery.SchemaField("artifact_sha256", "STRING", mode="REQUIRED"),
+        bigquery.SchemaField(
+            "artifact_sha256", "STRING", mode="REQUIRED"
+        ),
         bigquery.SchemaField("batch_id", "STRING", mode="REQUIRED"),
-        bigquery.SchemaField("scored_at_utc", "TIMESTAMP", mode="REQUIRED"),
-        bigquery.SchemaField("scoring_run_id", "STRING", mode="REQUIRED"),
-        bigquery.SchemaField("scoring_protocol", "STRING", mode="REQUIRED"),
+        bigquery.SchemaField(
+            "scored_at_utc", "TIMESTAMP", mode="REQUIRED"
+        ),
+        bigquery.SchemaField(
+            "scoring_run_id", "STRING", mode="REQUIRED"
+        ),
+        bigquery.SchemaField(
+            "scoring_protocol", "STRING", mode="REQUIRED"
+        ),
         bigquery.SchemaField("input_sha256", "STRING", mode="REQUIRED"),
-        bigquery.SchemaField("local_output_sha256", "STRING", mode="REQUIRED"),
-        bigquery.SchemaField("output_schema_version", "STRING", mode="REQUIRED"),
+        bigquery.SchemaField(
+            "local_output_sha256", "STRING", mode="REQUIRED"
+        ),
+        bigquery.SchemaField(
+            "output_schema_version", "STRING", mode="REQUIRED"
+        ),
     ]
 
 
@@ -116,11 +135,17 @@ def build_upload_frame(
     result = predictions.copy()
     result["visitor_id"] = result["visitor_id"].astype("string")
     result["cutoff_date"] = pd.to_datetime(result["cutoff_date"]).dt.date
-    result["purchase_probability"] = result["purchase_probability"].astype("float64")
+    result["purchase_probability"] = result["purchase_probability"].astype(
+        "float64"
+    )
     result["score_rank"] = result["score_rank"].astype("int64")
-    result["score_rank_fraction"] = result["score_rank_fraction"].astype("float64")
+    result["score_rank_fraction"] = result["score_rank_fraction"].astype(
+        "float64"
+    )
     result["selected_top_1pct"] = result["selected_top_1pct"].astype(bool)
-    result["scored_at_utc"] = pd.to_datetime(receipt["created_at_utc"], utc=True)
+    result["scored_at_utc"] = pd.to_datetime(
+        receipt["created_at_utc"], utc=True
+    )
     result["scoring_run_id"] = receipt["scoring_run_id"]
     result["scoring_protocol"] = receipt["protocol_version"]
     result["input_sha256"] = receipt["input_sha256"]
@@ -174,6 +199,7 @@ def decide_write_action(
     }
     if differences:
         raise ValueError(
-            f"Destination contains a conflicting or partial batch: {differences}"
+            "Destination contains a conflicting or partial batch: "
+            f"{differences}"
         )
     return "already_present"

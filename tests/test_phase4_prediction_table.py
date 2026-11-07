@@ -99,7 +99,11 @@ def test_schema_contract_is_explicit_and_required() -> None:
     signature = schema_signature(prediction_table_schema())
     assert [name for name, _, _ in signature] == PUBLISHED_COLUMNS
     assert all(mode == "REQUIRED" for _, _, mode in signature)
-    assert {name: kind for name, kind, _ in signature}["cutoff_date"] == "DATE"
+    types = {name: kind for name, kind, _ in signature}
+    assert types["cutoff_date"] == "DATE"
+    assert types["purchase_probability"] == "FLOAT"
+    assert types["score_rank"] == "INTEGER"
+    assert types["selected_top_1pct"] == "BOOLEAN"
 
 
 def test_build_upload_frame_adds_lineage_columns() -> None:
@@ -107,7 +111,9 @@ def test_build_upload_frame_adds_lineage_columns() -> None:
     assert list(result.columns) == PUBLISHED_COLUMNS
     assert len(result) == 3
     assert set(result["scoring_run_id"]) == {"scoring-run"}
-    assert set(result["output_schema_version"]) == {OUTPUT_SCHEMA_VERSION}
+    assert set(result["output_schema_version"]) == {
+        OUTPUT_SCHEMA_VERSION
+    }
     assert isinstance(result["scored_at_utc"].dtype, pd.DatetimeTZDtype)
 
 
