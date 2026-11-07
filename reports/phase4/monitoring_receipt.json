@@ -1,0 +1,28 @@
+{
+  "artifact_sha256": "4e82e81d67d856ca8fc14506c7fc8723caa96a4eb39e0ea2ef341b7f8478c704",
+  "batch_id": "9eadc9f80c5ab0058fdf4022",
+  "created_at_utc": "2026-11-07T16:39:37.461652+00:00",
+  "cutoff_date": "2016-09-05",
+  "delayed_performance_status": "pending_labels",
+  "evaluation_claim": false,
+  "failure_count": 0,
+  "git": {
+    "git.branch": "main",
+    "git.commit": "3e9260a3d6f53afff77c41992f39d4456cf5bdaf",
+    "git.dirty": "false"
+  },
+  "input_rows": 59752,
+  "issue": 34,
+  "labels_included": false,
+  "model_name": "lgbm_r4_stochastic_regularized",
+  "monitoring_run_id": "d1d97cbbb7ac445a802bc0c0cdcf08ab",
+  "monitoring_status": "pass",
+  "protocol_version": "phase4-monitoring-report-v1",
+  "reference_path": "reports/phase4/monitoring_reference.json",
+  "reference_sha256": "dd6484470bf2329dedeba4ee9f6497fc32aa45842aefa93cf7a23d7c2a30c0ef",
+  "report_path": "reports/phase4/monitoring_report.json",
+  "report_sha256": "baf05bcfb039856851e36cbe198160a52b2d8ba11d63fac1cdd677dee9eb6c92",
+  "selected_rows": 598,
+  "test_accessed": false,
+  "warning_count": 0
+}

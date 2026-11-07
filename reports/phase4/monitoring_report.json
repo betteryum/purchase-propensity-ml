@@ -1,0 +1,345 @@
+{
+  "artifact_sha256": "4e82e81d67d856ca8fc14506c7fc8723caa96a4eb39e0ea2ef341b7f8478c704",
+  "batch_contract": {
+    "cutoff_dates": [
+      "2016-09-05"
+    ],
+    "rows": 59752,
+    "selected_rows": 598,
+    "selection_rate": 0.010008033203909493
+  },
+  "batch_id": "9eadc9f80c5ab0058fdf4022",
+  "check_counts": {
+    "fail": 0,
+    "pass": 50,
+    "warning": 0
+  },
+  "checks": [
+    {
+      "kind": "operational",
+      "name": "batch_row_count_ratio",
+      "status": "pass",
+      "value": 1.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "sessions_7d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "sessions_7d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "sessions_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "sessions_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "pageviews_7d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "pageviews_7d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "pageviews_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "pageviews_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "hits_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "hits_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "time_on_site_seconds_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "time_on_site_seconds_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "avg_pageviews_per_session_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "avg_pageviews_per_session_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "max_pageviews_in_session_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "max_pageviews_in_session_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "bounced_sessions_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "bounced_sessions_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "bounce_rate_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "bounce_rate_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "mobile_sessions_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "mobile_sessions_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "mobile_session_rate_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "mobile_session_rate_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "prior_purchase_sessions_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "prior_purchase_sessions_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "prior_transactions_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "prior_transactions_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "prior_revenue_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "prior_revenue_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "days_since_last_session.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "days_since_last_session.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "active_days_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "active_days_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "distinct_countries_30d.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "distinct_countries_30d.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "last_operating_system.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "last_operating_system.l_infinity",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "last_device_category.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "last_device_category.l_infinity",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "last_country.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "last_country.l_infinity",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "last_channel_grouping.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "last_channel_grouping.l_infinity",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "last_traffic_source.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "last_traffic_source.l_infinity",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "data_quality",
+      "name": "last_traffic_medium.missing_rate_increase",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "feature_drift",
+      "name": "last_traffic_medium.l_infinity",
+      "status": "pass",
+      "value": 0.0
+    },
+    {
+      "kind": "model_output_drift",
+      "name": "purchase_probability.js_divergence",
+      "status": "pass",
+      "value": 0.0
+    }
+  ],
+  "created_at_utc": "2026-11-07T16:39:36.324207+00:00",
+  "current": {
+    "probability_maximum": 0.3636578472645422,
+    "probability_mean": 0.0021156303114885935,
+    "probability_minimum": 5.788079925657273e-06,
+    "rows": 59752,
+    "selected_rows": 598,
+    "unique_probability_count": 21987
+  },
+  "cutoff_date": "2016-09-05",
+  "delayed_performance": {
+    "evaluation_performed": false,
+    "status": "pending_labels"
+  },
+  "evaluation_claim": false,
+  "feature_contract_version": "modeling_v1",
+  "input_sha256": "2b941021b6f90adadb8da619a05ad14df11360eb64377fb2a54460a818a96d24",
+  "labels_included": false,
+  "model_name": "lgbm_r4_stochastic_regularized",
+  "prediction_sha256": "a9380a1838087d7295a8eb89205364df8cf9879679140828212459633c4a3b11",
+  "protocol_version": "phase4-monitoring-report-v1",
+  "raw_feature_count": 24,
+  "reference_path": "reports/phase4/monitoring_reference.json",
+  "reference_sha256": "dd6484470bf2329dedeba4ee9f6497fc32aa45842aefa93cf7a23d7c2a30c0ef",
+  "status": "pass",
+  "test_accessed": false
+}
