@@ -28,7 +28,7 @@ commands:
     - python
     - -m
     - pytest
-    - -q
+    # pyproject.toml already defines repository pytest verbosity.
     - tests/test_phase4_train_to_score_integration.py
 
 tracking:
