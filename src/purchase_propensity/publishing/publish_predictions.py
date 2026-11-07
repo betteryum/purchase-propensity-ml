@@ -29,7 +29,6 @@ from purchase_propensity.tracking.mlflow_utils import (
     git_metadata,
 )
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_prediction_table.yaml"
 

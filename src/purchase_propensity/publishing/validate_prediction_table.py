@@ -21,7 +21,6 @@ from purchase_propensity.publishing.publish_predictions import (
 )
 from purchase_propensity.tracking.mlflow_utils import sqlite_tracking_uri
 
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "phase4_prediction_table.yaml"
 DEFAULT_RECEIPT = ROOT / "reports" / "phase4" / "prediction_table_receipt.json"

@@ -7,7 +7,6 @@ import numpy as np
 import pandas as pd
 from google.cloud import bigquery
 
-
 PUBLISHING_PROTOCOL = "phase4-prediction-table-v1"
 OUTPUT_SCHEMA_VERSION = "prediction-output-v1"
 LOCAL_PREDICTION_COLUMNS = [
