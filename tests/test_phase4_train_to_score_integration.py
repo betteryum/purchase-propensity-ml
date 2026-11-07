@@ -26,7 +26,6 @@ from purchase_propensity.scoring.score_batch import (
 )
 from purchase_propensity.training.train import build_classifier, modeling_contract
 
-
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_NAME = "lgbm_r4_stochastic_regularized"
 CUTOFF_DATE = "2017-05-15"
