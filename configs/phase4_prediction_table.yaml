@@ -1,0 +1,29 @@
+version: phase4-prediction-table-v1
+issue: 30
+
+source:
+  scoring_receipt_path: reports/phase4/batch_scoring_receipt.json
+  expected_scoring_run_id: 8a3073a6ece44fd1ae764df3d3980f03
+  expected_batch_id: 9eadc9f80c5ab0058fdf4022
+  expected_local_output_sha256: a9380a1838087d7295a8eb89205364df8cf9879679140828212459633c4a3b11
+  expected_rows: 59752
+
+destination:
+  project: ml-project-513100
+  dataset: purchase_propensity
+  table: predictions_v1
+  location: US
+  schema_version: prediction-output-v1
+  partition_field: cutoff_date
+  require_partition_filter: true
+  clustering_fields:
+    - model_name
+    - batch_id
+    - visitor_id
+
+tracking:
+  experiment_name: purchase-propensity-phase4-pipeline
+  require_clean_git: true
+
+outputs:
+  receipt_path: reports/phase4/prediction_table_receipt.json
