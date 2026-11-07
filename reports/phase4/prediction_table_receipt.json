@@ -1,0 +1,38 @@
+{
+  "artifact_sha256": "4e82e81d67d856ca8fc14506c7fc8723caa96a4eb39e0ea2ef341b7f8478c704",
+  "batch_id": "9eadc9f80c5ab0058fdf4022",
+  "clustering_fields": [
+    "cutoff_date",
+    "model_name",
+    "batch_id",
+    "visitor_id"
+  ],
+  "created_at_utc": "2026-11-07T15:38:22.877275+00:00",
+  "cutoff_date": "2016-09-05",
+  "distinct_visitor_cutoffs": 59752,
+  "evaluation_claim": false,
+  "git": {
+    "git.branch": "main",
+    "git.commit": "cd36208090214226f6db466015566dd0a8e34d25",
+    "git.dirty": "false"
+  },
+  "input_sha256": "2b941021b6f90adadb8da619a05ad14df11360eb64377fb2a54460a818a96d24",
+  "issue": 30,
+  "labels_included": false,
+  "load_job_id": "phase4_predictions_v2_9eadc9f80c5ab0058fdf4022",
+  "local_output_sha256": "a9380a1838087d7295a8eb89205364df8cf9879679140828212459633c4a3b11",
+  "model_name": "lgbm_r4_stochastic_regularized",
+  "partition_field": "scored_at_utc",
+  "protocol_version": "phase4-prediction-table-v1",
+  "published_rows": 59752,
+  "publishing_run_id": "016b3241ddff4f36826d3969eefd9517",
+  "require_partition_filter": true,
+  "schema_version": "prediction-output-v1",
+  "scored_at_utc": "2026-11-06T16:12:20.589217+00:00",
+  "scoring_run_id": "8a3073a6ece44fd1ae764df3d3980f03",
+  "selected_top_1pct_rows": 598,
+  "table_id": "ml-project-513100.purchase_propensity.predictions_v1",
+  "table_location": "US",
+  "test_accessed": false,
+  "write_action": "append"
+}
