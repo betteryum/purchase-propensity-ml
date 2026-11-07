@@ -1,0 +1,19 @@
+=== Ruff lint ===
+
+=== Ruff format ===
+301 files already formatted
+
+=== Pytest ===
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+=============================== warnings summary ===============================
+tests/test_validation_slice_audit.py::test_validator_normalizes_empty_cutoff_list_after_csv_roundtrip
+  /var/folders/gk/llb79phj1ls4llq8c3l8n9_00000gn/T/purchase-propensity-issue35-havghy_o/venv/lib/python3.11/site-packages/purchase_propensity/experiments/validate_validation_slice_audit.py:76: FutureWarning: Mismatched null-like values nan and None found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+    pd.testing.assert_frame_equal(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+218 passed, 1 skipped, 1 warning in 42.14s
+
+QUALITY_GATE=PASS

@@ -1,0 +1,28 @@
+{
+  "created_at_utc": "2026-11-07T17:12:45.801520+00:00",
+  "evaluation_claim": false,
+  "freeze_path": "reports/phase4/clean_environment_freeze.txt",
+  "freeze_sha256": "4b9d222696ad49c8cc9f93ce37c04373f23f78b9a50daa123c1cdf342ddb4216",
+  "git": {
+    "git.branch": "main",
+    "git.commit": "0bd118b3d99cd601b3e3d96eea3fbb9bbd8d459f",
+    "git.dirty": "false"
+  },
+  "integration_log_path": "reports/phase4/clean_environment_integration.log",
+  "integration_log_sha256": "b3c21efd16219be28a52a0dcc580ff27440f51697f2aceac9c53dfe2425dcae3",
+  "integration_tests_passed": 1,
+  "issue": 35,
+  "labels_included": false,
+  "protocol_version": "phase4-clean-environment-v1",
+  "quality_log_path": "reports/phase4/clean_environment_quality_gate.log",
+  "quality_log_sha256": "13c3e82ef09b7d04cd751122e209ab78f55ebe8f0fd37b3e4be0faf5b063cc05",
+  "report_path": "reports/phase4/clean_environment_report.json",
+  "report_sha256": "c0a5b16bc7552fa6e181960c207fc62ab3c30dfbaf186f21fc11ef9fa4fa4727",
+  "repository_tests_passed": 218,
+  "reproduction_run_id": "817e77598fff4c629ae7854947fbd005",
+  "source_commit": "0bd118b3d99cd601b3e3d96eea3fbb9bbd8d459f",
+  "status": "pass",
+  "test_accessed": false,
+  "wheel_filename": "purchase_propensity_ml-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "5d8f3bbcf1d0a5275ab9d7e32e8b61a25a224a084e3147644235373c2f1e1c93"
+}
