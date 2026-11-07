@@ -1,0 +1,43 @@
+version: phase4-clean-environment-v1
+issue: 35
+
+source:
+  required_branch: main
+  remote: origin
+  require_clean_git: true
+
+environment:
+  python_major_minor: "3.11"
+  install_spec: ".[dev,tree-lightgbm]"
+  minimum_repository_tests: 209
+  required_integration_tests: 1
+  forbidden_environment_variables:
+    - FINAL_TEST_AUTHORIZATION
+    - GOOGLE_APPLICATION_CREDENTIALS
+    - KAGGLE_API_TOKEN
+  forbidden_clone_paths:
+    - .mlflow
+    - data/interim
+    - artifacts/phase4
+
+commands:
+  quality_gate:
+    - bash
+    - scripts/quality_gate.sh
+  integration_test:
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/test_phase4_train_to_score_integration.py
+
+tracking:
+  experiment_name: purchase-propensity-phase4-pipeline
+
+outputs:
+  report_path: reports/phase4/clean_environment_report.json
+  receipt_path: reports/phase4/clean_environment_receipt.json
+  freeze_path: reports/phase4/clean_environment_freeze.txt
+  quality_log_path: reports/phase4/clean_environment_quality_gate.log
+  integration_log_path: reports/phase4/clean_environment_integration.log
+
