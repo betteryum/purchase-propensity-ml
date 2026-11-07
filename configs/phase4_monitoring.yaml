@@ -1,0 +1,55 @@
+version: phase4-monitoring-v1
+issue: 34
+
+model:
+  name: lgbm_r4_stochastic_regularized
+  dropped_features:
+    - distinct_device_categories_30d
+
+sources:
+  feature_contract_path: configs/feature_contract.yaml
+  scoring_receipt_path: reports/phase4/batch_scoring_receipt.json
+
+reference:
+  profile_path: reports/phase4/monitoring_reference.json
+  numeric_bins: 10
+  categorical_top_n: 25
+
+thresholds:
+  row_count_ratio:
+    warning_lower: 0.75
+    failure_lower: 0.50
+    warning_upper: 1.50
+    failure_upper: 2.00
+  missing_rate_increase:
+    warning: 0.01
+    failure: 0.05
+  numeric_js_divergence:
+    warning: 0.10
+    failure: 0.30
+  categorical_l_infinity:
+    warning: 0.10
+    failure: 0.30
+  prediction_js_divergence:
+    warning: 0.10
+    failure: 0.30
+  top_fraction: 0.01
+
+delayed_performance:
+  status: pending_labels
+  minimum_positives: 100
+  metrics:
+    - average_precision
+    - lift_at_1pct
+    - log_loss
+    - brier_score
+  policy: report_only_until_thresholds_are_approved
+
+tracking:
+  experiment_name: purchase-propensity-phase4-pipeline
+  require_clean_git: true
+
+outputs:
+  report_path: reports/phase4/monitoring_report.json
+  receipt_path: reports/phase4/monitoring_receipt.json
+
