@@ -250,13 +250,31 @@ else
   pass "published architecture artifacts contain no stale status language"
 fi
 
-if rg -q 'production-style batch pipeline' docs/portfolio/architecture.md \
-  && rg -q 'not a claim that a company is running it as a production service' docs/portfolio/architecture.md \
-  && rg -q 'pending_labels' docs/portfolio/architecture.md \
-  && rg -q 'future-only' docs/portfolio/architecture.md; then
+boundary_visibility="$(python - <<'PY'
+from pathlib import Path
+
+document = " ".join(
+    Path("docs/portfolio/architecture.md").read_text(encoding="utf-8").split()
+)
+required = (
+    "production-style batch pipeline",
+    "not a claim that a company is running it as a production service",
+    "pending_labels",
+    "future-only",
+)
+missing = [phrase for phrase in required if phrase not in document]
+if missing:
+    print("missing=" + " | ".join(missing))
+    print("RESULT=FAIL")
+else:
+    print("RESULT=PASS")
+PY
+)"
+if [[ "$boundary_visibility" == *"RESULT=PASS"* ]]; then
   pass "scope, monitoring, and future-only boundaries remain visible"
 else
   fail "scope, monitoring, and future-only boundaries remain visible"
+  printf '%s\n' "$boundary_visibility"
 fi
 
 echo
