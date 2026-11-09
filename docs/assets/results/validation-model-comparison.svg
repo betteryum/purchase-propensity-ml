@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">Validation model comparison</title>
+  <desc id="chart-description">Two horizontal-bar panels compare four validation models. Frozen R4 has the highest average precision at 0.0634 and Lift at one percent at 30.00. Logistic is second on average precision. Default LightGBM underperforms Logistic.</desc>
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.title { font-size: 26px; font-weight: 700; fill: #161616; }
+.subtitle { font-size: 15px; fill: #525252; }
+.label { font-size: 15px; fill: #161616; }
+.small { font-size: 13px; fill: #525252; }
+.value { font-size: 14px; font-weight: 600; fill: #161616; }
+.axis { stroke: #8d8d8d; stroke-width: 1; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }</style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="55" y="48" class="title">Validation model comparison</text>
+  <text x="55" y="76" class="subtitle">Model selection used validation only; higher is better in both panels.</text>
+  <text x="55" y="125" class="label">Average precision</text>
+  <line x1="205.0" y1="145" x2="205.0" y2="485" class="grid"/>
+  <text x="205.0" y="510" text-anchor="middle" class="small">0.000</text>
+  <line x1="285.0" y1="145" x2="285.0" y2="485" class="grid"/>
+  <text x="285.0" y="510" text-anchor="middle" class="small">0.018</text>
+  <line x1="365.0" y1="145" x2="365.0" y2="485" class="grid"/>
+  <text x="365.0" y="510" text-anchor="middle" class="small">0.035</text>
+  <line x1="445.0" y1="145" x2="445.0" y2="485" class="grid"/>
+  <text x="445.0" y="510" text-anchor="middle" class="small">0.053</text>
+  <line x1="525.0" y1="145" x2="525.0" y2="485" class="grid"/>
+  <text x="525.0" y="510" text-anchor="middle" class="small">0.070</text>
+  <text x="55" y="193" class="label">Dummy prior</text>
+  <rect x="205" y="170" width="9.0" height="32" rx="2" fill="#6f6f6f"/>
+  <text x="222.0" y="192" class="value">0.0020</text>
+  <text x="55" y="271" class="label">Logistic</text>
+  <rect x="205" y="248" width="218.9" height="32" rx="2" fill="#0072b2"/>
+  <text x="431.9" y="270" class="value">0.0479</text>
+  <text x="55" y="349" class="label">Default LightGBM</text>
+  <rect x="205" y="326" width="156.8" height="32" rx="2" fill="#d55e00"/>
+  <text x="369.8" y="348" class="value">0.0343</text>
+  <text x="55" y="427" class="label">Frozen R4</text>
+  <rect x="205" y="404" width="289.8" height="32" rx="2" fill="#009e73"/>
+  <text x="502.8" y="426" class="value">0.0634</text>
+  <text x="580" y="125" class="label">Within-cutoff Lift@1%</text>
+  <line x1="730.0" y1="145" x2="730.0" y2="485" class="grid"/>
+  <text x="730.0" y="510" text-anchor="middle" class="small">0.000</text>
+  <line x1="810.0" y1="145" x2="810.0" y2="485" class="grid"/>
+  <text x="810.0" y="510" text-anchor="middle" class="small">8.000</text>
+  <line x1="890.0" y1="145" x2="890.0" y2="485" class="grid"/>
+  <text x="890.0" y="510" text-anchor="middle" class="small">16.000</text>
+  <line x1="970.0" y1="145" x2="970.0" y2="485" class="grid"/>
+  <text x="970.0" y="510" text-anchor="middle" class="small">24.000</text>
+  <line x1="1050.0" y1="145" x2="1050.0" y2="485" class="grid"/>
+  <text x="1050.0" y="510" text-anchor="middle" class="small">32.000</text>
+  <text x="580" y="193" class="label">Dummy prior</text>
+  <rect x="730" y="170" width="10.0" height="32" rx="2" fill="#6f6f6f"/>
+  <text x="748.0" y="192" class="value">1.00×</text>
+  <text x="580" y="271" class="label">Logistic</text>
+  <rect x="730" y="248" width="252.9" height="32" rx="2" fill="#0072b2"/>
+  <text x="990.9" y="270" class="value">25.29×</text>
+  <text x="580" y="349" class="label">Default LightGBM</text>
+  <rect x="730" y="326" width="245.4" height="32" rx="2" fill="#d55e00"/>
+  <text x="983.4" y="348" class="value">24.54×</text>
+  <text x="580" y="427" class="label">Frozen R4</text>
+  <rect x="730" y="404" width="300.0" height="32" rx="2" fill="#009e73"/>
+  <text x="1038.0" y="426" class="value">30.00×</text>
+  <text x="55" y="565" class="small">Source: committed validation scorecards. Frozen R4 was selected before locked-test access.</text>
+</svg>

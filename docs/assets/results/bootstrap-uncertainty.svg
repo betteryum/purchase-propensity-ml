@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="780" viewBox="0 0 1150 780" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">Paired visitor-bootstrap uncertainty</title>
+  <desc id="chart-description">Five small-multiple interval plots show R4 minus Logistic validation differences. Lift at one percent and log loss intervals exclude zero. Average precision, Brier score, and weekly-minimum Lift intervals include zero. Negative differences favor R4 for log loss and Brier score.</desc>
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.title { font-size: 26px; font-weight: 700; fill: #161616; }
+.subtitle { font-size: 15px; fill: #525252; }
+.label { font-size: 15px; fill: #161616; }
+.small { font-size: 13px; fill: #525252; }
+.value { font-size: 14px; font-weight: 600; fill: #161616; }
+.axis { stroke: #8d8d8d; stroke-width: 1; }
+.grid { stroke: #e0e0e0; stroke-width: 1; }</style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="55" y="48" class="title">Paired visitor-bootstrap uncertainty</text>
+  <text x="55" y="76" class="subtitle">R4 minus Logistic; each row has its own metric scale. Intervals are 95% percentiles.</text>
+  <text x="55" y="137" class="label">Average precision</text>
+  <text x="55" y="163" class="small">includes 0; positive favors R4</text>
+  <line x1="330" y1="145" x2="1060" y2="145" class="grid"/>
+  <line x1="413.0" y1="110" x2="413.0" y2="180" stroke="#525252" stroke-dasharray="4 4"/>
+  <line x1="400.6" y1="145" x2="989.4" y2="145" stroke="#161616" stroke-width="4"/>
+  <line x1="400.6" y1="135" x2="400.6" y2="155" stroke="#161616"/>
+  <line x1="989.4" y1="135" x2="989.4" y2="155" stroke="#161616"/>
+  <circle cx="652.0" cy="145" r="8" fill="#d55e00" stroke="#161616" stroke-width="1"/>
+  <text x="400.6" y="193" text-anchor="middle" class="small">-0.000801</text>
+  <text x="652.0" y="193" text-anchor="middle" class="value">point +0.0155</text>
+  <text x="989.4" y="193" text-anchor="middle" class="small">+0.0374</text>
+  <text x="55" y="249" class="label">Lift@1%</text>
+  <text x="55" y="275" class="small">excludes 0; positive favors R4</text>
+  <line x1="330" y1="257" x2="1060" y2="257" class="grid"/>
+  <line x1="400.6" y1="222" x2="400.6" y2="292" stroke="#525252" stroke-dasharray="4 4"/>
+  <line x1="466.4" y1="257" x2="989.4" y2="257" stroke="#161616" stroke-width="4"/>
+  <line x1="466.4" y1="247" x2="466.4" y2="267" stroke="#161616"/>
+  <line x1="989.4" y1="247" x2="989.4" y2="267" stroke="#161616"/>
+  <circle cx="723.9" cy="257" r="8" fill="#0072b2" stroke="#161616" stroke-width="1"/>
+  <text x="466.4" y="305" text-anchor="middle" class="small">+0.9580</text>
+  <text x="723.9" y="305" text-anchor="middle" class="value">point +4.710</text>
+  <text x="989.4" y="305" text-anchor="middle" class="small">+8.577</text>
+  <text x="55" y="361" class="label">Log loss</text>
+  <text x="55" y="387" class="small">excludes 0; negative favors R4</text>
+  <line x1="330" y1="369" x2="1060" y2="369" class="grid"/>
+  <line x1="989.4" y1="334" x2="989.4" y2="404" stroke="#525252" stroke-dasharray="4 4"/>
+  <line x1="400.6" y1="369" x2="773.0" y2="369" stroke="#161616" stroke-width="4"/>
+  <line x1="400.6" y1="359" x2="400.6" y2="379" stroke="#161616"/>
+  <line x1="773.0" y1="359" x2="773.0" y2="379" stroke="#161616"/>
+  <circle cx="589.0" cy="369" r="8" fill="#0072b2" stroke="#161616" stroke-width="1"/>
+  <text x="400.6" y="417" text-anchor="middle" class="small">-0.000515</text>
+  <text x="589.0" y="417" text-anchor="middle" class="value">point -0.000350</text>
+  <text x="773.0" y="417" text-anchor="middle" class="small">-0.000189</text>
+  <text x="55" y="473" class="label">Brier score</text>
+  <text x="55" y="499" class="small">includes 0; negative favors R4</text>
+  <line x1="330" y1="481" x2="1060" y2="481" class="grid"/>
+  <line x1="975.2" y1="446" x2="975.2" y2="516" stroke="#525252" stroke-dasharray="4 4"/>
+  <line x1="400.6" y1="481" x2="989.4" y2="481" stroke="#161616" stroke-width="4"/>
+  <line x1="400.6" y1="471" x2="400.6" y2="491" stroke="#161616"/>
+  <line x1="989.4" y1="471" x2="989.4" y2="491" stroke="#161616"/>
+  <circle cx="704.5" cy="481" r="8" fill="#d55e00" stroke="#161616" stroke-width="1"/>
+  <text x="400.6" y="529" text-anchor="middle" class="small">-0.000038</text>
+  <text x="704.5" y="529" text-anchor="middle" class="value">point -0.000018</text>
+  <text x="989.4" y="529" text-anchor="middle" class="small">+0.000001</text>
+  <text x="55" y="585" class="label">Weekly-min Lift@1%</text>
+  <text x="55" y="611" class="small">includes 0; positive favors R4</text>
+  <line x1="330" y1="593" x2="1060" y2="593" class="grid"/>
+  <line x1="566.6" y1="558" x2="566.6" y2="628" stroke="#525252" stroke-dasharray="4 4"/>
+  <line x1="400.6" y1="593" x2="989.4" y2="593" stroke="#161616" stroke-width="4"/>
+  <line x1="400.6" y1="583" x2="400.6" y2="603" stroke="#161616"/>
+  <line x1="989.4" y1="583" x2="989.4" y2="603" stroke="#161616"/>
+  <circle cx="614.8" cy="593" r="8" fill="#d55e00" stroke="#161616" stroke-width="1"/>
+  <text x="400.6" y="641" text-anchor="middle" class="small">-3.702</text>
+  <text x="614.8" y="641" text-anchor="middle" class="value">point +1.075</text>
+  <text x="989.4" y="641" text-anchor="middle" class="small">+9.429</text>
+  <text x="55" y="740" class="small">2,000 paired resamples; visitor ID is the cluster unit. Orange marks intervals that include zero.</text>
+</svg>
