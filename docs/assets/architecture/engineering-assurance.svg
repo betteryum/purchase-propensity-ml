@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1130" viewBox="0 0 1700 1130" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">Engineering assurance layers</title>
+<desc id="figure-description">Unit tests verify feature logic, a synthetic integration test verifies the train-to-score boundary, a shared quality gate runs locally and in read-only CI, and a non-editable wheel is reproduced in a clean Python 3.11 environment.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#53606D"/></marker>
+<marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6D7378"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="56" y="70" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#17212B" text-anchor="start">Engineering assurance layers</text>
+<text x="56" y="112" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#53606D" text-anchor="start">Each layer catches a different failure mode; none is a substitute for the others.</text>
+<circle cx="82" cy="275" r="32" fill="#17212B"/>
+<text x="82" y="285" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="135" y="245" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#17212B" text-anchor="start">Feature logic</text>
+<text x="135" y="277" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">Risk: wrong window, gap, aggregation, category, or missing-value behavior</text>
+<rect x="135" y="297" width="380" height="118" rx="16" fill="#E5F5F0" stroke="#008A67" stroke-width="2.5"/>
+<text x="155" y="339" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Reference feature rules</text>
+<text x="155" y="370" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">synthetic boundary cases</text>
+<text x="155" y="395" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">no BigQuery or MLflow</text>
+<rect x="660" y="297" width="380" height="118" rx="16" fill="#E8F3FA" stroke="#0B73B7" stroke-width="2.5"/>
+<text x="680" y="339" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Unit tests</text>
+<text x="680" y="370" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">window + availability gap</text>
+<text x="680" y="395" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">contract and edge cases</text>
+<rect x="1185" y="297" width="380" height="118" rx="16" fill="#F0ECFA" stroke="#6B4BB6" stroke-width="2.5"/>
+<text x="1205" y="339" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Logic confidence</text>
+<text x="1205" y="370" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">calculation behavior verified</text>
+<text x="1205" y="395" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">not a performance claim</text>
+<path d="M 515 356.0 L 660 356.0" fill="none" stroke="#6D7378" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 1040 356.0 L 1185 356.0" fill="none" stroke="#6D7378" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="82" cy="475" r="32" fill="#17212B"/>
+<text x="82" y="485" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="135" y="445" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#17212B" text-anchor="start">Train-to-score integration</text>
+<text x="135" y="477" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">Risk: incompatible contracts across package, reload, predict, rank, or Parquet I/O</text>
+<rect x="135" y="497" width="380" height="118" rx="16" fill="#E5F5F0" stroke="#008A67" stroke-width="2.5"/>
+<text x="155" y="539" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Synthetic dataset</text>
+<text x="155" y="570" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">no production snapshot</text>
+<text x="155" y="595" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">no locked test</text>
+<rect x="660" y="497" width="380" height="118" rx="16" fill="#E8F3FA" stroke="#0B73B7" stroke-width="2.5"/>
+<text x="680" y="539" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">End-to-end boundary</text>
+<text x="680" y="570" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">train → package → reload</text>
+<text x="680" y="595" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">score → rank → write → reload</text>
+<rect x="1185" y="497" width="380" height="118" rx="16" fill="#F0ECFA" stroke="#6B4BB6" stroke-width="2.5"/>
+<text x="1205" y="539" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Interface confidence</text>
+<text x="1205" y="570" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">software boundaries connect</text>
+<text x="1205" y="595" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">not a model-score test</text>
+<path d="M 515 556.0 L 660 556.0" fill="none" stroke="#6D7378" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 1040 556.0 L 1185 556.0" fill="none" stroke="#6D7378" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="82" cy="675" r="32" fill="#17212B"/>
+<text x="82" y="685" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="135" y="645" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#17212B" text-anchor="start">Shared local + CI gate</text>
+<text x="135" y="677" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">Risk: lint, format, or regression failures that differ between environments</text>
+<rect x="135" y="697" width="380" height="118" rx="16" fill="#E5F5F0" stroke="#008A67" stroke-width="2.5"/>
+<text x="155" y="739" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Repository source</text>
+<text x="155" y="770" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">ruff check + format</text>
+<text x="155" y="795" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">full pytest suite</text>
+<rect x="660" y="697" width="380" height="118" rx="16" fill="#E8F3FA" stroke="#0B73B7" stroke-width="2.5"/>
+<text x="680" y="739" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">scripts/quality_gate.sh</text>
+<text x="680" y="770" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">same command locally and CI</text>
+<text x="680" y="795" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">GitHub token: contents read</text>
+<rect x="1185" y="697" width="380" height="118" rx="16" fill="#F0ECFA" stroke="#6B4BB6" stroke-width="2.5"/>
+<text x="1205" y="739" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Change confidence</text>
+<text x="1205" y="770" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">push / PR / manual trigger</text>
+<text x="1205" y="795" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">no cloud credentials</text>
+<path d="M 515 756.0 L 660 756.0" fill="none" stroke="#6D7378" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 1040 756.0 L 1185 756.0" fill="none" stroke="#6D7378" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="82" cy="875" r="32" fill="#17212B"/>
+<text x="82" y="885" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="135" y="845" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#17212B" text-anchor="start">Clean wheel reproduction</text>
+<text x="135" y="877" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">Risk: editable-install assumptions, undeclared dependencies, or path coupling</text>
+<rect x="135" y="897" width="380" height="118" rx="16" fill="#E5F5F0" stroke="#008A67" stroke-width="2.5"/>
+<text x="155" y="939" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Fresh clone + Python 3.11</text>
+<text x="155" y="970" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">non-editable wheel</text>
+<text x="155" y="995" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">sensitive env removed</text>
+<rect x="660" y="897" width="380" height="118" rx="16" fill="#E8F3FA" stroke="#0B73B7" stroke-width="2.5"/>
+<text x="680" y="939" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Isolated reproduction</text>
+<text x="680" y="970" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">quality gate + integration</text>
+<text x="680" y="995" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">wheel and dependency freeze</text>
+<rect x="1185" y="897" width="380" height="118" rx="16" fill="#F0ECFA" stroke="#6B4BB6" stroke-width="2.5"/>
+<text x="1205" y="939" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17212B" text-anchor="start">Portability evidence</text>
+<text x="1205" y="970" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">218 repository tests</text>
+<text x="1205" y="995" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#53606D" text-anchor="start">wheel SHA + MLflow receipt</text>
+<path d="M 515 956.0 L 660 956.0" fill="none" stroke="#6D7378" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 1040 956.0 L 1185 956.0" fill="none" stroke="#6D7378" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="850" y="1078" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17212B" text-anchor="middle">Together: logic correctness + interface compatibility + change control + environment portability.</text>
+</svg>

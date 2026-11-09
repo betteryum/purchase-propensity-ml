@@ -1,0 +1,146 @@
+{
+  "boundaries": {
+    "evaluation_claim_added": false,
+    "external_system_write": false,
+    "features_changed": false,
+    "model_changed": false,
+    "production_deployment_claimed": false,
+    "test_accessed": false
+  },
+  "figures": [
+    {
+      "claim": "model selection and locked-test governance",
+      "path": "docs/assets/architecture/evaluation-governance.svg"
+    },
+    {
+      "claim": "implemented production-style batch data flow and lineage",
+      "path": "docs/assets/architecture/batch-system-architecture.svg"
+    },
+    {
+      "claim": "implemented software assurance layers",
+      "path": "docs/assets/architecture/engineering-assurance.svg"
+    }
+  ],
+  "implemented_components": [
+    {
+      "evidence": [
+        "configs/phase4_training.yaml",
+        "src/purchase_propensity/training/train.py",
+        "reports/phase4/training_receipt.json"
+      ],
+      "id": "configuration_training",
+      "status": "implemented"
+    },
+    {
+      "evidence": [
+        "configs/phase4_artifact.yaml",
+        "src/purchase_propensity/deployment/artifact.py",
+        "reports/phase4/artifact_receipt.json"
+      ],
+      "id": "unified_artifact",
+      "status": "implemented"
+    },
+    {
+      "evidence": [
+        "configs/phase4_scoring.yaml",
+        "src/purchase_propensity/scoring/score_batch.py",
+        "reports/phase4/batch_scoring_receipt.json"
+      ],
+      "id": "label_free_batch_scoring",
+      "status": "implemented"
+    },
+    {
+      "evidence": [
+        "configs/phase4_prediction_table.yaml",
+        "src/purchase_propensity/publishing/prediction_table.py",
+        "src/purchase_propensity/publishing/publish_predictions.py",
+        "reports/phase4/prediction_table_receipt.json"
+      ],
+      "id": "versioned_bigquery_output",
+      "status": "demonstrated"
+    },
+    {
+      "evidence": [
+        "configs/phase4_monitoring.yaml",
+        "src/purchase_propensity/monitoring/run_monitoring.py",
+        "reports/phase4/monitoring_receipt.json"
+      ],
+      "id": "pre_label_monitoring",
+      "status": "implemented"
+    },
+    {
+      "evidence": [
+        "configs/phase4_reproduction.yaml",
+        "src/purchase_propensity/reproducibility/clean_environment.py",
+        "reports/phase4/clean_environment_receipt.json"
+      ],
+      "id": "clean_environment_reproduction",
+      "status": "implemented"
+    }
+  ],
+  "issue": 37,
+  "not_implemented": [
+    "continuous_cloud_scheduling",
+    "automatic_retraining_or_promotion",
+    "real_time_serving",
+    "mature_post_label_performance_monitoring",
+    "production_alert_routing_or_on_call_response",
+    "automatic_rollback",
+    "campaign_incrementality_or_roi_measurement"
+  ],
+  "official_references": [
+    {
+      "title": "MLOps: Continuous delivery and automation pipelines",
+      "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+      "use": "separate implemented CI and batch components from absent CD/CT automation"
+    },
+    {
+      "title": "MLflow Tracking",
+      "url": "https://www.mlflow.org/docs/latest/tracking/",
+      "use": "describe run-level parameters, code versions, metrics, and artifacts as lineage"
+    },
+    {
+      "title": "Introduction to partitioned tables",
+      "url": "https://cloud.google.com/bigquery/docs/partitioned-tables",
+      "use": "explain the demonstrated partition-and-cluster prediction table"
+    },
+    {
+      "title": "Workflow syntax for GitHub Actions",
+      "url": "https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax",
+      "use": "document the read-only CI permission boundary"
+    },
+    {
+      "title": "scikit-learn model persistence",
+      "url": "https://scikit-learn.org/stable/model_persistence.html",
+      "use": "state trusted-artifact and same-environment constraints for joblib persistence"
+    }
+  ],
+  "protocol_version": "phase5-architecture-v1",
+  "purpose": "portfolio_presentation_only",
+  "source_hashes": {
+    "configs/feature_contract.yaml": "38d89fb1f12e7a3cc9e178913ff870bb157707c4633ebda1ccf403ce3dcf8783",
+    "configs/phase3_final_selection.yaml": "7afe88d0f7f4f2a0f19df241fbbbf34e49e029efc34344f50ee528b7ecc6492f",
+    "configs/phase3_final_test.yaml": "34bc3ede6e795ad7ee719c46b87a80541850d707cba1e3d2b466f9f82ffefec9",
+    "configs/phase3a_paired_cluster_bootstrap.yaml": "41a7950048acbe853295b9b3e025844faaeb4ea75bf095f54fdfb152b0745596",
+    "configs/phase3a_rolling_origin.yaml": "b2c9522b2adfff17f5e3db9d5854833bd581c44a34d87ac90cd1878fef50bccb",
+    "configs/phase4_artifact.yaml": "f1186b17be3bce852652faabec1e580bbdc7a41b4b42618500b1524481f82f8f",
+    "configs/phase4_monitoring.yaml": "76128378e4f6b543e4ce81ab529a570174df04ce70fd1882b0f5b6f9927e929f",
+    "configs/phase4_prediction_table.yaml": "7a8117fa2cb099707d3ed263eef367a78de080769e295f332846e5b5132f62a7",
+    "configs/phase4_reproduction.yaml": "013ff4bcffabd278147349d940c9a568271a4ba8491a7ebbaeb59924a56dc9db",
+    "configs/phase4_scoring.yaml": "073d75c32453839833531b1a4c4e41a2ecbe5c58a157426cad825464d2a35a00",
+    "configs/phase4_training.yaml": "173be3084f81a15c99c7835533e86a2ac80b3a04926916790ace58fed1cfaffb",
+    "reports/phase4/artifact_receipt.json": "842b73f589a37363fa8dc38b723274d41073f6cd28d255a775f69c7793cb17d7",
+    "reports/phase4/batch_scoring_receipt.json": "590a362902b4c762049800490996875557ac9c22262d513587a2c547d4c8af2c",
+    "reports/phase4/clean_environment_receipt.json": "1e7112f6d0970b461e72139e8f5f966b78e4156aaf3c0aec7b8161c124f58285",
+    "reports/phase4/monitoring_receipt.json": "94fd59f6bf3fdf4d9fcb85add237acbc1e41904c6c067448e893953fd0dd6654",
+    "reports/phase4/prediction_table_receipt.json": "d34f4aadf3ee2a2c327a0b506c31b095690cf93e4fcc68e9a00f68d32449da2e",
+    "reports/phase4/training_receipt.json": "ffab46863a0edfd63948d2b6c482025090a37584b763ef2154d761920185e71b",
+    "src/purchase_propensity/deployment/artifact.py": "f4a7087901bfe57b9760f787a74ea3f294dd99fb3d889858a2a5f44fb283e38e",
+    "src/purchase_propensity/monitoring/run_monitoring.py": "b703388d294552084d19b21fe4c21cccdb6837ddaeb6ea456da59cb33fde606a",
+    "src/purchase_propensity/publishing/prediction_table.py": "fb47bf9919c37b2e529e7982a9086ac295e3de528e96d4d47980bea4c7fcbde3",
+    "src/purchase_propensity/publishing/publish_predictions.py": "e1762dd2d44732fafa803b7dc6162cd6e886fb3eb47e5467ad7553d00788116b",
+    "src/purchase_propensity/reproducibility/clean_environment.py": "15b41b4534fa49775aa712f4bdeeae8c483573c37bff0dc6b29f9a457e5d11e9",
+    "src/purchase_propensity/scoring/score_batch.py": "0ec5ac92b06f6b6e633bdece2e1a22ba878b40a48bd7f81df31d2e411519f932",
+    "src/purchase_propensity/training/train.py": "ee1ea233f5a91b48d409a23fdf4be8d4d4f9387e14046148d39aa9b5af7b8f24"
+  }
+}
