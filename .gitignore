@@ -2,16 +2,23 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
+*.egg-info/
+build/
+dist/
 
 # Virtual environments
 .venv/
 venv/
 
-# Secrets
+# Secrets and local credentials
 .env
+.secrets/
+*.key
 *.pem
+*.p12
 service-account*.json
 credentials*.json
 
@@ -23,20 +30,25 @@ data/processed/
 
 # Models and experiment artifacts
 artifacts/
+.mlflow/
 mlruns/
+*.joblib
+*.pkl
+*.pickle
+*.whl
+*.db
+*.sqlite
+*.sqlite3
 
 # Notebook checkpoints
 .ipynb_checkpoints/
 
 # macOS
-.DS_Store*.joblib
-
-
 .DS_Store
-*.egg-info/
-/.mlflow/
-/mlruns/
+
+# Local debugging output
 /sql/debug 检查日志.sql
+
 # Local MLflow run registries
 reports/metrics/*_registry.json
 
