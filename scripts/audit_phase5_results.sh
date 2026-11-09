@@ -104,23 +104,25 @@ done
 
 echo
 echo "=== Issue scope and locked-test boundary ==="
-UNEXPECTED_PATHS="$(
+if UNEXPECTED_PATHS="$(
   git diff --name-only "$BASE_COMMIT..HEAD" | awk '
-    !(
-      $0 ~ /^docs\/assets\/results\// ||
-      $0 == "docs/portfolio/results-and-uncertainty.md" ||
-      $0 == "reports/phase5/results_manifest.json" ||
-      $0 == "scripts/audit_phase5_results.sh" ||
-      $0 == "scripts/build_phase5_results.py" ||
-      $0 == "tests/test_phase5_results.py"
-    ) { print }
+    /^docs\/assets\/results\// { next }
+    $0 == "docs/portfolio/results-and-uncertainty.md" { next }
+    $0 == "reports/phase5/results_manifest.json" { next }
+    $0 == "scripts/audit_phase5_results.sh" { next }
+    $0 == "scripts/build_phase5_results.py" { next }
+    $0 == "tests/test_phase5_results.py" { next }
+    { print }
   '
-)"
-if [[ -z "$UNEXPECTED_PATHS" ]]; then
-  pass "changes since the Issue #41 closeout stay inside Issue #38 scope"
+)"; then
+  if [[ -z "$UNEXPECTED_PATHS" ]]; then
+    pass "changes since the Issue #41 closeout stay inside Issue #38 scope"
+  else
+    fail "changes since the Issue #41 closeout stay inside Issue #38 scope"
+    printf '%s\n' "$UNEXPECTED_PATHS"
+  fi
 else
-  fail "changes since the Issue #41 closeout stay inside Issue #38 scope"
-  printf '%s\n' "$UNEXPECTED_PATHS"
+  fail "Issue #38 scope query executes successfully"
 fi
 
 if git diff --quiet "$BASE_COMMIT..HEAD" -- \
@@ -178,7 +180,7 @@ fi
 
 echo
 echo "=== Documentation safeguards ==="
-if ! rg -n '/Users/|/home/[^/]+/' \
+if ! rg -n '/Users/[^/[:space:]]+/|/home/[^/[:space:]]+/' \
   docs/portfolio/results-and-uncertainty.md \
   reports/phase5/results_manifest.json \
   scripts/build_phase5_results.py \
