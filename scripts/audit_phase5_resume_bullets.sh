@@ -1,0 +1,271 @@
+#!/usr/bin/env bash
+
+set -u
+set -o pipefail
+
+BASE_COMMIT="76c0c5d7e4fb7a9c2f75c12d17bcccc040ab1583"
+REPOSITORY="betteryum/purchase-propensity-ml"
+FAILED_CHECKS=0
+
+pass() {
+  printf 'PASS: %s\n' "$1"
+}
+
+fail() {
+  printf 'FAIL: %s\n' "$1"
+  FAILED_CHECKS=$((FAILED_CHECKS + 1))
+}
+
+expected_files=(
+  "docs/portfolio/resume-bullets.md"
+  "reports/phase5/resume_bullets_manifest.json"
+  "scripts/audit_phase5_resume_bullets.sh"
+  "scripts/build_phase5_resume_bullets.py"
+  "tests/test_phase5_resume_bullets.py"
+)
+
+echo "=== Environment and repository state ==="
+if [[ "${CONDA_DEFAULT_ENV:-}" == "purchase-propensity" ]]; then
+  pass "conda environment is purchase-propensity"
+else
+  fail "conda environment is purchase-propensity"
+fi
+
+if [[ "$(python -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')" == "3.11" ]]; then
+  pass "Python major/minor version is 3.11"
+else
+  fail "Python major/minor version is 3.11"
+fi
+
+if [[ "$(git branch --show-current)" == "main" ]]; then
+  pass "branch is main"
+else
+  fail "branch is main"
+fi
+
+HEAD_SHA="$(git rev-parse HEAD)"
+printf 'HEAD=%s\n' "$HEAD_SHA"
+
+if [[ -z "$(git status --porcelain)" ]]; then
+  pass "worktree is clean"
+else
+  fail "worktree is clean"
+fi
+
+REMOTE_SHA="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+if [[ -n "$REMOTE_SHA" && "$HEAD_SHA" == "$REMOTE_SHA" ]]; then
+  pass "HEAD equals live origin/main"
+else
+  fail "HEAD equals live origin/main"
+fi
+
+echo
+echo "=== Issue dependency and CI state ==="
+issue43_state="$(gh issue view 43 --repo "$REPOSITORY" --json state --jq '.state' 2>/dev/null || true)"
+if [[ "$issue43_state" == "OPEN" ]]; then
+  pass "Issue #43 remains open"
+else
+  fail "Issue #43 remains open"
+fi
+
+dependency_failures=()
+for issue in 36 37 38 39 40 41 42; do
+  state="$(gh issue view "$issue" --repo "$REPOSITORY" --json state --jq '.state' 2>/dev/null || true)"
+  if [[ "$state" != "CLOSED" ]]; then
+    dependency_failures+=("#$issue=$state")
+  fi
+done
+if [[ "${#dependency_failures[@]}" -eq 0 ]]; then
+  pass "evidence dependencies Issues #36-#42 remain closed"
+else
+  fail "evidence dependencies Issues #36-#42 remain closed"
+  printf '%s\n' "${dependency_failures[@]}"
+fi
+
+ci_record="$(
+  gh run list \
+    --repo "$REPOSITORY" \
+    --commit "$HEAD_SHA" \
+    --workflow CI \
+    --limit 20 \
+    --json databaseId,headSha,status,conclusion \
+    --jq "[.[] | select(.headSha == \"$HEAD_SHA\" and .status == \"completed\" and .conclusion == \"success\")][0] // empty" \
+    2>/dev/null || true
+)"
+if [[ -n "$ci_record" ]]; then
+  ci_run_id="$(printf '%s' "$ci_record" | python -c 'import json,sys; print(json.load(sys.stdin)["databaseId"])')"
+  pass "exact HEAD has a successful completed CI run ($ci_run_id)"
+else
+  fail "exact HEAD has a successful completed CI run"
+fi
+
+echo
+echo "=== Required tracked files ==="
+for path in "${expected_files[@]}"; do
+  if git ls-files --error-unmatch "$path" >/dev/null 2>&1; then
+    pass "$path is tracked"
+  else
+    fail "$path is tracked"
+  fi
+done
+
+echo
+echo "=== Issue scope and locked-test boundary ==="
+changed_files="$(git diff --name-only "$BASE_COMMIT"..HEAD | sort)"
+unexpected_files="$(
+  comm -23 \
+    <(printf '%s\n' "$changed_files" | sed '/^$/d' | sort) \
+    <(printf '%s\n' "${expected_files[@]}" | sort)
+)"
+if [[ -z "$unexpected_files" ]]; then
+  pass "changes since the Issue #42 closeout stay inside Issue #43 scope"
+else
+  fail "changes since the Issue #42 closeout stay inside Issue #43 scope"
+  printf '%s\n' "$unexpected_files"
+fi
+
+locked_change="$(
+  git diff --name-only "$BASE_COMMIT"..HEAD \
+    | rg -i '(configs/phase3_final_test|reports/final_test|run_locked_final_test|validate_locked_final_test|test_locked_final_test)' \
+    || true
+)"
+if [[ -z "$locked_change" ]]; then
+  pass "locked-test configuration, implementation, tests, and evidence are unchanged"
+else
+  fail "locked-test configuration, implementation, tests, and evidence are unchanged"
+  printf '%s\n' "$locked_change"
+fi
+
+boundary_result="$(python - <<'PY'
+import json
+from pathlib import Path
+
+manifest = json.loads(Path("reports/phase5/resume_bullets_manifest.json").read_text())
+expected = {
+    "test_accessed": False,
+    "evaluation_claim_added": False,
+    "model_changed": False,
+    "features_changed": False,
+    "threshold_selected": False,
+    "external_system_write": False,
+    "production_deployment_claimed": False,
+}
+print("RESULT=PASS" if manifest.get("boundaries") == expected else "RESULT=FAIL")
+PY
+)"
+if [[ "$boundary_result" == "RESULT=PASS" ]]; then
+  pass "manifest records documentation-only and consumed-test boundaries"
+else
+  fail "manifest records documentation-only and consumed-test boundaries"
+fi
+
+echo
+echo "=== Evidence hashes and deterministic resume manifest ==="
+manifest_check="$(python scripts/build_phase5_resume_bullets.py --check 2>&1)"
+printf '%s\n' "$manifest_check"
+if [[ "$manifest_check" == *"PHASE5_RESUME_BULLETS_MANIFEST=PASS"* ]]; then
+  pass "resume bytes, source hashes, and committed manifest are deterministic"
+else
+  fail "resume bytes, source hashes, and committed manifest are deterministic"
+fi
+
+echo
+echo "=== Resume-bullet safeguards ==="
+documentation_result="$(python - <<'PY'
+import re
+from pathlib import Path
+
+paths = (
+    "docs/portfolio/resume-bullets.md",
+    "reports/phase5/resume_bullets_manifest.json",
+    "scripts/audit_phase5_resume_bullets.sh",
+    "scripts/build_phase5_resume_bullets.py",
+    "tests/test_phase5_resume_bullets.py",
+)
+personal_prefix = "/" + "Users/"
+personal_name = "liyou" + "ming"
+stale_words = ("TO" + "DO", "Dra" + "ft", "Provi" + "sional")
+personal = []
+stale = []
+for path in paths:
+    text = Path(path).read_text(encoding="utf-8")
+    if personal_prefix in text or personal_name in text.lower():
+        personal.append(path)
+    if any(re.search(rf"\b{word}\b", text) for word in stale_words):
+        stale.append(path)
+print("personal=" + " | ".join(personal))
+print("stale=" + " | ".join(stale))
+print("RESULT=PASS" if not personal and not stale else "RESULT=FAIL")
+PY
+)"
+if [[ "$documentation_result" == *"RESULT=PASS"* ]]; then
+  pass "Issue #43 files contain no personal path or stale placeholder language"
+else
+  fail "Issue #43 files contain no personal path or stale placeholder language"
+  printf '%s\n' "$documentation_result"
+fi
+
+boundary_visibility="$(python - <<'PY'
+from pathlib import Path
+
+document = " ".join(
+    Path("docs/portfolio/resume-bullets.md").read_text(encoding="utf-8").split()
+).lower()
+required = (
+    "29.20× lift@1% on a one-time locked test",
+    "2/16 weaker weeks",
+    "unsupported device slices",
+    "production-style batch pipeline",
+    "fully production deployed",
+    "pre-label monitoring",
+    "monitored live ap, lift, roi, or campaign performance",
+    "propensity model",
+    "proved uplift, causality, or incremental campaign roi",
+)
+missing = [phrase for phrase in required if phrase not in document]
+if missing:
+    print("missing=" + " | ".join(missing))
+    print("RESULT=FAIL")
+else:
+    print("RESULT=PASS")
+PY
+)"
+if [[ "$boundary_visibility" == *"RESULT=PASS"* ]]; then
+  pass "quantified evidence, unfavorable findings, and claim guardrails remain visible"
+else
+  fail "quantified evidence, unfavorable findings, and claim guardrails remain visible"
+  printf '%s\n' "$boundary_visibility"
+fi
+
+echo
+echo "=== Targeted tests ==="
+if python -m pytest -q tests/test_phase5_resume_bullets.py; then
+  pass "Issue #43 targeted tests pass"
+else
+  fail "Issue #43 targeted tests pass"
+fi
+
+echo
+echo "=== Repository quality gate ==="
+if bash scripts/quality_gate.sh; then
+  pass "shared repository quality gate passes"
+else
+  fail "shared repository quality gate passes"
+fi
+
+if git diff --check "$BASE_COMMIT"..HEAD; then
+  pass "committed Issue #43 diff has no whitespace errors"
+else
+  fail "committed Issue #43 diff has no whitespace errors"
+fi
+
+echo
+echo "=== Final result ==="
+printf 'FAILED_CHECKS=%s\n' "$FAILED_CHECKS"
+if [[ "$FAILED_CHECKS" -eq 0 ]]; then
+  echo "PHASE5_ISSUE43_AUDIT=PASS"
+  exit 0
+fi
+
+echo "PHASE5_ISSUE43_AUDIT=FAIL"
+exit 1
