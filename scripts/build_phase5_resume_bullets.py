@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCUMENT = ROOT / "docs/portfolio/resume-bullets.md"
 OUTPUT = ROOT / "reports/phase5/resume_bullets_manifest.json"
 SOURCE_COMMIT = "76c0c5d7e4fb7a9c2f75c12d17bcccc040ab1583"
-DOCUMENT_SHA256 = "5eba3bed03cc64f166b4c77b18f3e9863e41aa186a0b4bbf0ac38e5fb4fe0db9"
+DOCUMENT_SHA256 = "c83d5ecc42e274e60ce017cac9af6689d9eefabe38762aa7061c73ba58bf1b43"
 
 SOURCE_HASHES = {
     "README.md": "51e41b433eb8e6bf218fb0237f71fbfa51a127d2920bd99accdff6ed4799096c",

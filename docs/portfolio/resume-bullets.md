@@ -7,7 +7,8 @@ once.
 
 ## Recommended project heading
 
-**Purchase Propensity ML — End-to-End Machine Learning Portfolio Project**  
+**Purchase Propensity ML — End-to-End Machine Learning Portfolio Project**
+
 Python · SQL · LightGBM · scikit-learn · BigQuery · MLflow · pytest · GitHub
 Actions
 
