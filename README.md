@@ -1,291 +1,252 @@
 # Purchase Propensity ML
 
-A leakage-safe, time-aware purchase-propensity system built from the public
-Google Analytics 360 ecommerce sample using BigQuery, Python, LightGBM, and
-MLflow.
-
-The model predicts whether an eligible visitor will purchase during the next
-14 days using only behavior available before a weekly prediction cutoff. The
-resulting scores rank visitors for capacity-constrained marketing outreach.
-
-## Project Status
-
-| Phase | Status | Outcome |
-|---|---|---|
-| Phase 1 — Problem Definition and Official Baseline | Complete | Reproduced and audited the official session-level baseline |
-| Phase 2 — Leakage-Safe Training Dataset | Complete | Built a point-in-time visitor-cutoff modeling table |
-| Phase 3 — Python Modeling and Controlled Experiments | Complete | Selected and evaluated the final LightGBM model |
-| Phase 3A — Robustness and Uncertainty Audit | Complete | Audited temporal, seed, sampling, and slice stability |
-| Phase 4 — Production-Style Batch Pipeline | Complete | Packaged the frozen model into a tested, monitored batch workflow |
-| Phase 5 — Portfolio Release | Planned | Finalize architecture, model card, reproduction guide, and interview materials |
-
-See [ROADMAP.md](ROADMAP.md) for the complete project plan.
-
-## Business Problem
-
-Every week, score eligible visitors by their probability of purchasing during
-the following 14 days.
-
-A marketing team can use these scores to select the highest-ranked visitors when
-campaign capacity is limited.
-
-This is a **propensity model**, not an uplift or causal model. It estimates who
-is likely to purchase, not who will purchase because they receive a marketing
-message.
-
-## Prediction Contract
-
-- **Prediction unit:** one eligible visitor at one weekly cutoff
-- **Observation features:** mixed 7-day and 30-day historical behavior
-- **Availability gap:** the calendar day immediately before the cutoff is excluded
-- **Label:** at least one purchase during `[cutoff, cutoff + 14 days)`
-- **Scoring cadence:** weekly
-- **Identifier:** anonymous browser-level `fullVisitorId`, not a verified person
-- **Primary business metric:** within-cutoff Lift@1%
-- **Primary model-selection metric:** validation average precision
-
-Detailed definitions:
-
-- [Prediction contract](docs/prediction_contract.md)
-- [Leakage audit](docs/leakage_audit.md)
-- [Modeling data dictionary](docs/modeling_data_dictionary.md)
-
-## Why the Official Baseline Was Not Enough
-
-The official BigQuery ML tutorial predicts whether a completed session contains
-a transaction using fields from that same session.
-
-That tutorial does not answer this project's marketing question. A
-future-purchase model must score visitors before the future purchase window
-begins.
-
-This project therefore changes the modeling unit from a completed session to a
-visitor-cutoff occasion and reconstructs every feature using only historical
-sessions available before that cutoff.
-
-## Dataset
-
-The modeling dataset contains 2,841,748 visitor-cutoff rows and 4,938 positive
-labels.
-
-| Split | Rows | Positives | Positive rate |
-|---|---:|---:|---:|
-| Train | 2,216,532 | 3,635 | 0.1640% |
-| Validation | 205,112 | 403 | 0.1965% |
-| Purged boundaries | 161,097 | 349 | 0.2166% |
-| Locked temporal test | 259,007 | 551 | 0.2127% |
-
-Cutoffs are split chronologically. Weekly cutoffs are purged between train,
-validation, and test so that the 14-day label windows do not cross split
-boundaries.
-
-Raw data and credentials are not committed to this repository.
-
-## Experimental Path
-
-All candidate models used the same temporal data contract and shared evaluation
-implementation.
-
-| Model or study | Main result |
-|---|---|
-| Dummy prior | Established the random-ranking baseline |
-| Logistic Regression | Established a strong interpretable baseline |
-| Default LightGBM | Underperformed Logistic and was not promoted |
-| Regularized LightGBM | R4 became the strongest eligible candidate |
-| CatBoost | Improved over Logistic but did not exceed R4 |
-| Learning-to-rank | Similar AP but weaker Lift@1% and weekly stability |
-| FT-Transformer | Did not exceed R4 across three seeds |
-| Tabular ResNet | Stopped under the predeclared screening protocol |
-| Feature-group ablation | Identified informative feature groups |
-| Observation-window study | Retained the mixed 7-day and 30-day representation |
-| Probability calibration | Retained raw R4 probabilities |
-
-The complete hypothesis-to-decision history is documented in the [experiment-selection ledger](docs/phases/phase-3-experiment-selection-ledger.md).
-
-The final selection was made on validation only. Rejected candidates were not
-scored on the final test.
-
-## Selected Model
-
-| Property | Value |
-|---|---|
-| Model | `lgbm_r4_stochastic_regularized` |
-| Family | LightGBM |
-| Random seed | 42 |
-| Trees | 168 |
-| Feature representation | Mixed 7-day and 30-day history |
-| Probability representation | Raw |
-| MLflow source run | `85a0150d05bf4961a892b1379bdc88b0` |
-
-Validation comparison:
-
-| Model | Average precision | Lift@1% | Weekly-min Lift@1% | Log loss |
-|---|---:|---:|---:|---:|
-| Dummy prior | 0.001965 | 1.000 | 1.000 | 0.014238 |
-| Logistic Regression | 0.047894 | 25.287 | 23.649 | 0.010563 |
-| Selected R4 LightGBM | 0.063404 | 29.998 | 24.724 | 0.010212 |
-
-Relative to Logistic Regression, R4 improved validation average precision by
-32.38% and Lift@1% by 18.63%.
-
-## One-Time Locked Test Result
-
-After model selection was frozen, the exact train-only R4 artifact was evaluated
-once on the later temporal test period.
-
-| Metric | Final test result |
-|---|---:|
-| Average precision | 0.053201 |
-| ROC AUC | 0.950665 |
-| Log loss | 0.010915 |
-| Brier score | 0.002063 |
-| Precision@1% | 6.211% |
-| Recall@1% | 29.220% |
-| Lift@1% | 29.198 |
-| Weekly-min Lift@1% | 20.146 |
-
-The final test is consumed. It may not be reused for model selection, tuning,
-calibration, or new slice discovery.
-
-Compared with validation, final-test AP declined by 16.09%, while Lift@1%
-declined by 2.67%. Weekly-min Lift declined by 18.52%, demonstrating why pooled
-metrics alone are insufficient.
-
-## Campaign-Capacity Interpretation
-
-The following capacity analysis was declared before final-test access and
-generated during the single authorized test evaluation.
-
-| Campaign capacity | Visitors selected | Purchasers captured | Precision | Recall | Lift |
-|---:|---:|---:|---:|---:|---:|
-| 0.1% | 262 | 33 | 12.60% | 5.99% | 59.20 |
-| 0.5% | 1,297 | 108 | 8.33% | 19.60% | 39.14 |
-| 1.0% | 2,592 | 161 | 6.21% | 29.22% | 29.20 |
-| 2.0% | 5,183 | 240 | 4.63% | 43.56% | 21.77 |
-| 5.0% | 12,953 | 355 | 2.74% | 64.43% | 12.88 |
-
-The 1% operating point is a predeclared project scenario, not a measured budget
-from a real marketing organization. Multiple capacities are reported so a
-future stakeholder can choose an operating point based on campaign cost and
-available outreach capacity.
-
-## Robustness and Uncertainty
-
-Phase 3A audited the selected R4 model without reopening model selection.
-
-### Rolling-origin backtest
-
-Across four earlier temporal origins, R4 exceeded Logistic on AP, Lift@1%,
-weekly-min Lift, log loss, and Brier in all four folds.
-
-At the individual-week level, R4 Lift@1% was higher in 13 of 16 weeks, equal in
-one week, and lower in two weeks.
-
-### Random-seed stability
-
-Five predeclared R4 seeds produced:
-
-| Stability metric | Result |
-|---|---:|
-| AP coefficient of variation | 1.56% |
-| Lift@1% coefficient of variation | 1.41% |
-| Weekly-min Lift coefficient of variation | 7.13% |
-
-Pooled performance was stable, while worst-week performance was more sensitive
-to the training seed. The original frozen seed 42 remained selected.
-
-### Paired visitor-cluster bootstrap
-
-Two thousand paired bootstrap samples resampled complete visitors instead of
-treating repeated visitor-cutoff rows as independent.
-
-| R4 minus Logistic difference | 95% percentile interval |
-|---|---:|
-| Lift@1% | `[+0.958, +8.577]` |
-| Log loss | `[-0.000515, -0.000189]` |
-| Average precision | `[-0.000801, +0.037400]` |
-
-Lift@1% and log-loss improvements were comparatively stable. The AP point
-estimate favored R4, but its interval included zero, so the project does not
-claim definitive statistical superiority for AP.
-
-### Predefined validation slices
-
-R4 outperformed Logistic across all reported metrics in the six predefined
-slices with sufficient positive support.
-
-Mobile, tablet, and unknown-device slices did not contain enough positive
-support for strong conclusions and are explicitly retained as limitations.
-
-## Reproducibility and Governance
-
-The project includes:
-
-- version-controlled BigQuery SQL;
-- point-in-time feature and label contracts;
-- temporal train, validation, purge, and test boundaries;
-- shared preprocessing and evaluation code;
-- tie-aware within-cutoff Top-K metrics;
-- MLflow parameters, metrics, tags, and artifacts;
-- clean-Git requirements for final evidence;
-- configuration files for controlled experiments;
-- automated protocol validators;
-- an atomic one-time final-test receipt;
-- model and data artifact hashes.
-
-Phase 4 converted the frozen workflow into a configuration-driven, testable,
-and monitored batch-scoring pipeline. See
-[the Phase 4 closeout](docs/phases/phase-4-closeout.md) for the evidence,
-incidents, and remaining operational boundaries.
-
-## Known Limitations
-
-- The public dataset covers approximately one year and uses a legacy Universal
-  Analytics export.
-- `fullVisitorId` represents an anonymous browser, not necessarily one person.
-- Cross-device behavior cannot be reliably joined.
-- Historical export-arrival timestamps are unavailable; the one-day gap is a
-  conservative engineering assumption based on the documented export schedule.
-- Positive outcomes are rare, and several device slices have insufficient
-  positive support.
-- Weekly downside performance is less stable than pooled performance.
-- The model estimates purchase propensity, not incremental campaign impact.
-- Actual campaign cost, treatment response, and customer-contact constraints are
-  unavailable in the public dataset.
-
-## Technology
-
-- BigQuery and SQL
-- Python 3.11
-- pandas and PyArrow
-- scikit-learn
-- LightGBM and CatBoost
-- MLflow
-- pytest
-- Kaggle GPU for bounded deep-learning experiments
-- Git and GitHub
-
-## Repository Structure
-
-| Directory | Purpose |
-|---|---|
-| `configs/` | Versioned experiment protocols |
-| `data/` | Local-data interface documentation and manifests |
-| `docs/` | Contracts, decisions, runbooks, and phase closeouts |
-| `reports/` | Versioned metrics and robustness evidence |
-| `sql/` | BigQuery staging, feature, label, and validation SQL |
-| `src/` | Reusable Python package |
-| `tests/` | Protocol, metric, model, and governance tests |
-
-## Next Step
-
-Phase 5 packages the completed system for independent review:
-
-1. finalize the README and repository navigation;
-2. publish architecture and results diagrams;
-3. write the model card and reproduction guide;
-4. prepare interview notes and evidence-based resume bullets;
-5. run a portfolio-readiness audit and publish version 1.0.
-
-Phase 5 is a communication and release phase. It does not reopen model selection,
-access the consumed final test, or create new performance claims.
+[![CI](https://github.com/betteryum/purchase-propensity-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/betteryum/purchase-propensity-ml/actions/workflows/ci.yml)
+
+An evidence-backed, leakage-safe weekly purchase-propensity project built from
+the public Google Analytics 360 ecommerce sample. It combines controlled
+temporal evaluation with a tested, production-style batch scoring pipeline.
+
+At the predeclared 1% weekly capacity, the frozen LightGBM model selected 2,592
+visitor-cutoff rows and captured 161 of 551 purchasers on the one-time locked
+test: 6.21% precision, 29.22% recall, and **29.20× Lift@1%**.
+
+**Claim boundary:** this is a propensity model, not an uplift or causal model.
+It ranks who is more likely to purchase; it does not estimate who will buy
+because of marketing. The repository demonstrates a production-style batch
+pipeline, not a continuously operated company production system.
+
+## Project at a glance
+
+| Item | Evidence-backed answer |
+| --- | --- |
+| Business task | Rank eligible visitors each week for capacity-limited outreach |
+| Prediction target | Purchase during the next 14 days |
+| Observation | Mixed 7-day and 30-day history with a one-day availability gap |
+| Modeling unit | One anonymous browser-level visitor at one weekly cutoff |
+| Selection metric | Validation average precision (AP) |
+| Operational metric | Within-cutoff Lift@1% |
+| Frozen model | Regularized LightGBM, seed 42, 168 trees, raw probabilities |
+| Final confirmation | One-time locked temporal test, now consumed |
+| Engineering scope | Configuration-driven training, unified artifact, batch scoring, versioned output, CI, pre-label monitoring, and clean-wheel reproduction |
+
+The modeling table contains 2,841,748 visitor-cutoff rows and 4,938 positives.
+All splits are chronological, and purge gaps prevent 14-day label windows from
+crossing split boundaries. Raw data, cloud credentials, and runtime artifacts
+are not committed.
+
+## Business and prediction contract
+
+The public BigQuery ML tutorial predicts whether a completed session contains a
+transaction. That is useful as a learning baseline, but it cannot answer a
+forward-looking marketing question because it observes the session in which the
+outcome may already occur.
+
+This project instead reconstructs features at weekly cutoffs using only earlier
+sessions:
+
+| Contract element | Definition |
+| --- | --- |
+| Eligibility | Visitor has observable history before the cutoff |
+| Observation windows | Previous 7 and 30 days |
+| Availability gap | Calendar day immediately before cutoff excluded |
+| Label window | Purchase in `[cutoff, cutoff + 14 days)` |
+| Cadence | Weekly |
+| Ranking | Deterministic within each cutoff |
+| Capacity rule | Highest-ranked 1% within each cutoff |
+| Identifier | `fullVisitorId`, interpreted as a browser ID rather than a person |
+
+See the [prediction contract](docs/prediction_contract.md),
+[leakage audit](docs/leakage_audit.md), and
+[modeling data dictionary](docs/modeling_data_dictionary.md) for exact
+definitions.
+
+## Project evolution
+
+Each phase removes a different source of modeling or delivery risk:
+
+| Phase | Question answered | Evidence delivered |
+| --- | --- | --- |
+| Phase 1 — Problem definition | Does the official session-level baseline match the intended marketing decision? | Reproduced the tutorial baseline, audited prediction timing, identified the target mismatch, and defined a forward-looking visitor-cutoff contract |
+| Phase 2 — Leakage-safe dataset | Can every feature be reconstructed from information available at scoring time? | Built the 2,841,748-row point-in-time modeling table, enforced observation and label windows, and created chronological train, validation, purge, and test boundaries |
+| Phase 3 — Controlled modeling | Which eligible model wins without consulting the final test? | Compared baselines and model families under one contract, froze R4 on validation, and consumed the locked test once |
+| Phase 3A — Robustness audit | Does the frozen decision survive temporal, seed, sampling, and slice checks? | Retained favorable, null, unfavorable, low-support, and unsupported findings without replacing the model |
+| Phase 4 — Batch engineering | Can the frozen workflow be trained, packaged, scored, tested, monitored, and reproduced? | Delivered the configuration-driven production-style batch pipeline and documented its operational boundaries |
+
+This sequence matters: better model scores would not repair a misaligned target
+or a leaked dataset, and packaging cannot make unsupported evaluation claims
+valid.
+
+## Results
+
+Model selection used validation data only. The frozen winner was then evaluated
+once on five later weekly cutoffs. Rejected candidates were not scored on the
+locked test.
+
+| Metric | Validation | Locked test | Test change |
+| --- | ---: | ---: | ---: |
+| Average precision ↑ | 0.063404 | 0.053201 | −16.09% |
+| ROC AUC ↑ | 0.946933 | 0.950665 | +0.39% |
+| Log loss ↓ | 0.010212 | 0.010915 | +6.88% (worse) |
+| Brier score ↓ | 0.001895 | 0.002063 | +8.85% (worse) |
+| Lift@1% ↑ | 29.998 | 29.198 | −2.67% |
+| Weekly-min Lift@1% ↑ | 24.724 | 20.146 | −18.52% |
+
+![Validation comparison of Dummy, Logistic, Default LightGBM, and frozen R4 on average precision and within-cutoff Lift at one percent](docs/assets/results/validation-model-comparison.svg)
+
+R4 improved validation AP by 32.38% and Lift@1% by 18.63% relative
+to Logistic Regression. The locked test retained strong ranking concentration,
+but AP, probability losses, and worst-week Lift did not reproduce their
+validation values. Those declines are part of the result, not exceptions to
+hide.
+
+The overall locked-test purchase rate was 0.213%; the selected 1% purchased at
+6.21%. The 29.20× lift therefore describes concentration relative to random
+selection within the same cutoffs. It does not measure incremental purchases
+or campaign ROI.
+
+Full tables, campaign-capacity sensitivity, and figure text equivalents are in
+[Results and uncertainty](docs/portfolio/results-and-uncertainty.md).
+
+## Robustness and uncertainty
+
+Phase 3A audited the already-selected model without reopening model selection or
+accessing the locked test.
+
+| Audit | Evidence | Limitation retained |
+| --- | --- | --- |
+| Rolling-origin backtest | R4 beat Logistic on all five reported fold-level metrics in four earlier folds | Weekly Lift was higher in 13 of 16 weeks, equal in 1, and lower in 2 |
+| Five-seed stability | AP CV 1.56%; Lift@1% CV 1.41% | Weekly-min Lift CV was 7.13%; only frozen seed 42 beat Logistic on weekly-min Lift |
+| Paired visitor bootstrap | 2,000 visitor-cluster resamples; Lift difference 95% interval `[+0.958, +8.577]` | AP, Brier, and weekly-min Lift difference intervals included zero |
+| Predefined validation slices | Six slices had at least 30 positives and favored R4 descriptively | Mobile had 13 positives, tablet had 0, and unknown/other was empty |
+
+The evidence is strongest for ranking concentration and log-loss improvement. It
+does not establish that R4 is superior on every metric, every week, or every
+device group. See the [Phase 3A closeout](docs/phases/phase-3a-closeout.md) for
+the full protocol and all unfavorable, null, and unsupported findings.
+
+## System architecture
+
+![Production-style batch architecture from versioned configuration and unified model artifact through weekly scoring, versioned BigQuery output, pre-label monitoring, and future-only labeled evaluation](docs/assets/architecture/batch-system-architecture.svg)
+
+The implemented path separates model-development governance from label-free
+weekly scoring:
+
+1. versioned configuration fixes the feature contract, training splits, model
+   parameters, and tracking metadata;
+2. preprocessing and the LightGBM classifier are packaged as one hash-verified
+   artifact;
+3. a batch command validates label-free inputs, predicts raw probabilities,
+   ranks visitors deterministically within each cutoff, and selects the top 1%;
+4. versioned output carries model, artifact, batch, cutoff, and scoring lineage;
+5. a bounded BigQuery demonstration validates schema and idempotent publication;
+6. pre-label monitoring checks schema, data quality, drift, selection counts,
+   and lineage before outcomes mature.
+
+| Capability | Demonstrated evidence | Boundary |
+| --- | --- | --- |
+| Unified artifact | Reloaded predictions match the original pipeline | Trusted, hash-verified source and compatible environment required |
+| Batch scoring | 59,752 input rows produced 59,752 outputs and 598 Top-1% selections | Demonstration batch, not continuous scheduling |
+| BigQuery output | Versioned schema, scoring-time partition, clustering, and idempotent retry | Bounded Sandbox demonstration, not a live campaign integration |
+| Monitoring | 50 pre-label checks passed with no warnings or failures | No mature labels; delayed performance remains `pending_labels` |
+| Software assurance | Unit tests, synthetic train-to-score integration, read-only CI, and clean non-editable wheel reproduction | No real-time serving, automatic retraining, promotion, or rollback |
+
+Read [Architecture and evidence flow](docs/portfolio/architecture.md) for the
+evaluation-governance and engineering-assurance diagrams, code-to-evidence map,
+and incident lessons.
+
+## Reproduce the software checks
+
+The repository supports Python 3.11. The following path installs the project as
+a non-editable local build and runs the same lint, format, and test gate used by
+GitHub Actions:
+
+```bash
+git clone https://github.com/betteryum/purchase-propensity-ml.git
+cd purchase-propensity-ml
+
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install ".[dev,tree-lightgbm]"
+
+bash scripts/quality_gate.sh
+```
+
+The quality gate runs:
+
+```text
+ruff check .
+ruff format --check .
+pytest
+```
+
+The accepted clean-environment evidence built a real wheel, installed it in an
+isolated Python 3.11 environment, ran 218 repository tests plus the synthetic
+integration test, and recorded 108 resolved packages and the wheel hash. The
+current repository test count is higher because later portfolio safeguards were
+added.
+
+This command path verifies software contracts without cloud credentials,
+external services, production snapshots, or locked-test authorization. Full
+historical data reconstruction requires access to the public Google Analytics
+sample in BigQuery and the documented cloud setup; it is intentionally not part
+of CI. See the [Phase 4 closeout](docs/phases/phase-4-closeout.md) and
+[BigQuery setup](docs/bigquery_setup.md).
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `configs/` | Versioned model, scoring, publishing, monitoring, and reproduction contracts |
+| `sql/` | BigQuery staging, point-in-time features, labels, validation, and prediction-table schema |
+| `src/purchase_propensity/` | Reusable feature, modeling, scoring, monitoring, and reproduction code |
+| `tests/` | Metric, protocol, feature, artifact, integration, CI, and documentation safeguards |
+| `reports/` | Committed metrics, receipts, manifests, and audit evidence |
+| `docs/` | Prediction contracts, decisions, phase closeouts, incidents, and portfolio documentation |
+| `.github/workflows/` | Read-only Python 3.11 continuous integration |
+
+## Evidence and documentation
+
+| Reader question | Primary document |
+| --- | --- |
+| What did the model achieve, and how uncertain is it? | [Results and uncertainty](docs/portfolio/results-and-uncertainty.md) |
+| How do training, scoring, output, monitoring, and evidence connect? | [Architecture and evidence flow](docs/portfolio/architecture.md) |
+| What is the model intended for, and when should it not be used? | [Model card](docs/portfolio/model-card.md) |
+| What are the causal, privacy, fairness, data, and operational limits? | [Limitations and ethical considerations](docs/portfolio/limitations-and-ethics.md) |
+| How were temporal, seed, sampling, and slice robustness audited? | [Phase 3A closeout](docs/phases/phase-3a-closeout.md) |
+| What production-style engineering was actually demonstrated? | [Phase 4 closeout](docs/phases/phase-4-closeout.md) |
+| Where does every Phase 5 claim come from? | [Phase 5 evidence map](docs/phases/phase-5-evidence-map.md) |
+| What is the complete project sequence? | [Roadmap](ROADMAP.md) |
+
+## Limitations and responsible use
+
+- The data cover approximately one year and use a legacy Universal Analytics
+  export.
+- Browser-level identity is not verified person or household identity, and
+  cross-device journeys are incomplete.
+- Positive outcomes are rare; several predefined device slices lack sufficient
+  support.
+- Raw probabilities are used for ranking and are not guaranteed individual
+  purchase probabilities.
+- There are no protected-class attributes, so this project cannot claim a
+  demographic fairness audit.
+- Pre-label drift checks cannot establish live AP, Lift, log loss, Brier score,
+  incrementality, or ROI.
+- A real campaign would require consent and suppression rules, frequency caps,
+  cost and value definitions, mature label joins, approved alert thresholds,
+  operational ownership, and a randomized control group for causal impact.
+
+The consumed locked test may be quoted from committed evidence but cannot be
+reloaded, rescored, sliced, recalibrated, or reused for promotion. Detailed
+safeguards are documented in
+[Limitations and ethical considerations](docs/portfolio/limitations-and-ethics.md).
+
+## Project status
+
+Phases 1–4 are complete. Phase 5 is preparing the audited documentation,
+interview materials, repository review, and version 1.0 release. Portfolio work
+only presents frozen evidence; it does not retrain the model or create new
+performance conclusions.
+
+See the [roadmap](ROADMAP.md), [license](LICENSE), and current
+[GitHub Actions workflow](.github/workflows/ci.yml).

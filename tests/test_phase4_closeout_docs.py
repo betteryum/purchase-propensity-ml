@@ -11,9 +11,10 @@ def read(relative_path: str) -> str:
 
 def test_readme_marks_phase4_complete_and_phase5_next() -> None:
     readme = read("README.md")
-    assert "| Phase 4 — Production-Style Batch Pipeline | Complete |" in readme
+    assert "Phases 1–4 are complete." in readme
+    assert "| Phase 4 — Batch engineering |" in readme
     assert "Phase 4 will convert" not in readme
-    assert "Phase 5 packages the completed system" in readme
+    assert "Phase 5 is preparing the audited documentation" in readme
     assert "docs/phases/phase-4-closeout.md" in readme
 
 
