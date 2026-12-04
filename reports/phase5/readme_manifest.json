@@ -141,7 +141,7 @@
   },
   "protocol_version": "phase5-readme-v1",
   "purpose": "recruiter_first_evidence_navigation",
-  "readme_sha256": "51e41b433eb8e6bf218fb0237f71fbfa51a127d2920bd99accdff6ed4799096c",
+  "readme_sha256": "5153c50bcebb7666cd9306398828e6e7b7e182e3fc56e524e08c34db1dd665e9",
   "source_commit": "d1c31670d5382a16d03ba0c252d493bc7b7bfc88",
   "source_hashes": {
     ".github/workflows/ci.yml": "dcdd226b61307882e48537d5963fa626f414a118f6156c1c04aa73eafc2f1d0c",
@@ -157,7 +157,7 @@
     "docs/portfolio/model-card.md": "29df1eb4b1b428e0aef341802c9fe3d122b7cda05bae106ef292e7f6e4b188a1",
     "docs/portfolio/results-and-uncertainty.md": "10855dcf9f0b91cd0bbea7c882d96df78f84bbac9a398f67af581640136fe6af",
     "docs/prediction_contract.md": "29dc3508f944fd96f218789983b93c8a18f19723d23ca45c37785ae5776e0d62",
-    "pyproject.toml": "58f745615767edba9c28004f0c18e2af8c64ccb51a15f2f5b4c8139bb5ff0360",
+    "pyproject.toml": "010291f927a2ad52e75cfd015abc335f89550807d7b1beca28fe9c607a9c8738",
     "reports/phase5/architecture_manifest.json": "9a43502f66e13c6699d6a4d128f4a8bacd8197b9719a1a8e00508a5b9fbb2e84",
     "reports/phase5/limitations_manifest.json": "67484706ddfba8b7a8bf4394f9e210ad01b00ff678bbcd2b2508e7cf3ffe245d",
     "reports/phase5/model_card_manifest.json": "f500230beed4c8aa818d41f2d36c4e2480c21c5246f9ee1f10e20c23a032fade",

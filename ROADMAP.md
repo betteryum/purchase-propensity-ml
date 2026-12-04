@@ -169,6 +169,8 @@ reopening model selection or accessing the consumed final test.
 
 ## Phase 5 — Portfolio Release
 
+**Status:** Complete — version 1.0 portfolio release
+
 ### Goal
 
 Package the project so that a recruiter or interviewer can understand
@@ -190,3 +192,14 @@ and reproduce it.
 - Main workflow is reproducible
 - Results and limitations are clearly documented
 - The project can be explained confidently in an interview
+
+### Completion Evidence
+
+- Recruiter-facing README, results, architecture, model card, limitations,
+  resume bullets, three-minute explanation, and technical question bank are
+  committed and linked.
+- Phase 5 manifests lock the accepted document bytes and source-evidence hashes.
+- Repository hygiene, targeted documentation tests, and the shared quality gate
+  pass without reopening the consumed locked test.
+- Version 1.0 is tagged from an exact green-CI `main` commit and published as a
+  GitHub Release.

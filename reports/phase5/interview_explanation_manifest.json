@@ -74,7 +74,7 @@
   },
   "source_commit": "8d576e4b5da5da1ad33871f9fb80594586dc2ebf",
   "source_hashes": {
-    "README.md": "51e41b433eb8e6bf218fb0237f71fbfa51a127d2920bd99accdff6ed4799096c",
+    "README.md": "5153c50bcebb7666cd9306398828e6e7b7e182e3fc56e524e08c34db1dd665e9",
     "docs/phases/phase-3a-closeout.md": "76d12137f3b6ce2deb5e3a7c1bafddc98f253446a4e9d5ea103a982e4ffc7e2c",
     "docs/phases/phase-4-closeout.md": "917ed8141b6a277b537b97e16fffd8895932d5950fa6abee3a0b4ef3a1fa03b9",
     "docs/phases/phase-5-evidence-map.md": "95097290cf4d15425d5ef294efbaf6c9ba62b8cad68769a5ffd26e3802fcbc53",
@@ -87,10 +87,10 @@
     "reports/phase5/architecture_manifest.json": "9a43502f66e13c6699d6a4d128f4a8bacd8197b9719a1a8e00508a5b9fbb2e84",
     "reports/phase5/limitations_manifest.json": "67484706ddfba8b7a8bf4394f9e210ad01b00ff678bbcd2b2508e7cf3ffe245d",
     "reports/phase5/model_card_manifest.json": "f500230beed4c8aa818d41f2d36c4e2480c21c5246f9ee1f10e20c23a032fade",
-    "reports/phase5/readme_manifest.json": "444d5b94715950530c6e03f306abbfb39647ee935d82427e831c9fbf57b9b31c",
-    "reports/phase5/recruiter_summary_manifest.json": "e8f569ca27d7d2001f276d60bd0437270c6cc9b07fbdcd914a89534bd96827b4",
+    "reports/phase5/readme_manifest.json": "ddeb616c60c13608c2449842f4640d098328d1991a042988fa2bb9c12557bc38",
+    "reports/phase5/recruiter_summary_manifest.json": "e8e6403a06171cca5424acd74778d19af22327c103a67be8afc3e14b7652a7d6",
     "reports/phase5/results_manifest.json": "2f4fd71f1f9e8577a9e38d46dcb309b9829c1dd06943d25f4ff862188a782220",
-    "reports/phase5/resume_bullets_manifest.json": "ffb97375b4b1730b967a2cecc2810e53fbd015935f0337cb61341dd8007e2810"
+    "reports/phase5/resume_bullets_manifest.json": "cb7c1181f397a539c7134325f31f016be295ae7a314da86fd59cf2b9be54efc5"
   },
   "verified_spoken_claims": {
     "lift_at_1pct_display": "29.20 times",

@@ -215,6 +215,7 @@ of CI. See the [Phase 4 closeout](docs/phases/phase-4-closeout.md) and
 | What are the causal, privacy, fairness, data, and operational limits? | [Limitations and ethical considerations](docs/portfolio/limitations-and-ethics.md) |
 | How were temporal, seed, sampling, and slice robustness audited? | [Phase 3A closeout](docs/phases/phase-3a-closeout.md) |
 | What production-style engineering was actually demonstrated? | [Phase 4 closeout](docs/phases/phase-4-closeout.md) |
+| How should I answer detailed technical interview questions? | [Technical interview question bank](docs/portfolio/technical-interview-question-bank.md) |
 | Where does every Phase 5 claim come from? | [Phase 5 evidence map](docs/phases/phase-5-evidence-map.md) |
 | What is the complete project sequence? | [Roadmap](ROADMAP.md) |
 
@@ -243,10 +244,9 @@ safeguards are documented in
 
 ## Project status
 
-Phases 1–4 are complete. Phase 5 is preparing the audited documentation,
-interview materials, repository review, and version 1.0 release. Portfolio work
-only presents frozen evidence; it does not retrain the model or create new
-performance conclusions.
+Phases 1–5 are complete. This repository is the audited version 1.0 portfolio
+release. Portfolio work presents frozen evidence; it does not retrain the model,
+reopen the consumed test, or create new performance conclusions.
 
 See the [roadmap](ROADMAP.md), [license](LICENSE), and current
 [GitHub Actions workflow](.github/workflows/ci.yml).

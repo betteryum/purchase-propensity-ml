@@ -9,12 +9,14 @@ def read(relative_path: str) -> str:
     return (ROOT / relative_path).read_text(encoding="utf-8")
 
 
-def test_readme_marks_phase4_complete_and_phase5_next() -> None:
+def test_readme_marks_phase5_complete() -> None:
     readme = read("README.md")
-    assert "Phases 1–4 are complete." in readme
+    normalized_readme = " ".join(readme.split())
+    assert "Phases 1–5 are complete." in readme
     assert "| Phase 4 — Batch engineering |" in readme
     assert "Phase 4 will convert" not in readme
-    assert "Phase 5 is preparing the audited documentation" in readme
+    assert "Phase 5 is preparing the audited documentation" not in readme
+    assert "audited version 1.0 portfolio release" in normalized_readme
     assert "docs/phases/phase-4-closeout.md" in readme
 
 
