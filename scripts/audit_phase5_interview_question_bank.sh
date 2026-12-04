@@ -151,6 +151,7 @@ import re
 from pathlib import Path
 
 document = Path("docs/portfolio/technical-interview-question-bank.md").read_text()
+normalized_document = " ".join(document.split())
 manifest = json.loads(
     Path("reports/phase5/interview_question_bank_manifest.json").read_text()
 )
@@ -169,7 +170,7 @@ boundaries = manifest.get("boundaries", {})
 boundary_pass = all(value is False for value in boundaries.values())
 result = (
     headings == [str(value) for value in range(1, 19)]
-    and all(phrase in document for phrase in required)
+    and all(phrase in normalized_document for phrase in required)
     and clean_references
     and boundary_pass
 )
