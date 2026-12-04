@@ -16,42 +16,52 @@ baseline, and make project decisions.
 
 | Source | Type | Used For | Status | Notes |
 |---|---|---|---|---|
-| [BigQuery ML purchase prediction tutorial](https://cloud.google.com/bigquery/docs/create-machine-learning-model) | Official documentation | Official baseline | To review | |
-| [Google Analytics BigQuery Export schema](https://support.google.com/analytics/answer/7029846) | Official schema | Field definitions | To review | |
+| [BigQuery ML purchase prediction tutorial](https://cloud.google.com/bigquery/docs/create-machine-learning-model) | Official documentation | Official baseline | Reviewed | Reproduced, then audited against the forward-looking decision contract |
+| [Google Analytics BigQuery Export schema](https://support.google.com/analytics/answer/7029846) | Official schema | Field definitions | Reviewed | Used to define session, visitor, traffic, device, geography, and transaction fields |
 
 ## Reading Notes
 
 ### BigQuery ML Purchase Prediction Tutorial
 
-**Date reviewed:** [TODO]
+**Date reviewed:** 2026-10-27
 
 **Relevant sections:**
 
-- [TODO]
+- Session-level logistic-regression example, feature construction, training,
+  evaluation, and prediction queries.
 
 **Main findings:**
 
-- [TODO]
+- The tutorial is a useful reproducible baseline, but its session-level target
+  does not answer the project's forward-looking weekly visitor-ranking question.
+- The project therefore retained the official baseline as evidence and replaced
+  its decision contract with leakage-safe visitor-cutoff rows.
 
 **Questions:**
 
-- [TODO]
+- Which fields would be available before a weekly scoring cutoff, and how should
+  delayed export availability be represented?
 
 ### Google Analytics Export Schema
 
-**Date reviewed:** [TODO]
+**Date reviewed:** 2026-10-27
 
 **Relevant fields:**
 
-- [TODO]
+- `fullVisitorId`, `visitId`, `visitStartTime`, `date`, `totals`, `hits`,
+  `trafficSource`, `device`, and `geoNetwork`.
 
 **Main findings:**
 
-- [TODO]
+- The export is session-oriented and nested; project features must be aggregated
+  to visitor-cutoff rows using explicit event-time boundaries.
+- `fullVisitorId` identifies an anonymous browser rather than a verified person,
+  so cross-device and household interpretations are not supported.
 
 **Questions:**
 
-- [TODO]
+- How should daily export timing, missing fields, nested records, and category
+  levels be validated before training and scoring?
 
 ## Reference Rules
 
